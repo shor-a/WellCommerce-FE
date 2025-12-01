@@ -12,7 +12,7 @@ const dressStyles = [
   { id: 4, title: "Gym", image: image18, gridSize: { xs: 12, sm: 6 } },
 ];
 
-export const BrowseByDressStyleSection = (): JSX.Element => {
+export const BrowseByDressStyleSection = () => {
   return (
     <Box
       sx={{

@@ -13,7 +13,7 @@ const topSellingProducts = [
   { id: 4, image: image14, name: "Faded Skinny Jeans", rating: 4.5, ratingCount: 5, price: 210 },
 ];
 
-export const TopSellingSection = (): JSX.Element => {
+export const TopSellingSection = () => {
   return (
     <Stack
       spacing={7}

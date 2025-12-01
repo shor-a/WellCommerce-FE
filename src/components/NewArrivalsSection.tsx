@@ -22,65 +22,57 @@ const newArrivalsProducts = [
   { id: 4, image: image10, name: "Sleeve Striped T-shirt", rating: 4.5, ratingCount: 5, price: 130, originalPrice: 160, discount: 30 },
 ];
 
-export const NewArrivalsSection = (): JSX.Element => {
+export const NewArrivalsSection = () => {
   return (
     <>
-      <Box
+      <Stack
+        spacing={7}
+        alignItems="center"
         sx={{
-          backgroundColor: "#ffffff",
-          width: "100%",
-          minWidth: "1440px",
-          overflow: "hidden",
+          width: "1240px",
+          margin: "0 auto",
+          paddingTop: "72px",
+          paddingBottom: "64px",
         }}>
-        <Stack
-          spacing={7}
-          alignItems="center"
+        <Typography
           sx={{
-            width: "1240px",
-            margin: "0 auto",
-            paddingTop: "72px",
-            paddingBottom: "64px",
+            fontFamily: "'Integral CF-Bold', Helvetica",
+            fontWeight: 700,
+            fontSize: "48px",
+            lineHeight: "58px",
+            color: "#000000",
+            textAlign: "center",
           }}>
-          <Typography
-            sx={{
-              fontFamily: "'Integral CF-Bold', Helvetica",
-              fontWeight: 700,
-              fontSize: "48px",
-              lineHeight: "58px",
-              color: "#000000",
-              textAlign: "center",
-            }}>
-            NEW ARRIVALS
-          </Typography>
+          NEW ARRIVALS
+        </Typography>
 
-          <Stack direction="row" spacing={2.5}>
-            {newArrivalsProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </Stack>
-
-          <Button
-            variant="outlined"
-            sx={{
-              width: "218px",
-              height: "52px",
-              borderRadius: "62px",
-              border: "1px solid #0000001a",
-              padding: "16px 54px",
-              fontFamily: "'Satoshi-Medium', Helvetica",
-              fontWeight: 500,
-              fontSize: "16px",
-              color: "#000000",
-              textTransform: "none",
-              "&:hover": {
-                border: "1px solid #0000001a",
-                backgroundColor: "transparent",
-              },
-            }}>
-            View All
-          </Button>
+        <Stack direction="row" spacing={2.5}>
+          {newArrivalsProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </Stack>
-      </Box>
+
+        <Button
+          variant="outlined"
+          sx={{
+            width: "218px",
+            height: "52px",
+            borderRadius: "62px",
+            border: "1px solid #0000001a",
+            padding: "16px 54px",
+            fontFamily: "'Satoshi-Medium', Helvetica",
+            fontWeight: 500,
+            fontSize: "16px",
+            color: "#000000",
+            textTransform: "none",
+            "&:hover": {
+              border: "1px solid #0000001a",
+              backgroundColor: "transparent",
+            },
+          }}>
+          View All
+        </Button>
+      </Stack>
 
       <Divider
         sx={{
