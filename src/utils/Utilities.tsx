@@ -1,4 +1,5 @@
 import { Box, Rating, Stack, Typography } from "@mui/material";
+import Image from "next/image";
 import {
   productCardWidth,
   imageBoxSx,
@@ -24,7 +25,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
   return (
     <Stack spacing={1} sx={{ width: productCardWidth }}>
       <Box sx={imageBoxSx}>
-        <img src={product.image} alt={product.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <Image src={product.image} alt={product.name} fill style={{ objectFit: "cover" }} />
       </Box>
 
       <Typography sx={productTitleSx}>{product.name}</Typography>

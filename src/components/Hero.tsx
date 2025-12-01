@@ -1,5 +1,6 @@
 import { Box, Button, Divider, Stack, Typography } from "@mui/material";
 import React from "react";
+import Image from "next/image";
 import {
   heroRootSx,
   decoration1Sx,
@@ -11,8 +12,6 @@ import {
   statsValueSx,
   statsLabelSx,
   brandsBarSx,
-  decorationImgStyle,
-  brandImgStyle,
   statDividerSx,
 } from "../styles/Hero.styles";
 
@@ -42,11 +41,11 @@ export const Hero = () => {
     <>
       <Box sx={{ ...heroRootSx, backgroundImage: `url(${rectangle2})` }}>
         <Box sx={decoration1Sx}>
-          <img src={vector1} alt="Decoration" style={decorationImgStyle} />
+          <Image src={vector1} alt="Decoration" fill style={{ objectFit: "contain" }} />
         </Box>
 
         <Box sx={decoration2Sx}>
-          <img src={vector2} alt="Decoration" style={decorationImgStyle} />
+          <Image src={vector2} alt="Decoration" fill style={{ objectFit: "contain" }} />
         </Box>
 
         <Stack spacing={4} sx={leftStackSx}>
@@ -78,8 +77,10 @@ export const Hero = () => {
       <Box sx={brandsBarSx}>
         <Stack direction="row" spacing={10} alignItems="center" justifyContent="center" sx={{ width: "1240px" }}>
           {brandLogos.map((brand, index) => (
-            <Box key={index} sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <img src={brand.image} alt={brand.name} style={brandImgStyle} />
+            <Box
+              key={index}
+              sx={{ display: "flex", alignItems: "center", justifyContent: "center", position: "relative", width: 150, height: 38 }}>
+              <Image src={brand.image} alt={brand.name} fill style={{ objectFit: "contain" }} />
             </Box>
           ))}
         </Stack>

@@ -2,7 +2,7 @@ import { Button, Divider, Stack, Typography } from "@mui/material";
 import { ProductCard } from "../utils/Utilities";
 import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx, dividerSx } from "../styles/NewArrivalsSection.styles";
 
-const image7 = "/assets/homepage/image7.png";
+const image7 = "/assets/homepage/image7.jpg";
 const image8 = "/assets/homepage/image8.png";
 const image9 = "/assets/homepage/image9.png";
 const image10 = "/assets/homepage/image10.png";

@@ -11,6 +11,8 @@ export const imageBoxSx: SxProps<Theme> = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
+  // needed for next/image with `fill`
+  position: "relative",
 };
 
 export const productTitleSx: SxProps<Theme> = {
