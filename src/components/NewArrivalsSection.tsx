@@ -1,5 +1,6 @@
-import { Box, Button, Divider, Stack, Typography } from "@mui/material";
-import { ProductCard } from "./Utilities";
+import { Button, Divider, Stack, Typography } from "@mui/material";
+import { ProductCard } from "../utils/Utilities";
+import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx } from "../styles/NewArrivalsSection.styles";
 
 const image7 = "/assets/homepage/image7.png";
 const image8 = "/assets/homepage/image8.png";
@@ -25,62 +26,21 @@ const newArrivalsProducts = [
 export const NewArrivalsSection = () => {
   return (
     <>
-      <Stack
-        spacing={7}
-        alignItems="center"
-        sx={{
-          width: "1240px",
-          margin: "0 auto",
-          paddingTop: "72px",
-          paddingBottom: "64px",
-        }}>
-        <Typography
-          sx={{
-            fontFamily: "'Integral CF-Bold', Helvetica",
-            fontWeight: 700,
-            fontSize: "48px",
-            lineHeight: "58px",
-            color: "#000000",
-            textAlign: "center",
-          }}>
-          NEW ARRIVALS
-        </Typography>
+      <Stack spacing={7} alignItems="center" sx={sectionContainerSx}>
+        <Typography sx={titleSx}>NEW ARRIVALS</Typography>
 
-        <Stack direction="row" spacing={2.5}>
+        <Stack direction="row" spacing={2.5} sx={productsRowSx}>
           {newArrivalsProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </Stack>
 
-        <Button
-          variant="outlined"
-          sx={{
-            width: "218px",
-            height: "52px",
-            borderRadius: "62px",
-            border: "1px solid #0000001a",
-            padding: "16px 54px",
-            fontFamily: "'Satoshi-Medium', Helvetica",
-            fontWeight: 500,
-            fontSize: "16px",
-            color: "#000000",
-            textTransform: "none",
-            "&:hover": {
-              border: "1px solid #0000001a",
-              backgroundColor: "transparent",
-            },
-          }}>
+        <Button variant="outlined" sx={viewAllButtonSx}>
           View All
         </Button>
       </Stack>
 
-      <Divider
-        sx={{
-          width: "1240px",
-          margin: "0 auto",
-          borderColor: "#0000001a",
-        }}
-      />
+      <Divider sx={{ width: "1240px", margin: "0 auto", borderColor: "#0000001a" }} />
     </>
   );
 };

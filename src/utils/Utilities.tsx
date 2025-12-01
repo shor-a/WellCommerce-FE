@@ -1,0 +1,56 @@
+import { Box, Rating, Stack, Typography } from "@mui/material";
+import {
+  productCardWidth,
+  imageBoxSx,
+  productTitleSx,
+  ratingTextSx,
+  priceSx,
+  originalPriceSx,
+  discountBadgeSx,
+} from "../styles/Utilities.styles";
+
+interface Product {
+  id: number;
+  image: string;
+  name: string;
+  rating: number;
+  ratingCount: number;
+  price: number;
+  originalPrice?: number;
+  discount?: number;
+}
+
+export const ProductCard = ({ product }: { product: Product }) => {
+  return (
+    <Stack spacing={1} sx={{ width: productCardWidth }}>
+      <Box sx={imageBoxSx}>
+        <img src={product.image} alt={product.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </Box>
+
+      <Typography sx={productTitleSx}>{product.name}</Typography>
+
+      <Stack direction="row" spacing={1} alignItems="center">
+        <Rating value={product.rating} precision={0.5} readOnly size="small" sx={{ color: "#FFC633" }} />
+        <Typography sx={ratingTextSx}>
+          {product.rating} / {product.ratingCount}
+        </Typography>
+      </Stack>
+
+      <Stack direction="row" spacing={1.25} alignItems="center">
+        <Typography sx={priceSx}>${product.price}</Typography>
+        {product.originalPrice && (
+          <>
+            <Typography sx={originalPriceSx}>${product.originalPrice}</Typography>
+            {product.discount && (
+              <Box sx={discountBadgeSx}>
+                <Typography sx={{ fontFamily: "'Satoshi-Medium', Helvetica", fontWeight: 500, fontSize: 12, color: "#ff3333" }}>
+                  -{product.discount}%
+                </Typography>
+              </Box>
+            )}
+          </>
+        )}
+      </Stack>
+    </Stack>
+  );
+};

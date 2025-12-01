@@ -2,7 +2,17 @@ import ArrowBackIos from "@mui/icons-material/ArrowBackIos";
 import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
 import CheckCircle from "@mui/icons-material/CheckCircle";
 import Star from "@mui/icons-material/Star";
-import { Box, Paper, Stack, Typography } from "@mui/material";
+import { Box, Paper, Stack, Typography, SxProps, Theme } from "@mui/material";
+import {
+  rootSx,
+  titleSx,
+  reviewsContainerSx,
+  reviewsRowSx,
+  reviewPaperSx,
+  starSx,
+  checkIconSx,
+  navButtonsSx,
+} from "../styles/OurHappyCustomersSection.styles";
 
 const customerReviews = [
   {
@@ -44,93 +54,45 @@ const customerReviews = [
 
 export const OurHappyCustomersSection = () => {
   return (
-    <Box sx={{ width: "100%", py: 8, position: "relative" }}>
+    <Box sx={rootSx}>
       <Stack spacing={6} alignItems="center">
-        <Typography
-          variant="h3"
-          sx={{
-            fontWeight: 700,
-            fontSize: "48px",
-            textAlign: "center",
-            fontFamily: "Integral CF, sans-serif",
-          }}>
+        <Typography variant="h3" sx={titleSx}>
           OUR HAPPY CUSTOMERS
         </Typography>
 
-        <Box sx={{ position: "relative", width: "100%", overflow: "hidden" }}>
-          <Stack
-            direction="row"
-            spacing={3}
-            sx={{
-              px: 10,
-              justifyContent: "center",
-            }}>
-            {customerReviews.map((review, index) => (
-              <Paper
-                key={index}
-                elevation={0}
-                sx={{
-                  width: "400px",
-                  minWidth: "400px",
-                  p: 4,
-                  border: "1px solid rgba(0, 0, 0, 0.1)",
-                  borderRadius: "20px",
-                  filter: review.blurred ? "blur(2px)" : "none",
-                }}>
-                <Stack spacing={2}>
-                  <Stack direction="row" spacing={0.8}>
-                    {[...Array(review.rating)].map((_, starIndex) => (
-                      <Star
-                        key={starIndex}
-                        sx={{
-                          color: "#FFC633",
-                          fontSize: "22px",
-                        }}
-                      />
-                    ))}
-                  </Stack>
-
-                  <Stack spacing={1.5}>
-                    <Stack direction="row" spacing={0.5} alignItems="center">
-                      <Typography
-                        sx={{
-                          fontWeight: 700,
-                          fontSize: "20px",
-                          fontFamily: "Satoshi, sans-serif",
-                        }}>
-                        {review.name}
-                      </Typography>
-                      <CheckCircle
-                        sx={{
-                          color: "#01AB31",
-                          fontSize: "24px",
-                        }}
-                      />
+        <Box sx={reviewsContainerSx}>
+          <Stack direction="row" spacing={3} sx={reviewsRowSx}>
+            {customerReviews.map((review, index) => {
+              const paperSx = { ...reviewPaperSx, ...(review.blurred ? { filter: "blur(2px)" } : {}) } as SxProps<Theme>;
+              return (
+                <Paper key={index} elevation={0} sx={paperSx}>
+                  <Stack spacing={2}>
+                    <Stack direction="row" spacing={0.8}>
+                      {[...Array(review.rating)].map((_, starIndex) => (
+                        <Star key={starIndex} sx={starSx} />
+                      ))}
                     </Stack>
 
-                    <Typography
-                      sx={{
-                        color: "rgba(0, 0, 0, 0.6)",
-                        fontSize: "16px",
-                        lineHeight: "22px",
-                        fontFamily: "Satoshi, sans-serif",
-                      }}>
-                      "{review.review}"
-                    </Typography>
+                    <Stack spacing={1.5}>
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Typography sx={{ fontWeight: 700, fontSize: "20px", fontFamily: "Satoshi, sans-serif" }}>
+                          {review.name}
+                        </Typography>
+                        <CheckCircle sx={checkIconSx} />
+                      </Stack>
+
+                      <Typography
+                        sx={{ color: "rgba(0, 0, 0, 0.6)", fontSize: "16px", lineHeight: "22px", fontFamily: "Satoshi, sans-serif" }}>
+                        {'"' + review.review + '"'}
+                      </Typography>
+                    </Stack>
                   </Stack>
-                </Stack>
-              </Paper>
-            ))}
+                </Paper>
+              );
+            })}
           </Stack>
 
-          <Stack
-            direction="row"
-            spacing={1}
-            sx={{
-              position: "absolute",
-              top: "16px",
-              right: "80px",
-            }}>
+          <Stack direction="row" spacing={1} sx={navButtonsSx}>
             <Box
               sx={{
                 width: "24px",
@@ -140,12 +102,7 @@ export const OurHappyCustomersSection = () => {
                 justifyContent: "center",
                 cursor: "pointer",
               }}>
-              <ArrowBackIos
-                sx={{
-                  fontSize: "16px",
-                  color: "#000",
-                }}
-              />
+              <ArrowBackIos sx={{ fontSize: "16px", color: "#000" }} />
             </Box>
             <Box
               sx={{
@@ -156,12 +113,7 @@ export const OurHappyCustomersSection = () => {
                 justifyContent: "center",
                 cursor: "pointer",
               }}>
-              <ArrowForwardIos
-                sx={{
-                  fontSize: "16px",
-                  color: "#000",
-                }}
-              />
+              <ArrowForwardIos sx={{ fontSize: "16px", color: "#000" }} />
             </Box>
           </Stack>
         </Box>

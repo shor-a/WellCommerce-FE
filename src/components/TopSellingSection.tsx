@@ -1,5 +1,6 @@
 import { Button, Stack, Typography } from "@mui/material";
-import { ProductCard } from "./Utilities";
+import { ProductCard } from "../utils/Utilities";
+import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx } from "../styles/TopSellingSection.styles";
 
 const image11 = "/assets/homepage/image11.png";
 const image12 = "/assets/homepage/image12.png";
@@ -15,51 +16,16 @@ const topSellingProducts = [
 
 export const TopSellingSection = () => {
   return (
-    <Stack
-      spacing={7}
-      alignItems="center"
-      sx={{
-        width: "1240px",
-        margin: "0 auto",
-        paddingTop: "64px",
-        paddingBottom: "64px",
-      }}>
-      <Typography
-        sx={{
-          fontFamily: "'Integral CF-Bold', Helvetica",
-          fontWeight: 700,
-          fontSize: "48px",
-          lineHeight: "58px",
-          color: "#000000",
-          textAlign: "center",
-        }}>
-        TOP SELLING
-      </Typography>
+    <Stack spacing={7} alignItems="center" sx={sectionContainerSx}>
+      <Typography sx={titleSx}>TOP SELLING</Typography>
 
-      <Stack direction="row" spacing={2.5}>
+      <Stack direction="row" spacing={2.5} sx={productsRowSx}>
         {topSellingProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </Stack>
 
-      <Button
-        variant="outlined"
-        sx={{
-          width: "218px",
-          height: "52px",
-          borderRadius: "62px",
-          border: "1px solid #0000001a",
-          padding: "16px 54px",
-          fontFamily: "'Satoshi-Medium', Helvetica",
-          fontWeight: 500,
-          fontSize: "16px",
-          color: "#000000",
-          textTransform: "none",
-          "&:hover": {
-            border: "1px solid #0000001a",
-            backgroundColor: "transparent",
-          },
-        }}>
+      <Button variant="outlined" sx={viewAllButtonSx}>
         View All
       </Button>
     </Stack>
