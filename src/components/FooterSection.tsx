@@ -22,6 +22,10 @@ import {
   promoTitleSx,
   inputSx,
   subscribeButtonSx,
+  innerContentSx,
+  emailIconSx,
+  promoInputSx,
+  paymentStackSx,
 } from "../styles/FooterSection.styles";
 
 const footerLinks = {
@@ -85,7 +89,7 @@ export const FooterSection = () => {
   return (
     <Box sx={rootSx}>
       <Box sx={innerWrapperSx}>
-        <Box sx={{ position: "absolute", top: "90px", left: "calc(50% - 720px)", width: "1443px", height: "499px" }}>
+        <Box sx={innerContentSx}>
           <Box sx={backgroundLayerSx} />
 
           <Divider sx={dividerSx} />
@@ -158,10 +162,7 @@ export const FooterSection = () => {
             </Stack>
           </Stack>
 
-          <Stack
-            direction="row"
-            spacing={1}
-            sx={{ position: "absolute", top: "382px", left: "1051px", width: "299px", height: "48px", alignItems: "center" }}>
+          <Stack direction="row" spacing={1} sx={paymentStackSx}>
             {paymentMethods.map((method, index) => (
               <Box key={index} component="img" src={method.src} alt={method.alt} sx={paymentImgSx} />
             ))}
@@ -177,8 +178,8 @@ export const FooterSection = () => {
             <TextField
               placeholder="Enter your email address"
               variant="outlined"
-              InputProps={{ startAdornment: <EmailIcon sx={{ color: "rgba(0, 0, 0, 0.4)", mr: 1.5 }} />, sx: inputSx }}
-              sx={{ width: "349px", "& .MuiOutlinedInput-root": { borderRadius: "62px" } }}
+              InputProps={{ startAdornment: <EmailIcon sx={emailIconSx} />, sx: inputSx }}
+              sx={promoInputSx}
             />
 
             <Button variant="contained" sx={subscribeButtonSx}>

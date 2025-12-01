@@ -15,6 +15,7 @@ import {
   autocompleteSx,
   searchIconSx,
   iconButtonSx,
+  signUpTextStyle,
 } from "../styles/NavHead.styles";
 
 const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"];
@@ -24,10 +25,7 @@ export const NavHead = () => {
     <>
       <Box sx={topBarSx}>
         <Typography sx={topBarTextSx}>
-          Sign up and get 20% off to your first order.{" "}
-          <span style={{ fontFamily: "'Satoshi-Medium', Helvetica", fontWeight: 500, textDecoration: "underline", cursor: "pointer" }}>
-            Sign Up Now
-          </span>
+          Sign up and get 20% off to your first order. <span style={signUpTextStyle}>Sign Up Now</span>
         </Typography>
         <IconButton sx={topBarCloseBtnSx}>
           <CloseIcon sx={{ width: "13.13px", height: "13.13px" }} />
@@ -59,15 +57,6 @@ export const NavHead = () => {
               InputProps={{
                 ...params.InputProps,
                 startAdornment: <SearchIcon sx={searchIconSx} />,
-              }}
-              sx={{
-                "& .MuiInputBase-input::placeholder": {
-                  fontFamily: "'Satoshi-Regular', Helvetica",
-                  fontWeight: 400,
-                  fontSize: "16px",
-                  color: "#00000066",
-                  opacity: 1,
-                },
               }}
             />
           )}

@@ -141,3 +141,30 @@ export const subscribeButtonSx: SxProps<Theme> = {
   textTransform: "none",
   "&:hover": { bgcolor: "rgba(255, 255, 255, 0.9)" },
 };
+
+export const innerContentSx: SxProps<Theme> = {
+  position: "absolute",
+  top: "90px",
+  left: "calc(50% - 720px)",
+  width: "1443px",
+  height: "499px",
+};
+
+export const emailIconSx: SxProps<Theme> = {
+  color: "rgba(0, 0, 0, 0.4)",
+  mr: 1.5,
+};
+
+export const promoInputSx: SxProps<Theme> = {
+  width: "349px",
+  "& .MuiOutlinedInput-root": { borderRadius: "62px" },
+};
+
+export const paymentStackSx: SxProps<Theme> = {
+  position: "absolute",
+  top: "382px",
+  left: "1051px",
+  width: "299px",
+  height: "48px",
+  alignItems: "center",
+};

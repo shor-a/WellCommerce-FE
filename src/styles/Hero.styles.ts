@@ -69,3 +69,17 @@ export const brandsBarSx: SxProps<Theme> = {
   alignItems: "center",
   justifyContent: "center",
 };
+
+export const decorationImgStyle = {
+  width: "100%",
+  height: "100%",
+};
+
+export const brandImgStyle = {
+  maxHeight: "38px",
+  objectFit: "contain" as const,
+};
+
+export const statDividerSx: SxProps<Theme> = {
+  borderColor: "#0000001a",
+};

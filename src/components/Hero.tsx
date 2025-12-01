@@ -11,6 +11,9 @@ import {
   statsValueSx,
   statsLabelSx,
   brandsBarSx,
+  decorationImgStyle,
+  brandImgStyle,
+  statDividerSx,
 } from "../styles/Hero.styles";
 
 const statistics = [
@@ -39,11 +42,11 @@ export const Hero = () => {
     <>
       <Box sx={{ ...heroRootSx, backgroundImage: `url(${rectangle2})` }}>
         <Box sx={decoration1Sx}>
-          <img src={vector1} alt="Decoration" style={{ width: "100%", height: "100%" }} />
+          <img src={vector1} alt="Decoration" style={decorationImgStyle} />
         </Box>
 
         <Box sx={decoration2Sx}>
-          <img src={vector2} alt="Decoration" style={{ width: "100%", height: "100%" }} />
+          <img src={vector2} alt="Decoration" style={decorationImgStyle} />
         </Box>
 
         <Stack spacing={4} sx={leftStackSx}>
@@ -65,7 +68,7 @@ export const Hero = () => {
                   <Typography sx={statsValueSx}>{stat.value}</Typography>
                   <Typography sx={statsLabelSx}>{stat.label}</Typography>
                 </Stack>
-                {index < statistics.length - 1 && <Divider orientation="vertical" flexItem sx={{ borderColor: "#0000001a" }} />}
+                {index < statistics.length - 1 && <Divider orientation="vertical" flexItem sx={statDividerSx} />}
               </React.Fragment>
             ))}
           </Stack>
@@ -76,7 +79,7 @@ export const Hero = () => {
         <Stack direction="row" spacing={10} alignItems="center" justifyContent="center" sx={{ width: "1240px" }}>
           {brandLogos.map((brand, index) => (
             <Box key={index} sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <img src={brand.image} alt={brand.name} style={{ maxHeight: "38px", objectFit: "contain" }} />
+              <img src={brand.image} alt={brand.name} style={brandImgStyle} />
             </Box>
           ))}
         </Stack>

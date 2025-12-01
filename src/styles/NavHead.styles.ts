@@ -62,8 +62,22 @@ export const autocompleteSx: SxProps<Theme> = {
     paddingRight: "16px",
     "& fieldset": { border: "none" },
   },
+  "& .MuiInputBase-input::placeholder": {
+    fontFamily: "'Satoshi-Regular', Helvetica",
+    fontWeight: 400,
+    fontSize: "16px",
+    color: "#00000066",
+    opacity: 1,
+  },
 };
 
 export const searchIconSx: SxProps<Theme> = { width: "24px", height: "24px", marginRight: "12px" };
 
 export const iconButtonSx: SxProps<Theme> = { padding: 0 };
+
+export const signUpTextStyle = {
+  fontFamily: "'Satoshi-Medium', Helvetica",
+  fontWeight: 500,
+  textDecoration: "underline",
+  cursor: "pointer",
+};
