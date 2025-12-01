@@ -1,0 +1,3094 @@
+{
+  "metadata": {
+    "exportedAt": "2025-11-30T13:54:47.579Z",
+    "componentName": "Cart",
+    "totalElements": 171,
+    "nestingDepth": 8,
+    "plugin": "Figma to JSON Exporter"
+  },
+  "designTokens": {
+    "colors": {
+      "color-rgb(255, 255, 255)": "rgb(255, 255, 255)",
+      "color-rgb(0, 0, 0)": "rgb(0, 0, 0)",
+      "color-rgb(240, 240, 240)": "rgb(240, 240, 240)",
+      "color-rgb(20, 52, 203)": "rgb(20, 52, 203)",
+      "color-rgb(0, 0, 8)": "rgb(0, 0, 8)",
+      "color-rgb(240, 238, 237)": "rgb(240, 238, 237)",
+      "color-rgb(255, 51, 51)": "rgb(255, 51, 51)"
+    },
+    "fonts": {
+      "arial": {
+        "family": "Arial",
+        "sizes": {
+          "size-12": "12px"
+        },
+        "weights": {
+          "weight-400": "400"
+        }
+      },
+      "integral-cf": {
+        "family": "Integral CF",
+        "sizes": {
+          "size-25": "25px",
+          "size-32": "32px",
+          "size-29": "29px"
+        },
+        "weights": {
+          "weight-700": "700"
+        }
+      },
+      "satoshi": {
+        "family": "Satoshi",
+        "sizes": {
+          "size-14": "14px",
+          "size-16": "16px",
+          "size-12": "12px",
+          "size-20": "20px"
+        },
+        "weights": {
+          "weight-400": "400",
+          "weight-500": "500",
+          "weight-700": "700"
+        }
+      }
+    },
+    "spacing": {
+      "padding-top-9": "9px",
+      "padding-right-544": "544px",
+      "padding-bottom-9": "9px",
+      "padding-left-544": "544px",
+      "gap-10": "10px",
+      "gap-12": "12px",
+      "padding-top-12": "12px",
+      "padding-right-16": "16px",
+      "padding-bottom-12": "12px",
+      "padding-left-16": "16px",
+      "gap-16": "16px",
+      "gap-6": "6px",
+      "gap-4": "4px",
+      "padding-top-14": "14px",
+      "padding-right-14": "14px",
+      "padding-bottom-14": "14px",
+      "padding-left-14": "14px",
+      "gap-14": "14px",
+      "gap-1": "1px",
+      "gap-2": "2px",
+      "padding-right-20": "20px",
+      "padding-left-20": "20px",
+      "gap-20": "20px",
+      "padding-top-20": "20px",
+      "padding-bottom-20": "20px",
+      "gap-24": "24px",
+      "padding-top-16": "16px",
+      "padding-right-54": "54px",
+      "padding-bottom-16": "16px",
+      "padding-left-54": "54px"
+    },
+    "effects": {
+      "shadow-4-0": {
+        "x": 0,
+        "y": 0,
+        "blur": 4,
+        "color": "rgba(183, 183, 183, 0.07999999821186066)"
+      },
+      "shadow-8-4": {
+        "x": 0,
+        "y": 4,
+        "blur": 8,
+        "color": "rgba(183, 183, 183, 0.07999999821186066)"
+      }
+    }
+  },
+  "structure": {
+    "name": "cart",
+    "type": "FRAME",
+    "size": {
+      "w": 390,
+      "h": 2033
+    },
+    "styles": {
+      "bg": "rgb(255, 255, 255)",
+      "layout": {
+        "direction": "row",
+        "gap": 0,
+        "align": {
+          "main": "start",
+          "cross": "start"
+        }
+      }
+    },
+    "children": [
+      {
+        "name": "frame-1",
+        "type": "FRAME",
+        "size": {
+          "w": 390,
+          "h": 34
+        },
+        "styles": {
+          "bg": "rgb(0, 0, 0)",
+          "layout": {
+            "direction": "row",
+            "gap": 10,
+            "align": {
+              "main": "center",
+              "cross": "center"
+            },
+            "padding": [
+              9,
+              544,
+              9,
+              544
+            ]
+          }
+        },
+        "children": [
+          {
+            "name": "sign-up-and-get-20--off-to-your-first-order--sign-up-now",
+            "type": "TEXT",
+            "size": {
+              "w": 301,
+              "h": 16
+            },
+            "content": "Sign up and get 20% off to your first order. Sign Up Now",
+            "styles": {
+              "bg": "rgb(255, 255, 255)",
+              "text": {
+                "family": "Arial",
+                "size": 12,
+                "weight": "400",
+                "align": "left"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "shop-co",
+        "type": "TEXT",
+        "size": {
+          "w": 126,
+          "h": 18
+        },
+        "content": "SHOP.CO",
+        "styles": {
+          "bg": "rgb(0, 0, 0)",
+          "text": {
+            "family": "Integral CF",
+            "size": 25,
+            "weight": "700",
+            "align": "left"
+          }
+        }
+      },
+      {
+        "name": "frame",
+        "type": "FRAME",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "styles": {
+          "layout": {
+            "direction": "row",
+            "gap": 0,
+            "align": {
+              "main": "start",
+              "cross": "start"
+            }
+          }
+        },
+        "children": [
+          {
+            "name": "vector",
+            "type": "VECTOR",
+            "size": {
+              "w": 19,
+              "h": 14
+            },
+            "styles": {
+              "bg": "rgb(0, 0, 0)"
+            }
+          }
+        ]
+      },
+      {
+        "name": "frame-5",
+        "type": "FRAME",
+        "size": {
+          "w": 96,
+          "h": 24
+        },
+        "styles": {
+          "layout": {
+            "direction": "row",
+            "gap": 12,
+            "align": {
+              "main": "start",
+              "cross": "start"
+            }
+          }
+        },
+        "children": [
+          {
+            "name": "frame",
+            "type": "FRAME",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 0,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "vector",
+                "type": "VECTOR",
+                "size": {
+                  "w": 20,
+                  "h": 20
+                },
+                "styles": {
+                  "bg": "rgb(0, 0, 0)"
+                }
+              }
+            ]
+          },
+          {
+            "name": "frame",
+            "type": "FRAME",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 0,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "vector",
+                "type": "VECTOR",
+                "size": {
+                  "w": 22,
+                  "h": 20
+                },
+                "styles": {
+                  "bg": "rgb(0, 0, 0)"
+                }
+              }
+            ]
+          },
+          {
+            "name": "frame",
+            "type": "FRAME",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 0,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "vector",
+                "type": "VECTOR",
+                "size": {
+                  "w": 20,
+                  "h": 20
+                },
+                "styles": {
+                  "bg": "rgb(0, 0, 0)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "group-13",
+        "type": "GROUP",
+        "size": {
+          "w": 392,
+          "h": 981
+        },
+        "children": [
+          {
+            "name": "rectangle-1",
+            "type": "RECTANGLE",
+            "size": {
+              "w": 392,
+              "h": 846
+            },
+            "styles": {
+              "bg": "rgb(240, 240, 240)"
+            }
+          },
+          {
+            "name": "frame-109",
+            "type": "FRAME",
+            "size": {
+              "w": 358,
+              "h": 293
+            },
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "radius": 20,
+              "layout": {
+                "direction": "row",
+                "gap": 0,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "frame-3",
+                "type": "FRAME",
+                "size": {
+                  "w": 311,
+                  "h": 42
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "radius": 62,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 12,
+                    "align": {
+                      "main": "start",
+                      "cross": "center"
+                    },
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "name": "frame",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 20,
+                      "h": 20
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "start",
+                          "cross": "start"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "vector",
+                        "type": "VECTOR",
+                        "size": {
+                          "w": 17,
+                          "h": 13
+                        },
+                        "styles": {
+                          "bg": "rgb(0, 0, 0)"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "enter-your-email-address",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 151,
+                      "h": 19
+                    },
+                    "content": "Enter your email address",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 14,
+                        "weight": "400",
+                        "align": "left"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-4",
+                "type": "FRAME",
+                "size": {
+                  "w": 311,
+                  "h": 42
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "radius": 62,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 12,
+                    "align": {
+                      "main": "center",
+                      "cross": "center"
+                    },
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "name": "subscribe-to-newsletter",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 150,
+                      "h": 19
+                    },
+                    "content": "Subscribe to Newsletter",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 14,
+                        "weight": "500",
+                        "align": "left"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "stay-upto-date-about-our-latest-offers",
+                "type": "TEXT",
+                "size": {
+                  "w": 297,
+                  "h": 105
+                },
+                "content": "STAY UPTO DATE ABOUT OUR LATEST OFFERS",
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "text": {
+                    "family": "Integral CF",
+                    "size": 32,
+                    "weight": "700",
+                    "align": "left"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "shop-co",
+            "type": "TEXT",
+            "size": {
+              "w": 144,
+              "h": 20
+            },
+            "content": "SHOP.CO",
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "text": {
+                "family": "Integral CF",
+                "size": 29,
+                "weight": "700",
+                "align": "left"
+              }
+            }
+          },
+          {
+            "name": "we-have-clothes-that-suits-your-style-and-which-you-re-proud-to-wear--from-women-to-men-",
+            "type": "TEXT",
+            "size": {
+              "w": 357,
+              "h": 40
+            },
+            "content": "We have clothes that suits your style and which you’re proud to wear. From women to men.",
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "text": {
+                "family": "Satoshi",
+                "size": 14,
+                "weight": "400",
+                "align": "left"
+              }
+            }
+          },
+          {
+            "name": "social",
+            "type": "GROUP",
+            "size": {
+              "w": 148,
+              "h": 28
+            },
+            "children": [
+              {
+                "name": "1",
+                "type": "GROUP",
+                "size": {
+                  "w": 28,
+                  "h": 28
+                },
+                "children": [
+                  {
+                    "name": "bg",
+                    "type": "ELLIPSE",
+                    "size": {
+                      "w": 28,
+                      "h": 28
+                    },
+                    "styles": {
+                      "bg": "rgb(255, 255, 255)",
+                      "border": {
+                        "width": 1,
+                        "color": "rgb(0, 0, 0)"
+                      }
+                    }
+                  },
+                  {
+                    "name": "logo-twitter-2",
+                    "type": "GROUP",
+                    "size": {
+                      "w": 11,
+                      "h": 9
+                    },
+                    "children": [
+                      {
+                        "name": "group",
+                        "type": "GROUP",
+                        "size": {
+                          "w": 11,
+                          "h": 9
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 11,
+                              "h": 9
+                            },
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "2",
+                "type": "GROUP",
+                "size": {
+                  "w": 28,
+                  "h": 28
+                },
+                "children": [
+                  {
+                    "name": "bg",
+                    "type": "ELLIPSE",
+                    "size": {
+                      "w": 28,
+                      "h": 28
+                    },
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)"
+                    }
+                  },
+                  {
+                    "name": "logo-fb-simple-2",
+                    "type": "GROUP",
+                    "size": {
+                      "w": 6,
+                      "h": 12
+                    },
+                    "children": [
+                      {
+                        "name": "group",
+                        "type": "GROUP",
+                        "size": {
+                          "w": 6,
+                          "h": 12
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 6,
+                              "h": 12
+                            },
+                            "styles": {
+                              "bg": "rgb(255, 255, 255)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "3",
+                "type": "GROUP",
+                "size": {
+                  "w": 28,
+                  "h": 28
+                },
+                "children": [
+                  {
+                    "name": "bg",
+                    "type": "ELLIPSE",
+                    "size": {
+                      "w": 28,
+                      "h": 28
+                    },
+                    "styles": {
+                      "bg": "rgb(255, 255, 255)",
+                      "border": {
+                        "width": 1,
+                        "color": "rgb(0, 0, 0)"
+                      }
+                    }
+                  },
+                  {
+                    "name": "logo-instagram-1",
+                    "type": "GROUP",
+                    "size": {
+                      "w": 14,
+                      "h": 14
+                    },
+                    "children": [
+                      {
+                        "name": "group",
+                        "type": "GROUP",
+                        "size": {
+                          "w": 14,
+                          "h": 14
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 14,
+                              "h": 14
+                            },
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)"
+                            }
+                          },
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 7,
+                              "h": 7
+                            },
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)"
+                            }
+                          },
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 2,
+                              "h": 2
+                            },
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "4",
+                "type": "GROUP",
+                "size": {
+                  "w": 28,
+                  "h": 28
+                },
+                "children": [
+                  {
+                    "name": "bg",
+                    "type": "ELLIPSE",
+                    "size": {
+                      "w": 28,
+                      "h": 28
+                    },
+                    "styles": {
+                      "bg": "rgb(255, 255, 255)",
+                      "border": {
+                        "width": 1,
+                        "color": "rgb(0, 0, 0)"
+                      }
+                    }
+                  },
+                  {
+                    "name": "logo-github-1",
+                    "type": "GROUP",
+                    "size": {
+                      "w": 13,
+                      "h": 13
+                    },
+                    "children": [
+                      {
+                        "name": "group",
+                        "type": "GROUP",
+                        "size": {
+                          "w": 13,
+                          "h": 13
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 13,
+                              "h": 13
+                            },
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "frame-47",
+            "type": "FRAME",
+            "size": {
+              "w": 91,
+              "h": 146
+            },
+            "styles": {
+              "layout": {
+                "direction": "column",
+                "gap": 16,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "help-menu",
+                "type": "TEXT",
+                "size": {
+                  "w": 88,
+                  "h": 18
+                },
+                "content": "Company",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "500",
+                    "align": "left"
+                  }
+                }
+              },
+              {
+                "name": "about-features-works",
+                "type": "TEXT",
+                "size": {
+                  "w": 91,
+                  "h": 112
+                },
+                "content": "About          \n\nFeatures          \n\nWorks          \n\nCareer",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "400",
+                    "align": "left"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "frame-113",
+            "type": "FRAME",
+            "size": {
+              "w": 121,
+              "h": 146
+            },
+            "styles": {
+              "layout": {
+                "direction": "column",
+                "gap": 16,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "help-menu",
+                "type": "TEXT",
+                "size": {
+                  "w": 33,
+                  "h": 18
+                },
+                "content": "FAQ",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "500",
+                    "align": "left"
+                  }
+                }
+              },
+              {
+                "name": "about-features-works",
+                "type": "TEXT",
+                "size": {
+                  "w": 121,
+                  "h": 112
+                },
+                "content": "Account\n\nManage Deliveries\n\nOrders\n\nPayment",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "400",
+                    "align": "left"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "frame-110",
+            "type": "FRAME",
+            "size": {
+              "w": 121,
+              "h": 146
+            },
+            "styles": {
+              "layout": {
+                "direction": "column",
+                "gap": 16,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "help-menu",
+                "type": "TEXT",
+                "size": {
+                  "w": 44,
+                  "h": 18
+                },
+                "content": "HELP",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "500",
+                    "align": "left"
+                  }
+                }
+              },
+              {
+                "name": "about-features-works",
+                "type": "TEXT",
+                "size": {
+                  "w": 121,
+                  "h": 112
+                },
+                "content": "Customer Support\n Delivery Details\n\nTerms & Conditions\n\nPrivacy Policy",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "400",
+                    "align": "left"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "frame-112",
+            "type": "FRAME",
+            "size": {
+              "w": 159,
+              "h": 146
+            },
+            "styles": {
+              "layout": {
+                "direction": "column",
+                "gap": 16,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "help-menu",
+                "type": "TEXT",
+                "size": {
+                  "w": 107,
+                  "h": 18
+                },
+                "content": "RESOURCES",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "500",
+                    "align": "left"
+                  }
+                }
+              },
+              {
+                "name": "about-features-works",
+                "type": "TEXT",
+                "size": {
+                  "w": 159,
+                  "h": 112
+                },
+                "content": "Free eBook\n\nDevelopment Tutorial\n\nHow to - Blog\n\nYoutube Playlist",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "400",
+                    "align": "left"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "line-5",
+            "type": "LINE",
+            "size": {
+              "w": 358,
+              "h": 0
+            },
+            "styles": {
+              "border": {
+                "width": 1,
+                "color": "rgb(0, 0, 0)"
+              }
+            }
+          },
+          {
+            "name": "--2000-2021--all-rights-reserved",
+            "type": "TEXT",
+            "size": {
+              "w": 269,
+              "h": 19
+            },
+            "content": "Shop.co © 2000-2023, All Rights Reserved",
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "text": {
+                "family": "Satoshi",
+                "size": 14,
+                "weight": "400",
+                "align": "right"
+              }
+            }
+          },
+          {
+            "name": "frame-53",
+            "type": "FRAME",
+            "size": {
+              "w": 241,
+              "h": 26
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 10,
+                "align": {
+                  "main": "start",
+                  "cross": "end"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "badge",
+                "type": "FRAME",
+                "size": {
+                  "w": 40,
+                  "h": 26
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "border": {
+                    "width": 0,
+                    "color": "rgb(214, 220, 229)"
+                  },
+                  "radius": 5,
+                  "shadow": {
+                    "x": 0,
+                    "y": 0,
+                    "blur": 4,
+                    "color": "rgba(183, 183, 183, 0.07999999821186066)"
+                  },
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "visa",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 28,
+                      "h": 9
+                    },
+                    "styles": {
+                      "bg": "rgb(20, 52, 203)"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "badge",
+                "type": "FRAME",
+                "size": {
+                  "w": 40,
+                  "h": 26
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "border": {
+                    "width": 0,
+                    "color": "rgb(214, 220, 229)"
+                  },
+                  "radius": 5,
+                  "shadow": {
+                    "x": 0,
+                    "y": 0,
+                    "blur": 4,
+                    "color": "rgba(183, 183, 183, 0.07999999821186066)"
+                  },
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "mastercard",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 22,
+                      "h": 13
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "badge",
+                "type": "FRAME",
+                "size": {
+                  "w": 40,
+                  "h": 26
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "border": {
+                    "width": 0,
+                    "color": "rgb(214, 220, 229)"
+                  },
+                  "radius": 5,
+                  "shadow": {
+                    "x": 0,
+                    "y": 0,
+                    "blur": 4,
+                    "color": "rgba(183, 183, 183, 0.07999999821186066)"
+                  },
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "paypal",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 30,
+                      "h": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "badge",
+                "type": "FRAME",
+                "size": {
+                  "w": 40,
+                  "h": 26
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "border": {
+                    "width": 0,
+                    "color": "rgb(214, 220, 229)"
+                  },
+                  "radius": 5,
+                  "shadow": {
+                    "x": 0,
+                    "y": 0,
+                    "blur": 4,
+                    "color": "rgba(183, 183, 183, 0.07999999821186066)"
+                  },
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "--pay",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 23,
+                      "h": 10
+                    },
+                    "styles": {
+                      "bg": "rgb(0, 0, 8)"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "badge",
+                "type": "FRAME",
+                "size": {
+                  "w": 40,
+                  "h": 26
+                },
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "border": {
+                    "width": 0,
+                    "color": "rgb(214, 220, 229)"
+                  },
+                  "radius": 5,
+                  "shadow": {
+                    "x": 0,
+                    "y": 0,
+                    "blur": 4,
+                    "color": "rgba(183, 183, 183, 0.07999999821186066)"
+                  },
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "g-pay",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 24,
+                      "h": 10
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "line-4",
+        "type": "LINE",
+        "size": {
+          "w": 358,
+          "h": 0
+        },
+        "styles": {
+          "border": {
+            "width": 1,
+            "color": "rgb(0, 0, 0)"
+          }
+        }
+      },
+      {
+        "name": "frame-9",
+        "type": "FRAME",
+        "size": {
+          "w": 89,
+          "h": 19
+        },
+        "styles": {
+          "layout": {
+            "direction": "row",
+            "gap": 6,
+            "align": {
+              "main": "start",
+              "cross": "center"
+            }
+          }
+        },
+        "children": [
+          {
+            "name": "frame-7",
+            "type": "FRAME",
+            "size": {
+              "w": 56,
+              "h": 14
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 4,
+                "align": {
+                  "main": "start",
+                  "cross": "center"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "home",
+                "type": "TEXT",
+                "size": {
+                  "w": 38,
+                  "h": 10
+                },
+                "content": "Home",
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "400",
+                    "align": "left"
+                  }
+                }
+              },
+              {
+                "name": "frame",
+                "type": "FRAME",
+                "size": {
+                  "w": 14,
+                  "h": 14
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "vector",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 10,
+                      "h": 6
+                    },
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "cart",
+            "type": "TEXT",
+            "size": {
+              "w": 27,
+              "h": 19
+            },
+            "content": "Cart",
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "text": {
+                "family": "Satoshi",
+                "size": 14,
+                "weight": "400",
+                "align": "left"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "your-cart",
+        "type": "TEXT",
+        "size": {
+          "w": 207,
+          "h": 38
+        },
+        "content": "Your cart",
+        "styles": {
+          "bg": "rgb(0, 0, 0)",
+          "text": {
+            "family": "Integral CF",
+            "size": 32,
+            "weight": "700",
+            "align": "left"
+          }
+        }
+      },
+      {
+        "name": "frame-27",
+        "type": "FRAME",
+        "size": {
+          "w": 358,
+          "h": 389
+        },
+        "styles": {
+          "border": {
+            "width": 1,
+            "color": "rgb(0, 0, 0)"
+          },
+          "radius": 20,
+          "layout": {
+            "direction": "column",
+            "gap": 16,
+            "align": {
+              "main": "start",
+              "cross": "start"
+            },
+            "padding": [
+              14,
+              14,
+              14,
+              14
+            ]
+          }
+        },
+        "children": [
+          {
+            "name": "frame-123",
+            "type": "FRAME",
+            "size": {
+              "w": 330,
+              "h": 99
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 14,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "frame-33",
+                "type": "FRAME",
+                "size": {
+                  "w": 99,
+                  "h": 99
+                },
+                "styles": {
+                  "bg": "rgb(240, 238, 237)",
+                  "radius": 9,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "image-8",
+                    "type": "RECTANGLE",
+                    "size": {
+                      "w": 99,
+                      "h": 149
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-120",
+                "type": "FRAME",
+                "size": {
+                  "w": 217,
+                  "h": 99
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "column",
+                    "gap": 16,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "frame-122",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 217,
+                      "h": 57
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "space-between",
+                          "cross": "start"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "frame-93",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 181,
+                          "h": 57
+                        },
+                        "styles": {
+                          "layout": {
+                            "direction": "column",
+                            "gap": 1,
+                            "align": {
+                              "main": "start",
+                              "cross": "start"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "gradient-graphic-t-shirt",
+                            "type": "TEXT",
+                            "size": {
+                              "w": 181,
+                              "h": 22
+                            },
+                            "content": "Gradient Graphic T-shirt",
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)",
+                              "text": {
+                                "family": "Satoshi",
+                                "size": 16,
+                                "weight": "700",
+                                "align": "left"
+                              }
+                            }
+                          },
+                          {
+                            "name": "frame-92",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 67,
+                              "h": 34
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "column",
+                                "gap": 2,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "size--large",
+                                "type": "TEXT",
+                                "size": {
+                                  "w": 58,
+                                  "h": 16
+                                },
+                                "content": "Size: Large",
+                                "styles": {
+                                  "text": {
+                                    "family": "Satoshi",
+                                    "size": 12,
+                                    "weight": "400",
+                                    "align": "left"
+                                  }
+                                }
+                              },
+                              {
+                                "name": "color--white",
+                                "type": "TEXT",
+                                "size": {
+                                  "w": 67,
+                                  "h": 16
+                                },
+                                "content": "Color: White",
+                                "styles": {
+                                  "text": {
+                                    "family": "Satoshi",
+                                    "size": 12,
+                                    "weight": "400",
+                                    "align": "left"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "frame",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 20,
+                          "h": 20
+                        },
+                        "styles": {
+                          "layout": {
+                            "direction": "row",
+                            "gap": 0,
+                            "align": {
+                              "main": "start",
+                              "cross": "start"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 15,
+                              "h": 16
+                            },
+                            "styles": {
+                              "bg": "rgb(255, 51, 51)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "frame-121",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 217,
+                      "h": 31
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "space-between",
+                          "cross": "center"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "-145",
+                        "type": "TEXT",
+                        "size": {
+                          "w": 45,
+                          "h": 27
+                        },
+                        "content": "$145",
+                        "styles": {
+                          "bg": "rgb(0, 0, 0)",
+                          "text": {
+                            "family": "Satoshi",
+                            "size": 20,
+                            "weight": "700",
+                            "align": "left"
+                          }
+                        }
+                      },
+                      {
+                        "name": "frame-17",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 105,
+                          "h": 31
+                        },
+                        "styles": {
+                          "bg": "rgb(240, 240, 240)",
+                          "radius": 62,
+                          "layout": {
+                            "direction": "row",
+                            "gap": 20,
+                            "align": {
+                              "main": "center",
+                              "cross": "center"
+                            },
+                            "padding": [
+                              14,
+                              20,
+                              14,
+                              20
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "frame",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 16,
+                              "h": 16
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "row",
+                                "gap": 0,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "vector",
+                                "type": "VECTOR",
+                                "size": {
+                                  "w": 13,
+                                  "h": 2
+                                },
+                                "styles": {
+                                  "bg": "rgb(0, 0, 0)"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "name": "1",
+                            "type": "TEXT",
+                            "size": {
+                              "w": 6,
+                              "h": 19
+                            },
+                            "content": "1",
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)",
+                              "text": {
+                                "family": "Satoshi",
+                                "size": 14,
+                                "weight": "500",
+                                "align": "left"
+                              }
+                            }
+                          },
+                          {
+                            "name": "frame",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 16,
+                              "h": 16
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "row",
+                                "gap": 0,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "vector",
+                                "type": "VECTOR",
+                                "size": {
+                                  "w": 13,
+                                  "h": 13
+                                },
+                                "styles": {
+                                  "bg": "rgb(0, 0, 0)"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "line-5",
+            "type": "LINE",
+            "size": {
+              "w": 330,
+              "h": 0
+            },
+            "styles": {
+              "border": {
+                "width": 1,
+                "color": "rgb(0, 0, 0)"
+              }
+            }
+          },
+          {
+            "name": "frame-124",
+            "type": "FRAME",
+            "size": {
+              "w": 330,
+              "h": 99
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 14,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "frame-33",
+                "type": "FRAME",
+                "size": {
+                  "w": 99,
+                  "h": 99
+                },
+                "styles": {
+                  "bg": "rgb(240, 238, 237)",
+                  "radius": 9,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "image-8",
+                    "type": "RECTANGLE",
+                    "size": {
+                      "w": 100,
+                      "h": 149
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-120",
+                "type": "FRAME",
+                "size": {
+                  "w": 217,
+                  "h": 99
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "column",
+                    "gap": 16,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "frame-122",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 217,
+                      "h": 57
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "space-between",
+                          "cross": "start"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "frame-93",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 121,
+                          "h": 57
+                        },
+                        "styles": {
+                          "layout": {
+                            "direction": "column",
+                            "gap": 1,
+                            "align": {
+                              "main": "start",
+                              "cross": "start"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "checkered-shirt",
+                            "type": "TEXT",
+                            "size": {
+                              "w": 121,
+                              "h": 22
+                            },
+                            "content": "Checkered Shirt",
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)",
+                              "text": {
+                                "family": "Satoshi",
+                                "size": 16,
+                                "weight": "700",
+                                "align": "left"
+                              }
+                            }
+                          },
+                          {
+                            "name": "frame-92",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 70,
+                              "h": 34
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "column",
+                                "gap": 2,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "size--medium",
+                                "type": "TEXT",
+                                "size": {
+                                  "w": 70,
+                                  "h": 16
+                                },
+                                "content": "Size: Medium",
+                                "styles": {
+                                  "text": {
+                                    "family": "Satoshi",
+                                    "size": 12,
+                                    "weight": "400",
+                                    "align": "left"
+                                  }
+                                }
+                              },
+                              {
+                                "name": "color--red",
+                                "type": "TEXT",
+                                "size": {
+                                  "w": 57,
+                                  "h": 16
+                                },
+                                "content": "Color: Red",
+                                "styles": {
+                                  "text": {
+                                    "family": "Satoshi",
+                                    "size": 12,
+                                    "weight": "400",
+                                    "align": "left"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "frame",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 20,
+                          "h": 20
+                        },
+                        "styles": {
+                          "layout": {
+                            "direction": "row",
+                            "gap": 0,
+                            "align": {
+                              "main": "start",
+                              "cross": "start"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 15,
+                              "h": 16
+                            },
+                            "styles": {
+                              "bg": "rgb(255, 51, 51)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "frame-121",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 217,
+                      "h": 31
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "space-between",
+                          "cross": "center"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "-180",
+                        "type": "TEXT",
+                        "size": {
+                          "w": 47,
+                          "h": 27
+                        },
+                        "content": "$180",
+                        "styles": {
+                          "bg": "rgb(0, 0, 0)",
+                          "text": {
+                            "family": "Satoshi",
+                            "size": 20,
+                            "weight": "700",
+                            "align": "left"
+                          }
+                        }
+                      },
+                      {
+                        "name": "frame-17",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 105,
+                          "h": 31
+                        },
+                        "styles": {
+                          "bg": "rgb(240, 240, 240)",
+                          "radius": 62,
+                          "layout": {
+                            "direction": "row",
+                            "gap": 20,
+                            "align": {
+                              "main": "center",
+                              "cross": "center"
+                            },
+                            "padding": [
+                              14,
+                              20,
+                              14,
+                              20
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "frame",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 16,
+                              "h": 16
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "row",
+                                "gap": 0,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "vector",
+                                "type": "VECTOR",
+                                "size": {
+                                  "w": 13,
+                                  "h": 2
+                                },
+                                "styles": {
+                                  "bg": "rgb(0, 0, 0)"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "name": "1",
+                            "type": "TEXT",
+                            "size": {
+                              "w": 6,
+                              "h": 19
+                            },
+                            "content": "1",
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)",
+                              "text": {
+                                "family": "Satoshi",
+                                "size": 14,
+                                "weight": "500",
+                                "align": "left"
+                              }
+                            }
+                          },
+                          {
+                            "name": "frame",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 16,
+                              "h": 16
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "row",
+                                "gap": 0,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "vector",
+                                "type": "VECTOR",
+                                "size": {
+                                  "w": 13,
+                                  "h": 13
+                                },
+                                "styles": {
+                                  "bg": "rgb(0, 0, 0)"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "line-6",
+            "type": "LINE",
+            "size": {
+              "w": 330,
+              "h": 0
+            },
+            "styles": {
+              "border": {
+                "width": 1,
+                "color": "rgb(0, 0, 0)"
+              }
+            }
+          },
+          {
+            "name": "frame-125",
+            "type": "FRAME",
+            "size": {
+              "w": 330,
+              "h": 99
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 14,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "frame-33",
+                "type": "FRAME",
+                "size": {
+                  "w": 99,
+                  "h": 99
+                },
+                "styles": {
+                  "bg": "rgb(240, 238, 237)",
+                  "radius": 9,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "image-9",
+                    "type": "RECTANGLE",
+                    "size": {
+                      "w": 80,
+                      "h": 120
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-120",
+                "type": "FRAME",
+                "size": {
+                  "w": 217,
+                  "h": 99
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "column",
+                    "gap": 16,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "frame-122",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 217,
+                      "h": 57
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "space-between",
+                          "cross": "start"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "frame-93",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 120,
+                          "h": 57
+                        },
+                        "styles": {
+                          "layout": {
+                            "direction": "column",
+                            "gap": 1,
+                            "align": {
+                              "main": "start",
+                              "cross": "start"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "skinny-fit-jeans",
+                            "type": "TEXT",
+                            "size": {
+                              "w": 120,
+                              "h": 22
+                            },
+                            "content": "Skinny Fit Jeans",
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)",
+                              "text": {
+                                "family": "Satoshi",
+                                "size": 16,
+                                "weight": "700",
+                                "align": "left"
+                              }
+                            }
+                          },
+                          {
+                            "name": "frame-92",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 59,
+                              "h": 34
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "column",
+                                "gap": 2,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "size--large",
+                                "type": "TEXT",
+                                "size": {
+                                  "w": 58,
+                                  "h": 16
+                                },
+                                "content": "Size: Large",
+                                "styles": {
+                                  "text": {
+                                    "family": "Satoshi",
+                                    "size": 12,
+                                    "weight": "400",
+                                    "align": "left"
+                                  }
+                                }
+                              },
+                              {
+                                "name": "color--blue",
+                                "type": "TEXT",
+                                "size": {
+                                  "w": 59,
+                                  "h": 16
+                                },
+                                "content": "Color: Blue",
+                                "styles": {
+                                  "text": {
+                                    "family": "Satoshi",
+                                    "size": 12,
+                                    "weight": "400",
+                                    "align": "left"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "frame",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 20,
+                          "h": 20
+                        },
+                        "styles": {
+                          "layout": {
+                            "direction": "row",
+                            "gap": 0,
+                            "align": {
+                              "main": "start",
+                              "cross": "start"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "vector",
+                            "type": "VECTOR",
+                            "size": {
+                              "w": 15,
+                              "h": 16
+                            },
+                            "styles": {
+                              "bg": "rgb(255, 51, 51)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "frame-121",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 217,
+                      "h": 31
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "space-between",
+                          "cross": "center"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "-240",
+                        "type": "TEXT",
+                        "size": {
+                          "w": 51,
+                          "h": 27
+                        },
+                        "content": "$240",
+                        "styles": {
+                          "bg": "rgb(0, 0, 0)",
+                          "text": {
+                            "family": "Satoshi",
+                            "size": 20,
+                            "weight": "700",
+                            "align": "left"
+                          }
+                        }
+                      },
+                      {
+                        "name": "frame-17",
+                        "type": "FRAME",
+                        "size": {
+                          "w": 105,
+                          "h": 31
+                        },
+                        "styles": {
+                          "bg": "rgb(240, 240, 240)",
+                          "radius": 62,
+                          "layout": {
+                            "direction": "row",
+                            "gap": 20,
+                            "align": {
+                              "main": "center",
+                              "cross": "center"
+                            },
+                            "padding": [
+                              14,
+                              20,
+                              14,
+                              20
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "name": "frame",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 16,
+                              "h": 16
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "row",
+                                "gap": 0,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "vector",
+                                "type": "VECTOR",
+                                "size": {
+                                  "w": 13,
+                                  "h": 2
+                                },
+                                "styles": {
+                                  "bg": "rgb(0, 0, 0)"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "name": "1",
+                            "type": "TEXT",
+                            "size": {
+                              "w": 6,
+                              "h": 19
+                            },
+                            "content": "1",
+                            "styles": {
+                              "bg": "rgb(0, 0, 0)",
+                              "text": {
+                                "family": "Satoshi",
+                                "size": 14,
+                                "weight": "500",
+                                "align": "left"
+                              }
+                            }
+                          },
+                          {
+                            "name": "frame",
+                            "type": "FRAME",
+                            "size": {
+                              "w": 16,
+                              "h": 16
+                            },
+                            "styles": {
+                              "layout": {
+                                "direction": "row",
+                                "gap": 0,
+                                "align": {
+                                  "main": "start",
+                                  "cross": "start"
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "name": "vector",
+                                "type": "VECTOR",
+                                "size": {
+                                  "w": 13,
+                                  "h": 13
+                                },
+                                "styles": {
+                                  "bg": "rgb(0, 0, 0)"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "frame-28",
+        "type": "FRAME",
+        "size": {
+          "w": 358,
+          "h": 390
+        },
+        "styles": {
+          "border": {
+            "width": 1,
+            "color": "rgb(0, 0, 0)"
+          },
+          "radius": 20,
+          "layout": {
+            "direction": "column",
+            "gap": 16,
+            "align": {
+              "main": "start",
+              "cross": "start"
+            },
+            "padding": [
+              20,
+              20,
+              20,
+              20
+            ]
+          }
+        },
+        "children": [
+          {
+            "name": "order-summary",
+            "type": "TEXT",
+            "size": {
+              "w": 149,
+              "h": 27
+            },
+            "content": "Order Summary",
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "text": {
+                "family": "Satoshi",
+                "size": 20,
+                "weight": "700",
+                "align": "left"
+              }
+            }
+          },
+          {
+            "name": "frame-102",
+            "type": "FRAME",
+            "size": {
+              "w": 318,
+              "h": 173
+            },
+            "styles": {
+              "layout": {
+                "direction": "column",
+                "gap": 20,
+                "align": {
+                  "main": "start",
+                  "cross": "start"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "frame-96",
+                "type": "FRAME",
+                "size": {
+                  "w": 318,
+                  "h": 22
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "row",
+                    "gap": 24,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "center"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "subtotal",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 58,
+                      "h": 22
+                    },
+                    "content": "Subtotal",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "400",
+                        "align": "left"
+                      }
+                    }
+                  },
+                  {
+                    "name": "-565",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 39,
+                      "h": 22
+                    },
+                    "content": "$565",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "700",
+                        "align": "right"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-97",
+                "type": "FRAME",
+                "size": {
+                  "w": 318,
+                  "h": 22
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "row",
+                    "gap": 24,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "center"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "discount---20--",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 115,
+                      "h": 22
+                    },
+                    "content": "Discount (-20%)",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "400",
+                        "align": "left"
+                      }
+                    }
+                  },
+                  {
+                    "name": "--113",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 39,
+                      "h": 22
+                    },
+                    "content": "-$113",
+                    "styles": {
+                      "bg": "rgb(255, 51, 51)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "700",
+                        "align": "right"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-98",
+                "type": "FRAME",
+                "size": {
+                  "w": 318,
+                  "h": 22
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "row",
+                    "gap": 24,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "center"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "delivery-fee",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 86,
+                      "h": 22
+                    },
+                    "content": "Delivery Fee",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "400",
+                        "align": "left"
+                      }
+                    }
+                  },
+                  {
+                    "name": "-15",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 26,
+                      "h": 22
+                    },
+                    "content": "$15",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "700",
+                        "align": "right"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "line-6",
+                "type": "LINE",
+                "size": {
+                  "w": 318,
+                  "h": 0
+                },
+                "styles": {
+                  "border": {
+                    "width": 1,
+                    "color": "rgb(0, 0, 0)"
+                  }
+                }
+              },
+              {
+                "name": "frame-99",
+                "type": "FRAME",
+                "size": {
+                  "w": 318,
+                  "h": 27
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "row",
+                    "gap": 24,
+                    "align": {
+                      "main": "space-between",
+                      "cross": "center"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "total",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 33,
+                      "h": 22
+                    },
+                    "content": "Total",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 16,
+                        "weight": "400",
+                        "align": "left"
+                      }
+                    }
+                  },
+                  {
+                    "name": "-467",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 47,
+                      "h": 27
+                    },
+                    "content": "$467",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 20,
+                        "weight": "700",
+                        "align": "right"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "frame-101",
+            "type": "FRAME",
+            "size": {
+              "w": 318,
+              "h": 48
+            },
+            "styles": {
+              "layout": {
+                "direction": "row",
+                "gap": 12,
+                "align": {
+                  "main": "center",
+                  "cross": "center"
+                }
+              }
+            },
+            "children": [
+              {
+                "name": "frame-3",
+                "type": "FRAME",
+                "size": {
+                  "w": 218,
+                  "h": 48
+                },
+                "styles": {
+                  "bg": "rgb(240, 240, 240)",
+                  "radius": 62,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 10,
+                    "align": {
+                      "main": "start",
+                      "cross": "center"
+                    },
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "name": "frame",
+                    "type": "FRAME",
+                    "size": {
+                      "w": 20,
+                      "h": 20
+                    },
+                    "styles": {
+                      "layout": {
+                        "direction": "row",
+                        "gap": 0,
+                        "align": {
+                          "main": "start",
+                          "cross": "start"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "name": "vector",
+                        "type": "VECTOR",
+                        "size": {
+                          "w": 18,
+                          "h": 18
+                        },
+                        "styles": {
+                          "bg": "rgb(0, 0, 0)"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "add-promo-code",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 105,
+                      "h": 19
+                    },
+                    "content": "Add promo code",
+                    "styles": {
+                      "bg": "rgb(0, 0, 0)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 14,
+                        "weight": "400",
+                        "align": "left"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "frame-100",
+                "type": "FRAME",
+                "size": {
+                  "w": 88,
+                  "h": 48
+                },
+                "styles": {
+                  "bg": "rgb(0, 0, 0)",
+                  "radius": 62,
+                  "layout": {
+                    "direction": "row",
+                    "gap": 12,
+                    "align": {
+                      "main": "center",
+                      "cross": "center"
+                    },
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "name": "apply",
+                    "type": "TEXT",
+                    "size": {
+                      "w": 37,
+                      "h": 19
+                    },
+                    "content": "Apply",
+                    "styles": {
+                      "bg": "rgb(255, 255, 255)",
+                      "text": {
+                        "family": "Satoshi",
+                        "size": 14,
+                        "weight": "500",
+                        "align": "left"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "frame-14",
+            "type": "FRAME",
+            "size": {
+              "w": 318,
+              "h": 54
+            },
+            "styles": {
+              "bg": "rgb(0, 0, 0)",
+              "radius": 62,
+              "layout": {
+                "direction": "row",
+                "gap": 12,
+                "align": {
+                  "main": "center",
+                  "cross": "center"
+                },
+                "padding": [
+                  16,
+                  54,
+                  16,
+                  54
+                ]
+              }
+            },
+            "children": [
+              {
+                "name": "go-to-checkout",
+                "type": "TEXT",
+                "size": {
+                  "w": 100,
+                  "h": 19
+                },
+                "content": "Go to Checkout",
+                "styles": {
+                  "bg": "rgb(255, 255, 255)",
+                  "text": {
+                    "family": "Satoshi",
+                    "size": 14,
+                    "weight": "500",
+                    "align": "left"
+                  }
+                }
+              },
+              {
+                "name": "arrow-down-bold-1",
+                "type": "FRAME",
+                "size": {
+                  "w": 20,
+                  "h": 20
+                },
+                "styles": {
+                  "layout": {
+                    "direction": "row",
+                    "gap": 0,
+                    "align": {
+                      "main": "start",
+                      "cross": "start"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "name": "vector",
+                    "type": "VECTOR",
+                    "size": {
+                      "w": 13,
+                      "h": 16
+                    },
+                    "styles": {
+                      "bg": "rgb(255, 255, 255)"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "components": 0,
+    "instances": 0,
+    "frames": 70,
+    "texts": 46,
+    "hasAutoLayout": true,
+    "hasEffects": true
+  }
+}
