@@ -3,49 +3,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import rectangle2 from "@mui/icons-material/Star";
-import star12 from "@mui/icons-material/Star";
-import star13 from "@mui/icons-material/Star";
-import star14 from "@mui/icons-material/Star";
-import star15 from "@mui/icons-material/Star";
-import star16 from "@mui/icons-material/Star";
-import star17 from "@mui/icons-material/Star";
-import star18 from "@mui/icons-material/Star";
-import star1 from "@mui/icons-material/Star";
-import star22 from "@mui/icons-material/Star";
-import star23 from "@mui/icons-material/Star";
-import star24 from "@mui/icons-material/Star";
-import star25 from "@mui/icons-material/Star";
-import star26 from "@mui/icons-material/Star";
-import star27 from "@mui/icons-material/Star";
-import star28 from "@mui/icons-material/Star";
-import star2 from "@mui/icons-material/Star";
-import star32 from "@mui/icons-material/Star";
-import star33 from "@mui/icons-material/Star";
-import star34 from "@mui/icons-material/Star";
-import star35 from "@mui/icons-material/Star";
-import star36 from "@mui/icons-material/Star";
-import star37 from "@mui/icons-material/Star";
-import star38 from "@mui/icons-material/Star";
-import star3 from "@mui/icons-material/Star";
-import star42 from "@mui/icons-material/Star";
-import star43 from "@mui/icons-material/Star";
-import star44 from "@mui/icons-material/Star";
-import star45 from "@mui/icons-material/Star";
-import star46 from "@mui/icons-material/Star";
-import star4 from "@mui/icons-material/Star";
-import star52 from "@mui/icons-material/Star";
-import star53 from "@mui/icons-material/Star";
-import star54 from "@mui/icons-material/Star";
-import star55 from "@mui/icons-material/Star";
-import star56 from "@mui/icons-material/Star";
-import star5 from "@mui/icons-material/Star";
-import vector6 from "@mui/icons-material/Star";
-import vector7 from "@mui/icons-material/Star";
-import vector5 from "@mui/icons-material/Star";
-import vector10 from "@mui/icons-material/Star";
-import vector11 from "@mui/icons-material/Star";
-import { Autocomplete, Box, Button, Divider, IconButton, Stack, TextField, Typography } from "@mui/material";
+import { Autocomplete, Box, Button, Divider, IconButton, Stack, TextField, Typography, Rating } from "@mui/material";
 import React from "react";
 import { BrowseByDressStyleSection } from "./BrowseByDressStyleSection";
 import { FooterSection } from "./FooterSection";
@@ -55,26 +13,26 @@ import { StayUpdatedSection } from "./StayUpdatedSection";
 import { TestimonialsSection } from "./TestimonialsSection";
 import { ThemeProvider } from "./ThemeProvider";
 import { TopSellingSection } from "./TopSellingSection";
+// image assets in public folder
+const rectangle2 = "/assets/homepage/rectangle2.png";
+const vector1 = "/assets/homepage/vector1.png";
+const vector2 = "/assets/homepage/vector2.png";
+const vector3 = "/assets/homepage/vector3.png";
+const vector4 = "/assets/homepage/vector4.png";
+const vector5 = "/assets/homepage/vector5.png";
 
 const image7 = "/assets/homepage/image7.png";
-const image82 = "/assets/homepage/image7.png";
-const image8 = "/assets/homepage/image7.png";
-const image92 = "/assets/homepage/image7.png";
-const image9 = "/assets/homepage/image7.png";
-const image102 = "/assets/homepage/image7.png";
-const image10 = "/assets/homepage/image7.png";
-const image1 = "/assets/homepage/image7.png";
+const image8 = "/assets/homepage/image8.png";
+const image9 = "/assets/homepage/image9.png";
+const image10 = "/assets/homepage/image10.png";
+
+const image11 = "/assets/homepage/image11.png";
+const image12 = "/assets/homepage/image12.png";
+const image13 = "/assets/homepage/image13.png";
+const image14 = "/assets/homepage/image14.png";
 
 const newArrivalsProducts = [
-  {
-    id: 1,
-    image: image7,
-    name: "T-shirt with Tape Details",
-    rating: 4.5,
-    ratingCount: 5,
-    price: 120,
-    stars: [star1, star2, star3, star4, star5],
-  },
+  { id: 1, image: image7, name: "T-shirt with Tape Details", rating: 4.5, ratingCount: 5, price: 120 },
   {
     id: 2,
     image: image8,
@@ -84,69 +42,16 @@ const newArrivalsProducts = [
     price: 240,
     originalPrice: 260,
     discount: 20,
-    stars: [star12, star22, star32, star52],
   },
-  {
-    id: 3,
-    image: image9,
-    name: "Checkered Shirt",
-    rating: 4.5,
-    ratingCount: 5,
-    price: 180,
-    stars: [star13, star23, star33, star42, star53],
-  },
-  {
-    id: 4,
-    image: image10,
-    name: "Sleeve Striped T-shirt",
-    rating: 4.5,
-    ratingCount: 5,
-    price: 130,
-    originalPrice: 160,
-    discount: 30,
-    stars: [star14, star24, star34, star43, star54],
-  },
+  { id: 3, image: image9, name: "Checkered Shirt", rating: 4.5, ratingCount: 5, price: 180 },
+  { id: 4, image: image10, name: "Sleeve Striped T-shirt", rating: 4.5, ratingCount: 5, price: 130, originalPrice: 160, discount: 30 },
 ];
 
 const topSellingProducts = [
-  {
-    id: 1,
-    image: image1,
-    name: "Vertical Striped Shirt",
-    rating: 5.0,
-    ratingCount: 5,
-    price: 212,
-    originalPrice: 232,
-    discount: 20,
-    stars: [star15, star25, star35, star44, star56],
-  },
-  {
-    id: 2,
-    image: image82,
-    name: "Courage Graphic T-shirt",
-    rating: 4.0,
-    ratingCount: 5,
-    price: 145,
-    stars: [star16, star26, star36, star45],
-  },
-  {
-    id: 3,
-    image: image92,
-    name: "Loose Fit Bermuda Shorts",
-    rating: 3.0,
-    ratingCount: 5,
-    price: 80,
-    stars: [star17, star27, star37],
-  },
-  {
-    id: 4,
-    image: image102,
-    name: "Faded Skinny Jeans",
-    rating: 4.5,
-    ratingCount: 5,
-    price: 210,
-    stars: [star18, star28, star38, star46, star55],
-  },
+  { id: 1, image: image11, name: "Vertical Striped Shirt", rating: 5.0, ratingCount: 5, price: 212, originalPrice: 232, discount: 20 },
+  { id: 2, image: image12, name: "Courage Graphic T-shirt", rating: 4.0, ratingCount: 5, price: 145 },
+  { id: 3, image: image13, name: "Loose Fit Bermuda Shorts", rating: 3.0, ratingCount: 5, price: 80 },
+  { id: 4, image: image14, name: "Faded Skinny Jeans", rating: 4.5, ratingCount: 5, price: 210 },
 ];
 
 const statistics = [
@@ -158,20 +63,20 @@ const statistics = [
 const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"];
 
 const brandLogos = [
-  { name: "VERSACE", image: vector6 },
-  { name: "ZARA", image: vector7 },
-  { name: "GUCCI", image: vector10 },
-  { name: "PRADA", image: vector11 },
+  { name: "VERSACE", image: vector1 },
+  { name: "ZARA", image: vector2 },
+  { name: "GUCCI", image: vector3 },
+  { name: "PRADA", image: vector4 },
   { name: "Calvin Klein", image: vector5 },
 ];
 
-const ProductCard = ({ product, showViewAll = false }: any) => {
+const ProductCard = ({ product }: { product: any }) => {
   return (
-    <Stack spacing={1}>
+    <Stack spacing={1} sx={{ width: 295 }}>
       <Box
         sx={{
-          width: "295px",
-          height: "298px",
+          width: "100%",
+          height: 298,
           backgroundColor: "#f0eeed",
           borderRadius: "20px",
           overflow: "hidden",
@@ -179,105 +84,42 @@ const ProductCard = ({ product, showViewAll = false }: any) => {
           alignItems: "center",
           justifyContent: "center",
         }}>
-        <img
-          src={product.image}
-          alt={product.name}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
+        <img src={product.image} alt={product.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </Box>
 
-      <Typography
-        sx={{
-          fontFamily: "'Satoshi-Bold', Helvetica",
-          fontWeight: 700,
-          fontSize: "20px",
-          lineHeight: "27px",
-          color: "#000000",
-        }}>
+      <Typography sx={{ fontFamily: "'Satoshi-Bold', Helvetica", fontWeight: 700, fontSize: 20, lineHeight: "27px" }}>
         {product.name}
       </Typography>
 
-      <Stack direction="row" spacing={1.625} alignItems="center">
-        <Stack direction="row" spacing={0.66} alignItems="center">
-          {product.stars.map((star: string, index: number) => {
-            // If the star is a string (image path), render an <img>.
-            if (typeof star === "string") {
-              const isSmall = star.includes("star-5");
-              return (
-                <img
-                  key={index}
-                  src={star}
-                  alt="Star"
-                  style={{
-                    width: isSmall ? "8.79px" : "17.58px",
-                    height: "16.72px",
-                  }}
-                />
-              );
-            }
-
-            // Otherwise assume it's a React component (icon) and render it.
-            const Icon = star as React.ElementType;
-            return <Icon key={index} style={{ width: "17.58px", height: "16.72px" }} />;
-          })}
-        </Stack>
-        <Typography
-          sx={{
-            fontFamily: "'Satoshi-Regular', Helvetica",
-            fontWeight: 400,
-            fontSize: "14px",
-            lineHeight: "normal",
-          }}>
-          <span style={{ color: "#000000" }}>{product.rating}/</span>
-          <span style={{ color: "#00000099" }}>{product.ratingCount}</span>
+      <Stack direction="row" spacing={1} alignItems="center">
+        <Rating value={product.rating} precision={0.5} readOnly size="small" sx={{ color: "#FFC633" }} />
+        <Typography sx={{ fontFamily: "'Satoshi-Regular', Helvetica", fontWeight: 400, fontSize: 14 }}>
+          {" "}
+          {product.rating} / {product.ratingCount}
         </Typography>
       </Stack>
 
       <Stack direction="row" spacing={1.25} alignItems="center">
-        <Typography
-          sx={{
-            fontFamily: "'Satoshi-Bold', Helvetica",
-            fontWeight: 700,
-            fontSize: "24px",
-            lineHeight: "32px",
-            color: "#000000",
-          }}>
-          ${product.price}
-        </Typography>
+        <Typography sx={{ fontFamily: "'Satoshi-Bold', Helvetica", fontWeight: 700, fontSize: 24 }}>${product.price}</Typography>
         {product.originalPrice && (
           <>
             <Typography
               sx={{
                 fontFamily: "'Satoshi-Bold', Helvetica",
                 fontWeight: 700,
-                fontSize: "24px",
-                lineHeight: "32px",
+                fontSize: 24,
                 color: "#00000066",
                 textDecoration: "line-through",
               }}>
               ${product.originalPrice}
             </Typography>
-            <Box
-              sx={{
-                backgroundColor: "#ff33331a",
-                borderRadius: "62px",
-                padding: "6px 14px",
-              }}>
-              <Typography
-                sx={{
-                  fontFamily: "'Satoshi-Medium', Helvetica",
-                  fontWeight: 500,
-                  fontSize: "12px",
-                  lineHeight: "normal",
-                  color: "#ff3333",
-                }}>
-                -{product.discount}%
-              </Typography>
-            </Box>
+            {product.discount && (
+              <Box sx={{ backgroundColor: "#ff33331a", borderRadius: "62px", padding: "6px 14px" }}>
+                <Typography sx={{ fontFamily: "'Satoshi-Medium', Helvetica", fontWeight: 500, fontSize: 12, color: "#ff3333" }}>
+                  -{product.discount}%
+                </Typography>
+              </Box>
+            )}
           </>
         )}
       </Stack>
@@ -453,26 +295,12 @@ const Homepage = (): JSX.Element => {
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}>
-          <Box
-            sx={{
-              position: "absolute",
-              top: "103px",
-              right: "104px",
-              width: "104px",
-              height: "104px",
-            }}>
-            <img src={vector6} alt="Decoration" style={{ width: "100%", height: "100%" }} />
+          <Box sx={{ position: "absolute", top: "103px", right: "104px", width: "104px", height: "104px" }}>
+            <img src={vector1} alt="Decoration" style={{ width: "100%", height: "100%" }} />
           </Box>
 
-          <Box
-            sx={{
-              position: "absolute",
-              top: "296px",
-              left: "750px",
-              width: "56px",
-              height: "1px",
-            }}>
-            <img src={vector7} alt="Decoration" style={{ width: "100%", height: "100%" }} />
+          <Box sx={{ position: "absolute", top: "296px", left: "750px", width: "56px", height: "56px" }}>
+            <img src={vector2} alt="Decoration" style={{ width: "100%", height: "100%" }} />
           </Box>
 
           <Stack
@@ -571,21 +399,8 @@ const Homepage = (): JSX.Element => {
           }}>
           <Stack direction="row" spacing={10} alignItems="center" justifyContent="center" sx={{ width: "1240px" }}>
             {brandLogos.map((brand, index) => (
-              <Box
-                key={index}
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}>
-                <img
-                  src={brand.image}
-                  alt={brand.name}
-                  style={{
-                    maxHeight: "38px",
-                    objectFit: "contain",
-                  }}
-                />
+              <Box key={index} sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <img src={brand.image} alt={brand.name} style={{ maxHeight: "38px", objectFit: "contain" }} />
               </Box>
             ))}
           </Stack>

@@ -1,65 +1,76 @@
-import CheckCircle from "@mui/icons-material/CheckCircle";
-import Star from "@mui/icons-material/Star";
-import { Box, Stack, Typography } from "@mui/material";
-import React from "react";
+import { Box, Grid, Typography } from "@mui/material";
+
+const image15 = "/assets/homepage/image15.png";
+const image16 = "/assets/homepage/image16.png";
+const image17 = "/assets/homepage/image17.png";
+const image18 = "/assets/homepage/image18.png";
+
+const dressStyles = [
+  { id: 1, title: "Casual", image: image15, gridSize: { xs: 12, sm: 6 } },
+  { id: 2, title: "Formal", image: image16, gridSize: { xs: 12, sm: 6 } },
+  { id: 3, title: "Party", image: image17, gridSize: { xs: 12, sm: 6 } },
+  { id: 4, title: "Gym", image: image18, gridSize: { xs: 12, sm: 6 } },
+];
 
 export const BrowseByDressStyleSection = (): JSX.Element => {
-  const stars = [1, 2, 3, 4, 5];
-
   return (
     <Box
       sx={{
-        border: "1px solid rgba(0, 0, 0, 0.1)",
-        borderRadius: "20px",
-        padding: "28px 32px",
-        position: "relative",
+        bgcolor: "#efefef",
+        borderRadius: "40px",
+        overflow: "hidden",
+        py: "70px",
+        px: "64px",
       }}>
-      <Stack spacing={2}>
-        <Stack direction="row" spacing={0.8}>
-          {stars.map((star) => (
-            <Star
-              key={star}
-              sx={{
-                color: "#FFC633",
-                fontSize: "22.58px",
-              }}
-            />
-          ))}
-        </Stack>
+      <Typography
+        sx={{
+          fontFamily: "'Integral CF-Bold', Helvetica",
+          fontWeight: 700,
+          fontSize: "48px",
+          color: "#000000",
+          textAlign: "center",
+          mb: "70px",
+        }}>
+        BROWSE BY DRESS STYLE
+      </Typography>
 
-        <Stack spacing={1.5}>
-          <Stack direction="row" spacing={0.5} alignItems="center">
-            <Typography
+      <Grid container spacing={2.5}>
+        {dressStyles.map((style) => (
+          <Grid item {...style.gridSize} key={style.id}>
+            <Box
               sx={{
-                fontFamily: "'Satoshi-Bold', Helvetica",
-                fontWeight: 700,
-                fontSize: "20px",
-                lineHeight: "22px",
-                color: "#000000",
+                position: "relative",
+                bgcolor: "#ffffff",
+                borderRadius: "20px",
+                overflow: "hidden",
+                height: "289px",
               }}>
-              Mooen
-            </Typography>
-            <CheckCircle
-              sx={{
-                color: "#01AB31",
-                fontSize: "24px",
-              }}
-            />
-          </Stack>
-
-          <Typography
-            sx={{
-              fontFamily: "'Satoshi-Regular', Helvetica",
-              fontWeight: 400,
-              fontSize: "16px",
-              lineHeight: "22px",
-              color: "rgba(0, 0, 0, 0.6)",
-            }}>
-            "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The
-            selection of clothes is not only diverse but also on-point with the latest trends."
-          </Typography>
-        </Stack>
-      </Stack>
+              <Box
+                component="img"
+                src={style.image}
+                alt={style.title}
+                sx={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+              />
+              <Typography
+                sx={{
+                  position: "absolute",
+                  top: "25px",
+                  left: "36px",
+                  fontFamily: "'Satoshi-Bold', Helvetica",
+                  fontWeight: 700,
+                  fontSize: "36px",
+                  color: "#000000",
+                }}>
+                {style.title}
+              </Typography>
+            </Box>
+          </Grid>
+        ))}
+      </Grid>
     </Box>
   );
 };

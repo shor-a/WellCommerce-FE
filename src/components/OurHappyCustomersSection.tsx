@@ -1,77 +1,63 @@
-import { Box, Grid, Typography } from "@mui/material";
+import { CheckCircle, Star } from "@mui/icons-material";
+import { Box, Grid, Stack, Typography } from "@mui/material";
 import React from "react";
 
-const image11 = "/assets/homepage/image7.png";
-const image12 = "/assets/homepage/image7.png";
-const image13 = "/assets/homepage/image7.png";
-const image14 = "/assets/homepage/image7.png";
-
-const dressStyles = [
-  { id: 1, title: "Casual", image: image11, gridSize: { xs: 12, sm: 5 } },
-  { id: 2, title: "Formal", image: image13, gridSize: { xs: 12, sm: 7 } },
-  { id: 3, title: "Party", image: image12, gridSize: { xs: 12, sm: 7 } },
-  { id: 4, title: "Gym", image: image14, gridSize: { xs: 12, sm: 5 } },
-];
-
 export const OurHappyCustomersSection = (): JSX.Element => {
+  const stars = [1, 2, 3, 4, 5];
   return (
     <Box
       sx={{
-        bgcolor: "#efefef",
-        borderRadius: "40px",
-        overflow: "hidden",
-        py: "70px",
-        px: "64px",
+        border: "1px solid rgba(0, 0, 0, 0.1)",
+        borderRadius: "20px",
+        padding: "28px 32px",
+        position: "relative",
       }}>
-      <Typography
-        sx={{
-          fontFamily: "'Integral CF-Bold', Helvetica",
-          fontWeight: 700,
-          fontSize: "48px",
-          color: "#000000",
-          textAlign: "center",
-          mb: "70px",
-        }}>
-        BROWSE BY dress STYLE
-      </Typography>
-
-      <Grid container spacing={2.5}>
-        {dressStyles.map((style) => (
-          <Grid item {...style.gridSize} key={style.id}>
-            <Box
+      <Stack spacing={2}>
+        <Stack direction="row" spacing={0.8}>
+          {stars.map((star) => (
+            <Star
+              key={star}
               sx={{
-                position: "relative",
-                bgcolor: "#ffffff",
-                borderRadius: "20px",
-                overflow: "hidden",
-                height: "289px",
+                color: "#FFC633",
+                fontSize: "22.58px",
+              }}
+            />
+          ))}
+        </Stack>
+
+        <Stack spacing={1.5}>
+          <Stack direction="row" spacing={0.5} alignItems="center">
+            <Typography
+              sx={{
+                fontFamily: "'Satoshi-Bold', Helvetica",
+                fontWeight: 700,
+                fontSize: "20px",
+                lineHeight: "22px",
+                color: "#000000",
               }}>
-              <Box
-                component="img"
-                src={style.image}
-                alt={style.title}
-                sx={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
-              <Typography
-                sx={{
-                  position: "absolute",
-                  top: "25px",
-                  left: "36px",
-                  fontFamily: "'Satoshi-Bold', Helvetica",
-                  fontWeight: 700,
-                  fontSize: "36px",
-                  color: "#000000",
-                }}>
-                {style.title}
-              </Typography>
-            </Box>
-          </Grid>
-        ))}
-      </Grid>
+              Mooen
+            </Typography>
+            <CheckCircle
+              sx={{
+                color: "#01AB31",
+                fontSize: "24px",
+              }}
+            />
+          </Stack>
+
+          <Typography
+            sx={{
+              fontFamily: "'Satoshi-Regular', Helvetica",
+              fontWeight: 400,
+              fontSize: "16px",
+              lineHeight: "22px",
+              color: "rgba(0, 0, 0, 0.6)",
+            }}>
+            "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The
+            selection of clothes is not only diverse but also on-point with the latest trends."
+          </Typography>
+        </Stack>
+      </Stack>
     </Box>
   );
 };

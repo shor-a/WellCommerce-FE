@@ -34,11 +34,11 @@ const footerLinks = {
 };
 
 const paymentMethods = [
-  "https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5e/Google_Pay_Logo.svg",
+  "/assets/homepage/visa.png",
+  "/assets/homepage/mastercard.png",
+  "/assets/homepage/paypal.png",
+  "/assets/homepage/gpay.png",
+  "/assets/homepage/googlepay.png",
 ];
 
 export const TestimonialsSection = (): JSX.Element => {
