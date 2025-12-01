@@ -1,5 +1,5 @@
 import { CheckCircle, Star } from "@mui/icons-material";
-import { Box, Grid, Stack, Typography } from "@mui/material";
+import { Box, Grid, Rating, Stack, Typography } from "@mui/material";
 import React from "react";
 
 export const OurHappyCustomersSection = (): JSX.Element => {

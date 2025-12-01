@@ -512,19 +512,14 @@ const Homepage = (): JSX.Element => {
           </Button>
         </Stack>
 
+        <NewArrivalsSection />
+        <TopSellingSection />
         <BrowseByDressStyleSection />
-
         <OurHappyCustomersSection />
 
-        <TestimonialsSection />
-
         <StayUpdatedSection />
-
+        <TestimonialsSection />
         <FooterSection />
-
-        <NewArrivalsSection />
-
-        <TopSellingSection />
       </Box>
     </ThemeProvider>
   );
