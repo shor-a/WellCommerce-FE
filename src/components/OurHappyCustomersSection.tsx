@@ -9,6 +9,11 @@ import {
   reviewsContainerSx,
   reviewsRowSx,
   reviewPaperSx,
+  blurredSx,
+  nameSx,
+  reviewTextSx,
+  navButtonBoxSx,
+  navButtonIconSx,
   starSx,
   checkIconSx,
   navButtonsSx,
@@ -63,7 +68,7 @@ export const OurHappyCustomersSection = () => {
         <Box sx={reviewsContainerSx}>
           <Stack direction="row" spacing={3} sx={reviewsRowSx}>
             {customerReviews.map((review, index) => {
-              const paperSx = { ...reviewPaperSx, ...(review.blurred ? { filter: "blur(2px)" } : {}) } as SxProps<Theme>;
+              const paperSx = { ...reviewPaperSx, ...(review.blurred ? blurredSx : {}) } as SxProps<Theme>;
               return (
                 <Paper key={index} elevation={0} sx={paperSx}>
                   <Stack spacing={2}>
@@ -75,16 +80,11 @@ export const OurHappyCustomersSection = () => {
 
                     <Stack spacing={1.5}>
                       <Stack direction="row" spacing={0.5} alignItems="center">
-                        <Typography sx={{ fontWeight: 700, fontSize: "20px", fontFamily: "Satoshi, sans-serif" }}>
-                          {review.name}
-                        </Typography>
+                        <Typography sx={nameSx}>{review.name}</Typography>
                         <CheckCircle sx={checkIconSx} />
                       </Stack>
 
-                      <Typography
-                        sx={{ color: "rgba(0, 0, 0, 0.6)", fontSize: "16px", lineHeight: "22px", fontFamily: "Satoshi, sans-serif" }}>
-                        {'"' + review.review + '"'}
-                      </Typography>
+                      <Typography sx={reviewTextSx}>{'"' + review.review + '"'}</Typography>
                     </Stack>
                   </Stack>
                 </Paper>
@@ -93,27 +93,11 @@ export const OurHappyCustomersSection = () => {
           </Stack>
 
           <Stack direction="row" spacing={1} sx={navButtonsSx}>
-            <Box
-              sx={{
-                width: "24px",
-                height: "24px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-              }}>
-              <ArrowBackIos sx={{ fontSize: "16px", color: "#000" }} />
+            <Box sx={navButtonBoxSx}>
+              <ArrowBackIos sx={navButtonIconSx} />
             </Box>
-            <Box
-              sx={{
-                width: "24px",
-                height: "24px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-              }}>
-              <ArrowForwardIos sx={{ fontSize: "16px", color: "#000" }} />
+            <Box sx={navButtonBoxSx}>
+              <ArrowForwardIos sx={navButtonIconSx} />
             </Box>
           </Stack>
         </Box>

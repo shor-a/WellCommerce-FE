@@ -1,8 +1,6 @@
 import { SxProps, Theme } from "@mui/material";
 
 export const rootSx: SxProps<Theme> = { width: "100%", py: 8, position: "relative" };
-export const stackSx: SxProps<Theme> = { spacing: 6, alignItems: "center" } as any;
-
 export const titleSx: SxProps<Theme> = {
   fontWeight: 700,
   fontSize: "48px",
@@ -23,6 +21,33 @@ export const reviewPaperSx: SxProps<Theme> = {
 };
 
 export const blurredSx: SxProps<Theme> = { filter: "blur(2px)" };
+
+// Typography for reviewer name
+export const nameSx: SxProps<Theme> = {
+  fontWeight: 700,
+  fontSize: "20px",
+  fontFamily: "Satoshi, sans-serif",
+};
+
+// Typography for the review body text
+export const reviewTextSx: SxProps<Theme> = {
+  color: "rgba(0, 0, 0, 0.6)",
+  fontSize: "16px",
+  lineHeight: "22px",
+  fontFamily: "Satoshi, sans-serif",
+};
+
+// Reusable nav button box for the left/right arrows
+export const navButtonBoxSx: SxProps<Theme> = {
+  width: "24px",
+  height: "24px",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  cursor: "pointer",
+};
+
+export const navButtonIconSx: SxProps<Theme> = { fontSize: "16px", color: "#000" };
 
 export const starSx: SxProps<Theme> = { color: "#FFC633", fontSize: "22px" };
 
