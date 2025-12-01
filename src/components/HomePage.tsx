@@ -10,7 +10,6 @@ import { FooterSection } from "./FooterSection";
 import { NewArrivalsSection } from "./NewArrivalsSection";
 import { OurHappyCustomersSection } from "./OurHappyCustomersSection";
 import { StayUpdatedSection } from "./StayUpdatedSection";
-import { TestimonialsSection } from "./TestimonialsSection";
 import { ThemeProvider } from "./ThemeProvider";
 import { TopSellingSection } from "./TopSellingSection";
 // image assets in public folder
@@ -516,9 +515,7 @@ const Homepage = (): JSX.Element => {
         <TopSellingSection />
         <BrowseByDressStyleSection />
         <OurHappyCustomersSection />
-
         <StayUpdatedSection />
-        <TestimonialsSection />
         <FooterSection />
       </Box>
     </ThemeProvider>
