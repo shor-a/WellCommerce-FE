@@ -203,17 +203,27 @@ const ProductCard = ({ product, showViewAll = false }: any) => {
 
       <Stack direction="row" spacing={1.625} alignItems="center">
         <Stack direction="row" spacing={0.66} alignItems="center">
-          {/* {product.stars.map((star: string, index: number) => (
-            <img
-              key={index}
-              src={star}
-              alt="Star"
-              style={{
-                width: star.includes("star-5") ? "8.79px" : "17.58px",
-                height: "16.72px",
-              }}
-            />
-          ))} */}
+          {product.stars.map((star: string, index: number) => {
+            // If the star is a string (image path), render an <img>.
+            if (typeof star === "string") {
+              const isSmall = star.includes("star-5");
+              return (
+                <img
+                  key={index}
+                  src={star}
+                  alt="Star"
+                  style={{
+                    width: isSmall ? "8.79px" : "17.58px",
+                    height: "16.72px",
+                  }}
+                />
+              );
+            }
+
+            // Otherwise assume it's a React component (icon) and render it.
+            const Icon = star as React.ElementType;
+            return <Icon key={index} style={{ width: "17.58px", height: "16.72px" }} />;
+          })}
         </Stack>
         <Typography
           sx={{
