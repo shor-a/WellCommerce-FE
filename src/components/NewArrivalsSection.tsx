@@ -1,6 +1,6 @@
 import { Button, Divider, Stack, Typography } from "@mui/material";
 import { ProductCard } from "../utils/Utilities";
-import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx } from "../styles/NewArrivalsSection.styles";
+import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx, dividerSx } from "../styles/NewArrivalsSection.styles";
 
 const image7 = "/assets/homepage/image7.png";
 const image8 = "/assets/homepage/image8.png";
@@ -40,7 +40,7 @@ export const NewArrivalsSection = () => {
         </Button>
       </Stack>
 
-      <Divider sx={{ width: "1240px", margin: "0 auto", borderColor: "#0000001a" }} />
+      <Divider sx={dividerSx} />
     </>
   );
 };
