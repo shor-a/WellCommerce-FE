@@ -1,5 +1,11 @@
 "use client";
 
+import Homepage from "@/components/HomePage";
+
 export default function Home() {
-  return;
+  return (
+    <>
+      <Homepage />;
+    </>
+  );
 }
