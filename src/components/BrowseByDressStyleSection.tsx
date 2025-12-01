@@ -1,76 +1,200 @@
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import React from "react";
 
 const image15 = "/assets/homepage/image15.png";
 const image16 = "/assets/homepage/image16.png";
 const image17 = "/assets/homepage/image17.png";
 const image18 = "/assets/homepage/image18.png";
 
-const dressStyles = [
-  { id: 1, title: "Casual", image: image15, gridSize: { xs: 12, sm: 6 } },
-  { id: 2, title: "Formal", image: image16, gridSize: { xs: 12, sm: 6 } },
-  { id: 3, title: "Party", image: image17, gridSize: { xs: 12, sm: 6 } },
-  { id: 4, title: "Gym", image: image18, gridSize: { xs: 12, sm: 6 } },
-];
-
 export const BrowseByDressStyleSection = () => {
   return (
     <Box
       sx={{
-        bgcolor: "#efefef",
+        width: "1239px",
+        height: "866px",
+        backgroundColor: "#efefef",
         borderRadius: "40px",
+        margin: "0 auto",
         overflow: "hidden",
-        py: "70px",
-        px: "64px",
+        position: "relative",
       }}>
       <Typography
         sx={{
-          fontFamily: "'Integral CF-Bold', Helvetica",
+          position: "absolute",
+          top: "70px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          fontFamily: "'Integral CF', Helvetica, Arial, sans-serif",
           fontWeight: 700,
           fontSize: "48px",
           color: "#000000",
           textAlign: "center",
-          mb: "70px",
+          letterSpacing: "0",
+          lineHeight: "normal",
+          textTransform: "uppercase",
         }}>
-        BROWSE BY DRESS STYLE
+        BROWSE BY dress STYLE
       </Typography>
 
-      <Grid container spacing={2.5}>
-        {dressStyles.map((style) => (
-          <Grid item {...style.gridSize} key={style.id}>
-            <Box
-              sx={{
-                position: "relative",
-                bgcolor: "#ffffff",
-                borderRadius: "20px",
-                overflow: "hidden",
-                height: "289px",
-              }}>
-              <Box
-                component="img"
-                src={style.image}
-                alt={style.title}
-                sx={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
-              <Typography
-                sx={{
-                  position: "absolute",
-                  top: "25px",
-                  left: "36px",
-                  fontFamily: "'Satoshi-Bold', Helvetica",
-                  fontWeight: 700,
-                  fontSize: "36px",
-                  color: "#000000",
-                }}>
-                {style.title}
-              </Typography>
-            </Box>
-          </Grid>
-        ))}
-      </Grid>
+      <Box
+        sx={{
+          position: "absolute",
+          top: "192px",
+          left: "64px",
+          width: "407px",
+          height: "289px",
+          backgroundColor: "#ffffff",
+          borderRadius: "20px",
+          overflow: "hidden",
+        }}>
+        <Box
+          component="img"
+          src={image15}
+          alt="Casual"
+          sx={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: "407px",
+            height: "289px",
+            objectFit: "cover",
+          }}
+        />
+        <Typography
+          sx={{
+            position: "absolute",
+            top: "25px",
+            left: "36px",
+            fontFamily: "'Satoshi', Helvetica, Arial, sans-serif",
+            fontWeight: 700,
+            fontSize: "36px",
+            color: "#000000",
+            letterSpacing: "0",
+            lineHeight: "normal",
+          }}>
+          Casual
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          position: "absolute",
+          top: "192px",
+          left: "491px",
+          width: "684px",
+          height: "289px",
+          backgroundColor: "#ffffff",
+          borderRadius: "20px",
+          overflow: "hidden",
+        }}>
+        <Box
+          component="img"
+          src={image16}
+          alt="Formal"
+          sx={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: "684px",
+            height: "289px",
+            objectFit: "cover",
+          }}
+        />
+        <Typography
+          sx={{
+            position: "absolute",
+            top: "25px",
+            left: "36px",
+            fontFamily: "'Satoshi', Helvetica, Arial, sans-serif",
+            fontWeight: 700,
+            fontSize: "36px",
+            color: "#000000",
+            letterSpacing: "0",
+            lineHeight: "normal",
+          }}>
+          Formal
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          position: "absolute",
+          top: "501px",
+          left: "64px",
+          width: "684px",
+          height: "289px",
+          backgroundColor: "#ffffff",
+          borderRadius: "20px",
+          overflow: "hidden",
+        }}>
+        <Box
+          component="img"
+          src={image17}
+          alt="Party"
+          sx={{
+            position: "absolute",
+            left: "42px",
+            top: 0,
+            width: "642px",
+            height: "289px",
+            objectFit: "cover",
+          }}
+        />
+        <Typography
+          sx={{
+            position: "absolute",
+            top: "25px",
+            left: "36px",
+            fontFamily: "'Satoshi', Helvetica, Arial, sans-serif",
+            fontWeight: 700,
+            fontSize: "36px",
+            color: "#000000",
+            letterSpacing: "0",
+            lineHeight: "normal",
+          }}>
+          Party
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          position: "absolute",
+          top: "501px",
+          left: "768px",
+          width: "407px",
+          height: "289px",
+          backgroundColor: "#ffffff",
+          borderRadius: "20px",
+          overflow: "hidden",
+        }}>
+        <Box
+          component="img"
+          src={image18}
+          alt="Gym"
+          sx={{
+            position: "absolute",
+            left: "53px",
+            top: 0,
+            width: "354px",
+            height: "289px",
+            objectFit: "cover",
+          }}
+        />
+        <Typography
+          sx={{
+            position: "absolute",
+            top: "25px",
+            left: "36px",
+            fontFamily: "'Satoshi', Helvetica, Arial, sans-serif",
+            fontWeight: 700,
+            fontSize: "36px",
+            color: "#000000",
+            letterSpacing: "0",
+            lineHeight: "normal",
+          }}>
+          Gym
+        </Typography>
+      </Box>
     </Box>
   );
 };

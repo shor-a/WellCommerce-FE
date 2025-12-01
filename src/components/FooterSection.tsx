@@ -62,7 +62,7 @@ const paymentMethods = [
   },
 ];
 
-export const FooterSection = (): JSX.Element => {
+export const FooterSection = () => {
   return (
     <Box
       sx={{
