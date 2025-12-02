@@ -8,14 +8,14 @@ import NavText from "@/components/NavText"
 import FiltersSection from "@/components/category/FiltersSection"
 import ProductsSection from "@/components/category/ProductsSection"
 
-export default function Home() {
+export default function Category() {
   return (
     <>
       <Box sx={rootContainerSx}>
         <NavHead />
         <NavText />
       </Box>
-      <Stack direction="row" spacing={2.5} sx={{ width: "100%", maxWidth: 1241 }}>
+      <Stack sx={{ width: "85%", margin: "0 auto", paddingBottom: "24px" }} direction="row" spacing={2.5}>
         <FiltersSection />
         <ProductsSection />
       </Stack>
