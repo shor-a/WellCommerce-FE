@@ -1,6 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import React from "react";
-import { containerSx, titleSx, cardBaseSx, imageBaseSx, cardTitleSx } from "../styles/BrowseByDressStyleSection.styles";
+import { containerSx, titleSx, cardBaseSx, imageBaseSx, cardTitleSx } from "../../styles/BrowseByDressStyleSection.styles";
 
 const image15 = "/assets/homepage/image15.png";
 const image16 = "/assets/homepage/image16.png";

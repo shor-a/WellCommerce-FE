@@ -1,3 +1,5 @@
+"use client";
+
 import { CssBaseline, ThemeProvider as MuiThemeProvider } from "@mui/material";
 import React from "react";
 import { appTheme } from "../styles/theme";

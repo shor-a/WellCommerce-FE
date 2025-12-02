@@ -13,7 +13,7 @@ import {
   statsLabelSx,
   brandsBarSx,
   statDividerSx,
-} from "../styles/Hero.styles";
+} from "../../styles/Hero.styles";
 
 const statistics = [
   { value: "200+", label: "International Brands" },

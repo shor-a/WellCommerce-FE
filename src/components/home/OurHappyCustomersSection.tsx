@@ -17,7 +17,7 @@ import {
   starSx,
   checkIconSx,
   navButtonsSx,
-} from "../styles/OurHappyCustomersSection.styles";
+} from "../../styles/OurHappyCustomersSection.styles";
 
 const customerReviews = [
   {
