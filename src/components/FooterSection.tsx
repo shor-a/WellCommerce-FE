@@ -1,9 +1,9 @@
-import EmailIcon from "@mui/icons-material/Email";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import { Box, Button, Divider, Link, Stack, TextField, Typography } from "@mui/material";
+import EmailIcon from "@mui/icons-material/Email"
+import FacebookIcon from "@mui/icons-material/Facebook"
+import GitHubIcon from "@mui/icons-material/GitHub"
+import InstagramIcon from "@mui/icons-material/Instagram"
+import TwitterIcon from "@mui/icons-material/Twitter"
+import { Box, Button, Divider, Link, Stack, TextField, Typography } from "@mui/material"
 import {
   rootSx,
   innerWrapperSx,
@@ -26,7 +26,7 @@ import {
   emailIconSx,
   promoInputSx,
   paymentStackSx,
-} from "../styles/FooterSection.styles";
+} from "../styles/FooterSection.styles"
 
 const footerLinks = {
   company: [
@@ -53,37 +53,37 @@ const footerLinks = {
     { label: "How to - Blog", href: "#" },
     { label: "Youtube Playlist", href: "#" },
   ],
-};
+}
 
 const socialIcons = [
   { Icon: TwitterIcon, href: "#" },
   { Icon: FacebookIcon, href: "#" },
   { Icon: InstagramIcon, href: "#" },
   { Icon: GitHubIcon, href: "#" },
-];
+]
 
 const paymentMethods = [
   {
-    src: "/assets/homepage/visa.png",
+    src: "/assets/general/visa.png",
     alt: "Visa",
   },
   {
-    src: "/assets/homepage/mastercard.png",
+    src: "/assets/general/mastercard.png",
     alt: "Mastercard",
   },
   {
-    src: "/assets/homepage/paypal.png",
+    src: "/assets/general/paypal.png",
     alt: "PayPal",
   },
   {
-    src: "/assets/homepage/gpay.png",
+    src: "/assets/general/gpay.png",
     alt: "Google Pay",
   },
   {
-    src: "assets/homepage/googlepay.png",
+    src: "assets/general/googlepay.png",
     alt: "Google Pay",
   },
-];
+]
 
 export const FooterSection = () => {
   return (
@@ -189,5 +189,5 @@ export const FooterSection = () => {
         </Stack>
       </Box>
     </Box>
-  );
-};
+  )
+}

@@ -1,10 +1,10 @@
-import { Box, Typography } from "@mui/material";
-import { containerSx, titleSx, cardBaseSx, imageBaseSx, cardTitleSx } from "../../styles/BrowseByDressStyleSection.styles";
+import { Box, Typography } from "@mui/material"
+import { containerSx, titleSx, cardBaseSx, imageBaseSx, cardTitleSx } from "../../styles/BrowseByDressStyleSection.styles"
 
-const image15 = "/assets/homepage/image15.png";
-const image16 = "/assets/homepage/image16.png";
-const image17 = "/assets/homepage/image17.png";
-const image18 = "/assets/homepage/image18.png";
+const image15 = "/assets/general/image15.png"
+const image16 = "/assets/general/image16.png"
+const image17 = "/assets/general/image17.png"
+const image18 = "/assets/general/image18.png"
 
 export const BrowseByDressStyleSection = () => {
   return (
@@ -31,5 +31,5 @@ export const BrowseByDressStyleSection = () => {
         <Typography sx={cardTitleSx}>Gym</Typography>
       </Box>
     </Box>
-  );
-};
+  )
+}

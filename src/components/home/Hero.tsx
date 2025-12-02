@@ -1,6 +1,6 @@
-import { Box, Button, Divider, Stack, Typography } from "@mui/material";
-import React from "react";
-import Image from "next/image";
+import { Box, Button, Divider, Stack, Typography } from "@mui/material"
+import React from "react"
+import Image from "next/image"
 import {
   heroRootSx,
   decoration1Sx,
@@ -13,20 +13,20 @@ import {
   statsLabelSx,
   brandsBarSx,
   statDividerSx,
-} from "../../styles/Hero.styles";
+} from "../../styles/Hero.styles"
 
 const statistics = [
   { value: "200+", label: "International Brands" },
   { value: "2,000+", label: "High-Quality Products" },
   { value: "30,000+", label: "Happy Customers" },
-];
+]
 
-const rectangle2 = "/assets/homepage/rectangle2.png";
-const vector1 = "/assets/homepage/vector1.png";
-const vector2 = "/assets/homepage/vector2.png";
-const vector3 = "/assets/homepage/vector3.png";
-const vector4 = "/assets/homepage/vector4.png";
-const vector5 = "/assets/homepage/vector5.png";
+const rectangle2 = "/assets/general/rectangle2.png"
+const vector1 = "/assets/general/vector1.png"
+const vector2 = "/assets/general/vector2.png"
+const vector3 = "/assets/general/vector3.png"
+const vector4 = "/assets/general/vector4.png"
+const vector5 = "/assets/general/vector5.png"
 
 const brandLogos = [
   { name: "VERSACE", image: vector1 },
@@ -34,7 +34,7 @@ const brandLogos = [
   { name: "GUCCI", image: vector3 },
   { name: "PRADA", image: vector4 },
   { name: "Calvin Klein", image: vector5 },
-];
+]
 
 export const Hero = () => {
   return (
@@ -86,5 +86,5 @@ export const Hero = () => {
         </Stack>
       </Box>
     </>
-  );
-};
+  )
+}

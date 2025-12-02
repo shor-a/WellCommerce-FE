@@ -19,7 +19,7 @@ export type ProductsProps = {
 export const topSellingProducts: Product[] = [
   {
     id: 1,
-    image: "/assets/homepage/image11.png",
+    image: "/assets/general/image11.png",
     name: "Vertical Striped Shirt",
     rating: 5.0,
     ratingCount: 5,
@@ -29,7 +29,7 @@ export const topSellingProducts: Product[] = [
   },
   {
     id: 2,
-    image: "/assets/homepage/image12.png",
+    image: "/assets/general/image12.png",
     name: "Courage Graphic T-shirt",
     rating: 4.0,
     ratingCount: 5,
@@ -37,7 +37,7 @@ export const topSellingProducts: Product[] = [
   },
   {
     id: 3,
-    image: "/assets/homepage/image13.png",
+    image: "/assets/general/image13.png",
     name: "Loose Fit Bermuda Shorts",
     rating: 3.0,
     ratingCount: 5,
@@ -45,7 +45,7 @@ export const topSellingProducts: Product[] = [
   },
   {
     id: 4,
-    image: "/assets/homepage/image14.png",
+    image: "/assets/general/image14.png",
     name: "Faded Skinny Jeans",
     rating: 4.5,
     ratingCount: 5,
@@ -56,7 +56,7 @@ export const topSellingProducts: Product[] = [
 export const newArrivalsProducts: Product[] = [
   {
     id: 1,
-    image: "/assets/homepage/image7.jpg",
+    image: "/assets/general/image7.jpg",
     name: "T-shirt with Tape Details",
     rating: 4.5,
     ratingCount: 5,
@@ -64,7 +64,7 @@ export const newArrivalsProducts: Product[] = [
   },
   {
     id: 2,
-    image: "/assets/homepage/image8.png",
+    image: "/assets/general/image8.png",
     name: "Skinny Fit Jeans",
     rating: 3.5,
     ratingCount: 5,
@@ -74,7 +74,7 @@ export const newArrivalsProducts: Product[] = [
   },
   {
     id: 3,
-    image: "/assets/homepage/image9.png",
+    image: "/assets/general/image9.png",
     name: "Checkered Shirt",
     rating: 4.5,
     ratingCount: 5,
@@ -82,7 +82,7 @@ export const newArrivalsProducts: Product[] = [
   },
   {
     id: 4,
-    image: "/assets/homepage/image10.png",
+    image: "/assets/general/image10.png",
     name: "Sleeve Striped T-shirt",
     rating: 4.5,
     ratingCount: 5,
