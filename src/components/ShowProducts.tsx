@@ -1,5 +1,7 @@
-import { Box, Rating, Stack, Typography } from "@mui/material";
-import Image from "next/image";
+import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx } from "../styles/TopSellingSection.styles"
+import { ProductsProps, Product } from "@/constants/ConstData"
+import { Button, Box, Rating, Stack, Typography } from "@mui/material"
+import Image from "next/image"
 import {
   productCardWidth,
   imageBoxSx,
@@ -8,20 +10,27 @@ import {
   priceSx,
   originalPriceSx,
   discountBadgeSx,
-} from "../styles/Utilities.styles";
+} from "../styles/Utilities.styles"
 
-interface Product {
-  id: number;
-  image: string;
-  name: string;
-  rating: number;
-  ratingCount: number;
-  price: number;
-  originalPrice?: number;
-  discount?: number;
+export const ShowProducts = ({ productList }: ProductsProps) => {
+  return (
+    <Stack spacing={7} alignItems="center" sx={sectionContainerSx}>
+      <Typography sx={titleSx}>TOP SELLING</Typography>
+
+      <Stack direction="row" spacing={2.5} sx={productsRowSx}>
+        {productList.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </Stack>
+
+      <Button variant="outlined" sx={viewAllButtonSx}>
+        View All
+      </Button>
+    </Stack>
+  )
 }
 
-export const ProductCard = ({ product }: { product: Product }) => {
+const ProductCard = ({ product }: { product: Product }) => {
   return (
     <Stack spacing={1} sx={{ width: productCardWidth }}>
       <Box sx={imageBoxSx}>
@@ -53,5 +62,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
         )}
       </Stack>
     </Stack>
-  );
-};
+  )
+}
+
+export default ShowProducts
