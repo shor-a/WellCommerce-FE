@@ -15,9 +15,7 @@ export default function Home() {
         <NavHead />
         <NavText />
       </Box>
-      {/* <Stack sx={{ width: "85%", margin: "0 auto", paddingBottom: "24px" }} direction="row" spacing={2.5}> */}
       <YourCartSection />
-      {/* </Stack> */}
       <FooterSection />
     </>
   )
