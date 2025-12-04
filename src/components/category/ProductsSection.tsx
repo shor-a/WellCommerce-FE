@@ -16,6 +16,7 @@ import {
   Typography,
 } from "@mui/material"
 import { useState } from "react"
+import Link from "next/link"
 
 const products = [
   { id: 1, name: "Gradient Graphic T-shirt", image: "/assets/general/image7.png", rating: 3.5, price: 145 },
@@ -121,7 +122,8 @@ export const ProductsSection = () => {
         <Grid container spacing={2.5}>
           {products.map((p) => (
             <Grid size={4} key={p.id}>
-              <Card sx={{ boxShadow: "none", bgcolor: "transparent", cursor: "pointer" }}>
+              <Link href="/product" style={{ textDecoration: "none", color: "inherit" }}>
+                <Card sx={{ boxShadow: "none", bgcolor: "transparent", cursor: "pointer" }}>
                 <CardMedia
                   component="img"
                   image={p.image}
@@ -167,7 +169,8 @@ export const ProductsSection = () => {
                     </Stack>
                   </Stack>
                 </CardContent>
-              </Card>
+                </Card>
+              </Link>
             </Grid>
           ))}
         </Grid>

@@ -1,9 +1,14 @@
+"use client"
+
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward"
 import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined"
 import { Box, Button, Divider, InputAdornment, Stack, TextField, Typography } from "@mui/material"
 import React from "react"
+import { useRouter } from "next/navigation"
 
 export const OrderSummarySection = () => {
+  const router = useRouter()
+  
   const summaryItems = [
     { label: "Subtotal", value: "$565", color: "text.primary" },
     { label: "Discount (-20%)", value: "-$113", color: "#ff3333" },
@@ -123,6 +128,7 @@ export const OrderSummarySection = () => {
           variant="contained"
           fullWidth
           endIcon={<ArrowForwardIcon />}
+          onClick={() => router.push("/")}
           sx={{
             backgroundColor: "black",
             color: "white",

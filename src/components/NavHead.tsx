@@ -4,6 +4,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import Link from "next/link";
 import {
   topBarSx,
   topBarTextSx,
@@ -33,13 +34,17 @@ export const NavHead = () => {
       </Box>
 
       <Stack direction="row" spacing={5} alignItems="center" sx={mainNavContainerSx}>
-        <Typography sx={brandSx}>SHOP.CO</Typography>
+        <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
+          <Typography sx={brandSx}>SHOP.CO</Typography>
+        </Link>
 
         <Stack direction="row" spacing={3} alignItems="center">
-          <Stack direction="row" spacing={0.5} alignItems="center" sx={shopMenuSx}>
-            <Typography sx={navItemSx}>Shop</Typography>
-            <KeyboardArrowDownIcon sx={{ width: "16px", height: "16px" }} />
-          </Stack>
+          <Link href="/category" style={{ textDecoration: "none", color: "inherit" }}>
+            <Stack direction="row" spacing={0.5} alignItems="center" sx={shopMenuSx}>
+              <Typography sx={navItemSx}>Shop</Typography>
+              <KeyboardArrowDownIcon sx={{ width: "16px", height: "16px" }} />
+            </Stack>
+          </Link>
           {navigationItems.slice(1).map((item) => (
             <Typography key={item} sx={navItemSx}>
               {item}
@@ -66,9 +71,11 @@ export const NavHead = () => {
           <IconButton sx={iconButtonSx}>
             <SearchIcon sx={{ width: "24px", height: "24px" }} />
           </IconButton>
-          <IconButton sx={iconButtonSx}>
-            <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
-          </IconButton>
+          <Link href="/cart" style={{ textDecoration: "none", color: "inherit" }}>
+            <IconButton sx={iconButtonSx}>
+              <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
+            </IconButton>
+          </Link>
           <IconButton sx={iconButtonSx}>
             <AccountCircleIcon sx={{ width: "24px", height: "24px" }} />
           </IconButton>

@@ -1,6 +1,7 @@
 import { Box, Button, Divider, Stack, Typography } from "@mui/material"
 import React from "react"
 import Image from "next/image"
+import Link from "next/link"
 import {
   heroRootSx,
   decoration1Sx,
@@ -56,9 +57,11 @@ export const Hero = () => {
             your sense of style.
           </Typography>
 
-          <Button variant="contained" sx={shopButtonSx}>
-            Shop Now
-          </Button>
+          <Link href="/category" style={{ textDecoration: "none" }}>
+            <Button variant="contained" sx={shopButtonSx}>
+              Shop Now
+            </Button>
+          </Link>
 
           <Stack direction="row" spacing={4} alignItems="flex-start">
             {statistics.map((stat, index) => (

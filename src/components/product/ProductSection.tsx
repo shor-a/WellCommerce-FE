@@ -1,8 +1,11 @@
+"use client"
+
 import AddIcon from "@mui/icons-material/Add"
 import CheckIcon from "@mui/icons-material/Check"
 import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Button, Chip, Divider, IconButton, Rating, Stack, Typography } from "@mui/material"
 import React, { useState } from "react"
+import { useRouter } from "next/navigation"
 
 const thumbnailImages = ["/assets/productdetail/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
 
@@ -22,6 +25,7 @@ const sizes = [
 ]
 
 export default function ProductSection() {
+  const router = useRouter()
   const [selectedColor, setSelectedColor] = useState(1)
   const [selectedSize, setSelectedSize] = useState(3)
   const [quantity, setQuantity] = useState(1)
@@ -257,6 +261,7 @@ export default function ProductSection() {
 
           <Button
             variant="contained"
+            onClick={() => router.push("/cart")}
             sx={{
               bgcolor: "#000",
               color: "#fff",

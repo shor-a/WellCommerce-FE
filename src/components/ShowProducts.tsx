@@ -2,6 +2,7 @@ import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx } from "../
 import { PropsProductsTitle, Product } from "@/constants/ConstData"
 import { Button, Box, Rating, Stack, Typography } from "@mui/material"
 import Image from "next/image"
+import Link from "next/link"
 import {
   productCardWidth,
   imageBoxSx,
@@ -23,19 +24,22 @@ export const ShowProducts = ({ title, productList }: PropsProductsTitle) => {
         ))}
       </Stack>
 
-      <Button variant="outlined" sx={viewAllButtonSx}>
-        View All
-      </Button>
+      <Link href="/category" style={{ textDecoration: "none" }}>
+        <Button variant="outlined" sx={viewAllButtonSx}>
+          View All
+        </Button>
+      </Link>
     </Stack>
   )
 }
 
 const ProductCard = ({ product }: { product: Product }) => {
   return (
-    <Stack spacing={1} sx={{ width: productCardWidth }}>
-      <Box sx={imageBoxSx}>
-        <Image src={product.image} alt={product.name} fill style={{ objectFit: "cover" }} />
-      </Box>
+    <Link href="/product" style={{ textDecoration: "none", color: "inherit" }}>
+      <Stack spacing={1} sx={{ width: productCardWidth, cursor: "pointer" }}>
+        <Box sx={imageBoxSx}>
+          <Image src={product.image} alt={product.name} fill style={{ objectFit: "cover" }} />
+        </Box>
 
       <Typography sx={productTitleSx}>{product.name}</Typography>
 
@@ -61,7 +65,8 @@ const ProductCard = ({ product }: { product: Product }) => {
           </>
         )}
       </Stack>
-    </Stack>
+      </Stack>
+    </Link>
   )
 }
 
