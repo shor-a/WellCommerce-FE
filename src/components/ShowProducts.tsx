@@ -1,5 +1,5 @@
 import { sectionContainerSx, titleSx, productsRowSx, viewAllButtonSx } from "../styles/TopSellingSection.styles"
-import { ProductsProps, Product } from "@/constants/ConstData"
+import { PropsProductsTitle, Product } from "@/constants/ConstData"
 import { Button, Box, Rating, Stack, Typography } from "@mui/material"
 import Image from "next/image"
 import {
@@ -12,10 +12,10 @@ import {
   discountBadgeSx,
 } from "../styles/Utilities.styles"
 
-export const ShowProducts = ({ productList }: ProductsProps) => {
+export const ShowProducts = ({ title, productList }: PropsProductsTitle) => {
   return (
     <Stack spacing={7} alignItems="center" sx={sectionContainerSx}>
-      <Typography sx={titleSx}>TOP SELLING</Typography>
+      <Typography sx={titleSx}>{title}</Typography>
 
       <Stack direction="row" spacing={2.5} sx={productsRowSx}>
         {productList.map((product) => (

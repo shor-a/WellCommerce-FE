@@ -1,6 +1,8 @@
 // Difference of interface {} and type = {}
 // Interface can define more than one definition with same name and additional attributes
 // While type will throw error if you define two definition
+
+// export interface Product  {
 export type Product = {
   id: number
   image: string
@@ -12,7 +14,11 @@ export type Product = {
   discount?: number
 }
 
-export type ProductsProps = {
+export type PropsProducts = {
+  productList: Product[]
+}
+export type PropsProductsTitle = {
+  title: string
   productList: Product[]
 }
 
@@ -83,6 +89,45 @@ export const newArrivalsProducts: Product[] = [
   {
     id: 4,
     image: "/assets/general/image10.png",
+    name: "Sleeve Striped T-shirt",
+    rating: 4.5,
+    ratingCount: 5,
+    price: 130,
+    originalPrice: 160,
+    discount: 30,
+  },
+]
+
+export const youMightAlsoLike: Product[] = [
+  {
+    id: 1,
+    image: "/assets/productdetail/image10.png",
+    name: "T-shirt with Tape Details",
+    rating: 4.5,
+    ratingCount: 5,
+    price: 120,
+  },
+  {
+    id: 2,
+    image: "/assets/productdetail/image9.png",
+    name: "Skinny Fit Jeans",
+    rating: 3.5,
+    ratingCount: 5,
+    price: 240,
+    originalPrice: 260,
+    discount: 20,
+  },
+  {
+    id: 3,
+    image: "/assets/productdetail/image7.png",
+    name: "Checkered Shirt",
+    rating: 4.5,
+    ratingCount: 5,
+    price: 180,
+  },
+  {
+    id: 4,
+    image: "/assets/productdetail/image8.png",
     name: "Sleeve Striped T-shirt",
     rating: 4.5,
     ratingCount: 5,

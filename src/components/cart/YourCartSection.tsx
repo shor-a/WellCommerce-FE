@@ -38,7 +38,7 @@ const cartItems = [
 export const YourCartSection = () => {
   return (
     <>
-      <Box sx={{ width: "100%", margin: "0 auto", maxWidth: 1240, mx: "auto", py: 1 }}>
+      <Box sx={{ width: "85%", margin: "0 auto", maxWidth: 1240, mx: "auto", py: 1 }}>
         <Typography
           variant="h3"
           sx={{
@@ -50,7 +50,7 @@ export const YourCartSection = () => {
         </Typography>
       </Box>
 
-      <Box sx={{ width: "100%", margin: "0 auto", maxWidth: 1240, mx: "auto", pb: 2 }}>
+      <Box sx={{ width: "85%", margin: "0 auto", maxWidth: 1240, mx: "auto", pb: 2 }}>
         <Grid container spacing={3}>
           <Grid item xs={12} md={7}>
             <Box

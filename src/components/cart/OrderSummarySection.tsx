@@ -3,7 +3,7 @@ import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined"
 import { Box, Button, Divider, InputAdornment, Stack, TextField, Typography } from "@mui/material"
 import React from "react"
 
-export const OrderSummarySection = (): JSX.Element => {
+export const OrderSummarySection = () => {
   const summaryItems = [
     { label: "Subtotal", value: "$565", color: "text.primary" },
     { label: "Discount (-20%)", value: "-$113", color: "#ff3333" },
@@ -13,8 +13,8 @@ export const OrderSummarySection = (): JSX.Element => {
   return (
     <Box
       sx={{
-        width: "100%",
-        maxWidth: 505,
+        width: "118%",
+        maxWidth: 600,
         border: "1px solid rgba(0, 0, 0, 0.1)",
         borderRadius: "20px",
         padding: "20px 24px",

@@ -16,8 +16,8 @@ export default function Home() {
       <Box sx={rootContainerSx}>
         <NavHead />
         <Hero />
-        <ShowProducts productList={topSellingProducts} />
-        <ShowProducts productList={newArrivalsProducts} />
+        <ShowProducts title={"NEW ARRIVALS"} productList={topSellingProducts} />
+        <ShowProducts title={"TOP SELLING"} productList={newArrivalsProducts} />
       </Box>
       <BrowseByDressStyleSection />
       <OurHappyCustomersSection />
