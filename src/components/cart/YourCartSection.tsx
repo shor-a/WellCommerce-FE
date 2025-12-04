@@ -1,8 +1,9 @@
 import AddIcon from "@mui/icons-material/Add"
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline"
 import RemoveIcon from "@mui/icons-material/Remove"
-import { Box, IconButton, Stack, Typography } from "@mui/material"
-import Image from "next/image"
+import { Box, Grid, IconButton, Stack, Typography } from "@mui/material"
+import React from "react"
+import OrderSummarySection from "./OrderSummarySection"
 
 const cartItems = [
   {
@@ -10,7 +11,7 @@ const cartItems = [
     name: "Gradient Graphic T-shirt",
     size: "Large",
     color: "White",
-    price: 145,
+    price: "$145",
     quantity: 1,
     image: "/assets/general/image8.png",
   },
@@ -19,159 +20,178 @@ const cartItems = [
     name: "Checkered Shirt",
     size: "Medium",
     color: "Red",
-    price: 180,
+    price: "$180",
     quantity: 1,
-    image: "/assets/general/image10.png",
+    image: "/assets/general/image9.png",
   },
   {
     id: 3,
     name: "Skinny Fit Jeans",
     size: "Large",
     color: "Blue",
-    price: 240,
+    price: "$240",
     quantity: 1,
-    image: "/assets/general/image9.png",
+    image: "/assets/general/image10.png",
   },
 ]
 
 export const YourCartSection = () => {
   return (
     <>
-      <Stack spacing={3}>
+      <Box sx={{ width: "100%", margin: "0 auto", maxWidth: 1240, mx: "auto", py: 1 }}>
         <Typography
           variant="h3"
           sx={{
-            fontFamily: "'Integral CF', sans-serif",
             fontWeight: 700,
-            fontSize: "40px",
-            color: "#000",
+            fontSize: 40,
+            mb: 3,
           }}>
-          YOUR CART
+          Your cart
         </Typography>
-      </Stack>
+      </Box>
 
-      <Box
-        sx={{
-          border: "1px solid rgba(0, 0, 0, 0.1)",
-          borderRadius: "20px",
-          padding: "20px 24px",
-        }}>
-        <Stack spacing={3} divider={<Box sx={{ height: "1px", bgcolor: "rgba(0, 0, 0, 0.1)" }} />}>
-          {cartItems.map((item) => (
-            <Stack key={item.id} direction="row" spacing={2}>
-              <Box
-                sx={{
-                  width: "124px",
-                  height: "124px",
-                  bgcolor: "#F0EEED",
-                  borderRadius: "8.66px",
-                  overflow: "hidden",
-                  flexShrink: 0,
-                }}>
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  width={125}
-                  height={125}
-                  style={{
-                    objectFit: "cover",
-                  }}
-                />
-              </Box>
-
-              <Stack direction="row" spacing={2} sx={{ flex: 1 }}>
-                <Stack spacing={1} sx={{ flex: 1 }}>
-                  <Typography
-                    variant="h6"
-                    sx={{
-                      fontFamily: "'Satoshi', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "20px",
-                      color: "#000",
-                    }}>
-                    {item.name}
-                  </Typography>
-
-                  <Stack spacing={0.5}>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontFamily: "'Satoshi', sans-serif",
-                        fontSize: "14px",
-                        color: "#000",
-                      }}>
-                      Size:{" "}
-                      <Box component="span" sx={{ color: "rgba(0, 0, 0, 0.6)" }}>
-                        {item.size}
+      <Box sx={{ width: "100%", margin: "0 auto", maxWidth: 1240, mx: "auto", pb: 2 }}>
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={7}>
+            <Box
+              sx={{
+                p: 2.5,
+                border: "1px solid rgba(0, 0, 0, 0.1)",
+                borderRadius: "20px",
+                overflow: "hidden",
+              }}>
+              <Stack spacing={3}>
+                {cartItems.map((item, index) => (
+                  <React.Fragment key={item.id}>
+                    <Stack direction="row" spacing={2}>
+                      <Box
+                        sx={{
+                          width: 124,
+                          height: 124,
+                          bgcolor: "#f0eeed",
+                          borderRadius: "8.66px",
+                          overflow: "hidden",
+                          flexShrink: 0,
+                        }}>
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                          }}
+                        />
                       </Box>
-                    </Typography>
 
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontFamily: "'Satoshi', sans-serif",
-                        fontSize: "14px",
-                        color: "#000",
-                      }}>
-                      Color:{" "}
-                      <Box component="span" sx={{ color: "rgba(0, 0, 0, 0.6)" }}>
-                        {item.color}
-                      </Box>
-                    </Typography>
-                  </Stack>
+                      <Stack direction="row" justifyContent="space-between" sx={{ flex: 1 }}>
+                        <Stack justifyContent="space-between" sx={{ height: 118 }}>
+                          <Stack spacing={0.5}>
+                            <Typography
+                              sx={{
+                                fontFamily: "Satoshi-Bold, Helvetica",
+                                fontWeight: 700,
+                                fontSize: "20px",
+                                color: "#000",
+                              }}>
+                              {item.name}
+                            </Typography>
 
-                  <Typography
-                    variant="h5"
-                    sx={{
-                      fontFamily: "'Satoshi', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "24px",
-                      color: "#000",
-                      mt: "auto",
-                    }}>
-                    ${item.price}
-                  </Typography>
-                </Stack>
+                            <Stack spacing={1}>
+                              <Typography
+                                sx={{
+                                  fontFamily: "Satoshi-Regular, Helvetica",
+                                  fontSize: "14px",
+                                }}>
+                                <Box component="span" sx={{ color: "#000" }}>
+                                  Size:{" "}
+                                </Box>
+                                <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
+                                  {item.size}
+                                </Box>
+                              </Typography>
 
-                <Stack spacing={2} alignItems="flex-end" justifyContent="space-between" sx={{ width: "225px" }}>
-                  <IconButton size="small" sx={{ color: "#FF3333" }}>
-                    <DeleteOutlineIcon />
-                  </IconButton>
+                              <Typography
+                                sx={{
+                                  fontFamily: "Satoshi-Regular, Helvetica",
+                                  fontSize: "14px",
+                                }}>
+                                <Box component="span" sx={{ color: "#000" }}>
+                                  Color:{" "}
+                                </Box>
+                                <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
+                                  {item.color}
+                                </Box>
+                              </Typography>
+                            </Stack>
+                          </Stack>
 
-                  <Stack
-                    direction="row"
-                    spacing={2.5}
-                    alignItems="center"
-                    sx={{
-                      bgcolor: "#F0F0F0",
-                      borderRadius: "62px",
-                      padding: "12px 20px",
-                    }}>
-                    <IconButton size="small" sx={{ width: "20px", height: "20px", padding: 0 }}>
-                      <RemoveIcon sx={{ fontSize: "16px" }} />
-                    </IconButton>
+                          <Typography
+                            sx={{
+                              fontFamily: "Satoshi-Bold, Helvetica",
+                              fontWeight: 700,
+                              fontSize: "24px",
+                              color: "#000",
+                            }}>
+                            {item.price}
+                          </Typography>
+                        </Stack>
 
-                    <Typography
-                      sx={{
-                        fontFamily: "'Satoshi', sans-serif",
-                        fontWeight: 500,
-                        fontSize: "14px",
-                        color: "#000",
-                        minWidth: "20px",
-                        textAlign: "center",
-                      }}>
-                      {item.quantity}
-                    </Typography>
+                        <Stack justifyContent="space-between" alignItems="flex-end" sx={{ width: 225, height: 124 }}>
+                          <IconButton sx={{ width: 24, height: 24, p: 0 }}>
+                            <DeleteOutlineIcon sx={{ color: "#FF3333", fontSize: 20 }} />
+                          </IconButton>
 
-                    <IconButton size="small" sx={{ width: "20px", height: "20px", padding: 0 }}>
-                      <AddIcon sx={{ fontSize: "16px" }} />
-                    </IconButton>
-                  </Stack>
-                </Stack>
+                          <Stack
+                            direction="row"
+                            spacing={2.5}
+                            alignItems="center"
+                            sx={{
+                              px: 2.5,
+                              py: 1.5,
+                              bgcolor: "#efefef",
+                              borderRadius: "62px",
+                            }}>
+                            <IconButton sx={{ width: 20, height: 20, p: 0 }}>
+                              <RemoveIcon sx={{ fontSize: 16 }} />
+                            </IconButton>
+
+                            <Typography
+                              sx={{
+                                fontFamily: "Satoshi-Medium, Helvetica",
+                                fontWeight: 500,
+                                fontSize: "14px",
+                                color: "#000",
+                              }}>
+                              {item.quantity}
+                            </Typography>
+
+                            <IconButton sx={{ width: 20, height: 20, p: 0 }}>
+                              <AddIcon sx={{ fontSize: 16 }} />
+                            </IconButton>
+                          </Stack>
+                        </Stack>
+                      </Stack>
+                    </Stack>
+
+                    {index < cartItems.length - 1 && (
+                      <Box
+                        sx={{
+                          width: "100%",
+                          height: "1px",
+                          bgcolor: "rgba(0, 0, 0, 0.1)",
+                        }}
+                      />
+                    )}
+                  </React.Fragment>
+                ))}
               </Stack>
-            </Stack>
-          ))}
-        </Stack>
+            </Box>
+          </Grid>
+          <Grid item xs={12} md={5}>
+            <OrderSummarySection />
+          </Grid>
+        </Grid>
       </Box>
     </>
   )

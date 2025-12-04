@@ -1,14 +1,15 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward"
 import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined"
 import { Box, Button, Divider, InputAdornment, Stack, TextField, Typography } from "@mui/material"
+import React from "react"
 
-const summaryItems = [
-  { label: "Subtotal", value: "$565", color: "text.primary" },
-  { label: "Discount (-20%)", value: "-$113", color: "#ff3333" },
-  { label: "Delivery Fee", value: "$15", color: "text.primary" },
-]
+export const OrderSummarySection = (): JSX.Element => {
+  const summaryItems = [
+    { label: "Subtotal", value: "$565", color: "text.primary" },
+    { label: "Discount (-20%)", value: "-$113", color: "#ff3333" },
+    { label: "Delivery Fee", value: "$15", color: "text.primary" },
+  ]
 
-export const OrderSummarySection = () => {
   return (
     <Box
       sx={{
@@ -16,7 +17,7 @@ export const OrderSummarySection = () => {
         maxWidth: 505,
         border: "1px solid rgba(0, 0, 0, 0.1)",
         borderRadius: "20px",
-        p: 3,
+        padding: "20px 24px",
       }}>
       <Stack spacing={3}>
         <Typography
@@ -24,6 +25,7 @@ export const OrderSummarySection = () => {
           sx={{
             fontWeight: 700,
             fontSize: "24px",
+            color: "text.primary",
           }}>
           Order Summary
         </Typography>
@@ -34,7 +36,7 @@ export const OrderSummarySection = () => {
               <Typography
                 sx={{
                   fontSize: "20px",
-                  color: "rgba(0, 0, 0, 0.6)",
+                  color: index === 0 || index === 1 || index === 2 ? "rgba(0, 0, 0, 0.6)" : "text.primary",
                 }}>
                 {item.label}
               </Typography>
@@ -43,18 +45,20 @@ export const OrderSummarySection = () => {
                   fontSize: "20px",
                   fontWeight: 700,
                   color: item.color,
+                  textAlign: "right",
                 }}>
                 {item.value}
               </Typography>
             </Stack>
           ))}
 
-          <Divider />
+          <Divider sx={{ borderColor: "rgba(0, 0, 0, 0.1)" }} />
 
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Typography
               sx={{
                 fontSize: "20px",
+                color: "text.primary",
               }}>
               Total
             </Typography>
@@ -62,13 +66,15 @@ export const OrderSummarySection = () => {
               sx={{
                 fontSize: "24px",
                 fontWeight: 700,
+                color: "text.primary",
+                textAlign: "right",
               }}>
               $467
             </Typography>
           </Stack>
         </Stack>
 
-        <Stack direction="row" spacing={1.5}>
+        <Stack direction="row" spacing={1.5} alignItems="center">
           <TextField
             placeholder="Add promo code"
             variant="outlined"
@@ -86,9 +92,11 @@ export const OrderSummarySection = () => {
                   border: "none",
                 },
                 "& input": {
+                  padding: "12px 16px 12px 0",
                   fontSize: "16px",
                   color: "rgba(0, 0, 0, 0.4)",
                 },
+                paddingLeft: "16px",
               },
             }}
           />
@@ -98,12 +106,11 @@ export const OrderSummarySection = () => {
               backgroundColor: "black",
               color: "white",
               borderRadius: "62px",
+              padding: "12px 16px",
+              minWidth: "119px",
               textTransform: "none",
               fontSize: "16px",
               fontWeight: 500,
-              px: 4,
-              py: 1.5,
-              minWidth: 119,
               "&:hover": {
                 backgroundColor: "#333",
               },
@@ -120,11 +127,11 @@ export const OrderSummarySection = () => {
             backgroundColor: "black",
             color: "white",
             borderRadius: "62px",
+            padding: "16px 54px",
+            height: "60px",
             textTransform: "none",
             fontSize: "16px",
             fontWeight: 500,
-            py: 2,
-            height: 60,
             "&:hover": {
               backgroundColor: "#333",
             },
