@@ -64,6 +64,15 @@ export const NavHead = () => {
           inputValue={searchInput}
           onInputChange={(_, newValue) => setSearchInput(newValue)}
           sx={autocompleteSx}
+          renderOption={(props, option) => {
+            const { key, ...rest } = props
+            return (
+              <Box component="li" key={key} {...rest} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <img src={option.image} alt={option.name} style={{ width: 40, height: 40, objectFit: "cover" }} />
+                <Typography>{option.name}</Typography>
+              </Box>
+            )
+          }}
           renderInput={(params) => (
             <TextField
               {...params}
@@ -77,9 +86,6 @@ export const NavHead = () => {
         />
 
         <Stack direction="row" spacing={1.75} alignItems="center">
-          <IconButton sx={iconButtonSx}>
-            <SearchIcon sx={{ width: "24px", height: "24px" }} />
-          </IconButton>
           <Link href="/cart" style={{ textDecoration: "none", color: "inherit" }}>
             <IconButton sx={iconButtonSx}>
               <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
