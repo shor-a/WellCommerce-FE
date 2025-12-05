@@ -213,7 +213,7 @@ export const YourCartSection = () => {
               </Box>
             </Grid>
             <Grid size={6}>
-              <OrderSummarySection />
+              <OrderSummarySection cartItems={cartItems} />
             </Grid>
           </Grid>
         )}

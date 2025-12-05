@@ -3,16 +3,24 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward"
 import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined"
 import { Box, Button, Divider, InputAdornment, Stack, TextField, Typography } from "@mui/material"
-import React from "react"
+import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
+import { Cart } from "@/constants/ConstData"
 
-export const OrderSummarySection = () => {
+export const OrderSummarySection = ({ cartItems }: { cartItems: Cart[] }) => {
   const router = useRouter()
 
+  // useMemo(): subtotal should only be recalculated when cartItems changes
+  // array.reduce() only combine values in multiple arrays into one single value incrementally
+  const subtotal = useMemo(() => cartItems.reduce((sum, item) => sum + item.totalPrice, 0), [cartItems])
+  const discount = Math.round(subtotal * 0.2)
+  const deliveryFee = 15
+  const total = subtotal - discount + deliveryFee
+
   const summaryItems = [
-    { label: "Subtotal", value: "$565", color: "text.primary" },
-    { label: "Discount (-20%)", value: "-$113", color: "#ff3333" },
-    { label: "Delivery Fee", value: "$15", color: "text.primary" },
+    { label: "Subtotal", value: `$${subtotal}`, color: "text.primary" },
+    { label: "Discount (-20%)", value: `-$${discount}`, color: "#ff3333" },
+    { label: "Delivery Fee", value: `$${deliveryFee}`, color: "text.primary" },
   ]
 
   return (
@@ -74,7 +82,7 @@ export const OrderSummarySection = () => {
                 color: "text.primary",
                 textAlign: "right",
               }}>
-              $467
+              ${total}
             </Typography>
           </Stack>
         </Stack>
