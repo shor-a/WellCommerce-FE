@@ -4,38 +4,11 @@ import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Grid, IconButton, Stack, Typography } from "@mui/material"
 import React from "react"
 import OrderSummarySection from "./OrderSummarySection"
-
-const cartItems = [
-  {
-    id: 1,
-    name: "Gradient Graphic T-shirt",
-    size: "Large",
-    color: "White",
-    price: "$145",
-    quantity: 1,
-    image: "/assets/general/image8.png",
-  },
-  {
-    id: 2,
-    name: "Checkered Shirt",
-    size: "Medium",
-    color: "Red",
-    price: "$180",
-    quantity: 1,
-    image: "/assets/general/image9.png",
-  },
-  {
-    id: 3,
-    name: "Skinny Fit Jeans",
-    size: "Large",
-    color: "Blue",
-    price: "$240",
-    quantity: 1,
-    image: "/assets/general/image10.png",
-  },
-]
+import { cartItems, collectionsProduct, Product } from "@/constants/ConstData"
 
 export const YourCartSection = () => {
+  const filterProduct: Product[] = collectionsProduct.filter((product) => cartItems.some((cart) => cart.id === product.id))
+
   return (
     <>
       <Box sx={{ width: "85%", margin: "0 auto", maxWidth: 1240, mx: "auto", py: 1 }}>
@@ -52,7 +25,7 @@ export const YourCartSection = () => {
 
       <Box sx={{ width: "85%", margin: "0 auto", maxWidth: 1240, mx: "auto", pb: 2 }}>
         <Grid container spacing={3}>
-          <Grid item xs={12} md={7}>
+          <Grid size={6}>
             <Box
               sx={{
                 p: 2.5,
@@ -74,8 +47,8 @@ export const YourCartSection = () => {
                           flexShrink: 0,
                         }}>
                         <img
-                          src={item.image}
-                          alt={item.name}
+                          src={filterProduct[index].image}
+                          alt={filterProduct[index].name}
                           style={{
                             width: "100%",
                             height: "100%",
@@ -94,7 +67,7 @@ export const YourCartSection = () => {
                                 fontSize: "20px",
                                 color: "#000",
                               }}>
-                              {item.name}
+                              {filterProduct[index].name}
                             </Typography>
 
                             <Stack spacing={1}>
@@ -133,7 +106,7 @@ export const YourCartSection = () => {
                               fontSize: "24px",
                               color: "#000",
                             }}>
-                            {item.price}
+                            {item.totalPrice}
                           </Typography>
                         </Stack>
 
@@ -188,7 +161,7 @@ export const YourCartSection = () => {
               </Stack>
             </Box>
           </Grid>
-          <Grid item xs={12} md={5}>
+          <Grid size={6}>
             <OrderSummarySection />
           </Grid>
         </Grid>

@@ -1,10 +1,10 @@
-import { Autocomplete, Box, IconButton, Stack, TextField, Typography } from "@mui/material";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import CloseIcon from "@mui/icons-material/Close";
-import SearchIcon from "@mui/icons-material/Search";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import Link from "next/link";
+import { Autocomplete, Box, IconButton, Stack, TextField, Typography } from "@mui/material"
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
+import CloseIcon from "@mui/icons-material/Close"
+import SearchIcon from "@mui/icons-material/Search"
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
+import AccountCircleIcon from "@mui/icons-material/AccountCircle"
+import Link from "next/link"
 import {
   topBarSx,
   topBarTextSx,
@@ -17,9 +17,9 @@ import {
   searchIconSx,
   iconButtonSx,
   signUpTextStyle,
-} from "../styles/NavHead.styles";
+} from "../styles/NavHead.styles"
 
-const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"];
+const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
 
 export const NavHead = () => {
   return (
@@ -82,5 +82,5 @@ export const NavHead = () => {
         </Stack>
       </Stack>
     </>
-  );
-};
+  )
+}

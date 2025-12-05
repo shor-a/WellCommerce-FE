@@ -6,7 +6,7 @@ import { FooterSection } from "@/components/FooterSection"
 import { rootContainerSx } from "../../styles/HomePage.styles"
 import NavText from "@/components/NavText"
 import ShowProducts from "@/components/ShowProducts"
-import { youMightAlsoLike } from "@/constants/ConstData"
+import { collectionsProduct } from "@/constants/ConstData"
 import ProductSection from "@/components/product/ProductSection"
 import ReviewSummarySection from "@/components/product/ReviewSummarySection"
 
@@ -19,7 +19,7 @@ export default function Category() {
       </Box>
       <ProductSection />
       <ReviewSummarySection />
-      <ShowProducts title={"YOU MIGHT ALSO LIKE"} productList={youMightAlsoLike} />
+      <ShowProducts title={"YOU MIGHT ALSO LIKE"} productList={collectionsProduct.slice(9, 12)} />
       <FooterSection />
     </>
   )

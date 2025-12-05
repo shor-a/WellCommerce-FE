@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation"
 
 export const OrderSummarySection = () => {
   const router = useRouter()
-  
+
   const summaryItems = [
     { label: "Subtotal", value: "$565", color: "text.primary" },
     { label: "Discount (-20%)", value: "-$113", color: "#ff3333" },

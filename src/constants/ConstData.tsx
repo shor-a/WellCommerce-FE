@@ -22,11 +22,43 @@ export type PropsProductsTitle = {
   productList: Product[]
 }
 
-export const topSellingProducts: Product[] = [
+export type Cart = {
+  id: number
+  size: string
+  color: string
+  totalPrice: number
+  quantity: number
+}
+
+export const cartItems: Cart[] = [
   {
     id: 1,
-    image: "/assets/general/image11.png",
-    name: "Vertical Striped Shirt",
+    size: "Large",
+    color: "White",
+    quantity: 1,
+    totalPrice: 145,
+  },
+  {
+    id: 2,
+    size: "Medium",
+    color: "Red",
+    totalPrice: 180,
+    quantity: 1,
+  },
+  {
+    id: 3,
+    size: "Large",
+    color: "Blue",
+    totalPrice: 240,
+    quantity: 1,
+  },
+]
+
+export const collectionsProduct: Product[] = [
+  {
+    id: 1,
+    image: "/assets/clothes/image1.png",
+    name: "Gradient Graphic T-Shirt",
     rating: 5.0,
     ratingCount: 5,
     price: 212,
@@ -35,43 +67,40 @@ export const topSellingProducts: Product[] = [
   },
   {
     id: 2,
-    image: "/assets/general/image12.png",
-    name: "Courage Graphic T-shirt",
+    image: "/assets/clothes/image2.png",
+    name: "Polo with Contrast Trims",
     rating: 4.0,
     ratingCount: 5,
     price: 145,
   },
   {
     id: 3,
-    image: "/assets/general/image13.png",
-    name: "Loose Fit Bermuda Shorts",
+    image: "/assets/clothes/image3.png",
+    name: "Polo with Tipping Details",
     rating: 3.0,
     ratingCount: 5,
     price: 80,
   },
   {
     id: 4,
-    image: "/assets/general/image14.png",
-    name: "Faded Skinny Jeans",
+    image: "/assets/clothes/image4.png",
+    name: "Sleeve Striped T-shirt",
     rating: 4.5,
     ratingCount: 5,
     price: 210,
   },
-]
-
-export const newArrivalsProducts: Product[] = [
   {
-    id: 1,
-    image: "/assets/general/image7.jpg",
-    name: "T-shirt with Tape Details",
+    id: 5,
+    image: "/assets/clothes/image5.png",
+    name: "Faded Skinny Jeans",
     rating: 4.5,
     ratingCount: 5,
     price: 120,
   },
   {
-    id: 2,
-    image: "/assets/general/image8.png",
-    name: "Skinny Fit Jeans",
+    id: 6,
+    image: "/assets/clothes/image6.png",
+    name: "Checkered Shirt",
     rating: 3.5,
     ratingCount: 5,
     price: 240,
@@ -79,38 +108,35 @@ export const newArrivalsProducts: Product[] = [
     discount: 20,
   },
   {
-    id: 3,
-    image: "/assets/general/image9.png",
-    name: "Checkered Shirt",
+    id: 7,
+    image: "/assets/clothes/image7.png",
+    name: "Vertical Striped Shirt",
     rating: 4.5,
     ratingCount: 5,
     price: 180,
   },
   {
-    id: 4,
-    image: "/assets/general/image10.png",
-    name: "Sleeve Striped T-shirt",
+    id: 8,
+    image: "/assets/clothes/image8.png",
+    name: "T-shirt with Tape Details",
     rating: 4.5,
     ratingCount: 5,
     price: 130,
     originalPrice: 160,
     discount: 30,
   },
-]
-
-export const youMightAlsoLike: Product[] = [
   {
-    id: 1,
-    image: "/assets/productdetail/image10.png",
-    name: "T-shirt with Tape Details",
+    id: 9,
+    image: "/assets/clothes/image9.png",
+    name: "Courage Graphic T-shirt",
     rating: 4.5,
     ratingCount: 5,
     price: 120,
   },
   {
-    id: 2,
-    image: "/assets/productdetail/image9.png",
-    name: "Skinny Fit Jeans",
+    id: 10,
+    image: "/assets/clothes/image10.png",
+    name: "Loose Fit Bermuda Shorts",
     rating: 3.5,
     ratingCount: 5,
     price: 240,
@@ -118,17 +144,17 @@ export const youMightAlsoLike: Product[] = [
     discount: 20,
   },
   {
-    id: 3,
-    image: "/assets/productdetail/image7.png",
-    name: "Checkered Shirt",
+    id: 11,
+    image: "/assets/clothes/image11.png",
+    name: "Skinny Fit Jeans",
     rating: 4.5,
     ratingCount: 5,
     price: 180,
   },
   {
-    id: 4,
-    image: "/assets/productdetail/image8.png",
-    name: "Sleeve Striped T-shirt",
+    id: 12,
+    image: "/assets/clothes/image12.png",
+    name: "Black Striped T-Shirt",
     rating: 4.5,
     ratingCount: 5,
     price: 130,

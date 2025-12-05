@@ -17,42 +17,7 @@ import {
 } from "@mui/material"
 import { useState } from "react"
 import Link from "next/link"
-
-const products = [
-  { id: 1, name: "Gradient Graphic T-shirt", image: "/assets/general/image7.png", rating: 3.5, price: 145 },
-  { id: 2, name: "Polo with Tipping Details", image: "/assets/general/image8.png", rating: 4.5, price: 180 },
-  {
-    id: 3,
-    name: "Black Striped T-shirt",
-    image: "/assets/general/image9.png",
-    rating: 5.0,
-    price: 120,
-    originalPrice: 150,
-    discount: 30,
-  },
-  { id: 4, name: "Skinny Fit Jeans", image: "/assets/general/image10.png", rating: 3.5, price: 240, originalPrice: 260, discount: 20 },
-  { id: 5, name: "Checkered Shirt", image: "/assets/general/image11.png", rating: 4.5, price: 180 },
-  {
-    id: 6,
-    name: "Sleeve Striped T-shirt",
-    image: "/assets/general/image12.png",
-    rating: 4.5,
-    price: 130,
-    originalPrice: 160,
-    discount: 30,
-  },
-  {
-    id: 7,
-    name: "Vertical Striped Shirt",
-    image: "/assets/general/image13.png",
-    rating: 5.0,
-    price: 212,
-    originalPrice: 232,
-    discount: 20,
-  },
-  { id: 8, name: "Courage Graphic T-shirt", image: "/assets/general/image14.png", rating: 4.0, price: 145 },
-  { id: 9, name: "Loose Fit Bermuda Shorts", image: "/assets/general/image14.png", rating: 3.0, price: 80 },
-]
+import { collectionsProduct } from "@/constants/ConstData"
 
 const renderStars = (rating: number) => {
   const full = Math.floor(rating)
@@ -120,55 +85,56 @@ export const ProductsSection = () => {
         </Stack>
 
         <Grid container spacing={2.5}>
-          {products.map((p) => (
+          {collectionsProduct.slice(0, 9).map((p) => (
             <Grid size={4} key={p.id}>
               <Link href="/product" style={{ textDecoration: "none", color: "inherit" }}>
                 <Card sx={{ boxShadow: "none", bgcolor: "transparent", cursor: "pointer" }}>
-                <CardMedia
-                  component="img"
-                  image={p.image}
-                  alt={p.name}
-                  sx={{ height: 298, bgcolor: "#f0eeed", borderRadius: "20px", objectFit: "cover" }}
-                />
-                <CardContent sx={{ p: "16px 0 0 0" }}>
-                  <Stack spacing={1}>
-                    <Typography sx={{ fontWeight: 700, fontSize: 20 }}>{p.name}</Typography>
-                    <Stack direction="row" spacing={1.5} alignItems="center">
-                      <Stack direction="row" spacing={0.5}>
-                        {renderStars(p.rating)}
+                  <CardMedia
+                    component="img"
+                    image={p.image}
+                    alt={p.name}
+                    sx={{ height: 298, bgcolor: "#f0eeed", borderRadius: "20px", objectFit: "cover" }}
+                  />
+                  <CardContent sx={{ p: "16px 0 0 0" }}>
+                    <Stack spacing={1}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 20 }}>{p.name}</Typography>
+                      <Stack direction="row" spacing={1.5} alignItems="center">
+                        <Stack direction="row" spacing={0.5}>
+                          {renderStars(p.rating)}
+                        </Stack>
+                        <Typography sx={{ fontSize: 14 }}>
+                          <Box component="span" sx={{ color: "#000" }}>
+                            {p.rating}
+                          </Box>
+                          <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
+                            /5
+                          </Box>
+                        </Typography>
                       </Stack>
-                      <Typography sx={{ fontSize: 14 }}>
-                        <Box component="span" sx={{ color: "#000" }}>
-                          {p.rating}
-                        </Box>
-                        <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
-                          /5
-                        </Box>
-                      </Typography>
+                      <Stack direction="row" spacing={1.25} alignItems="center">
+                        <Typography sx={{ fontWeight: 700, fontSize: 24 }}>${p.price}</Typography>
+                        {p.originalPrice && (
+                          <>
+                            <Typography
+                              sx={{ fontWeight: 700, fontSize: 24, color: "rgba(0,0,0,0.4)", textDecoration: "line-through" }}>
+                              ${p.originalPrice}
+                            </Typography>
+                            <Chip
+                              label={`-${p.discount}%`}
+                              sx={{
+                                bgcolor: "rgba(255,51,51,0.1)",
+                                color: "#ff3333",
+                                fontWeight: 500,
+                                fontSize: 12,
+                                height: 28,
+                                borderRadius: "62px",
+                              }}
+                            />
+                          </>
+                        )}
+                      </Stack>
                     </Stack>
-                    <Stack direction="row" spacing={1.25} alignItems="center">
-                      <Typography sx={{ fontWeight: 700, fontSize: 24 }}>${p.price}</Typography>
-                      {p.originalPrice && (
-                        <>
-                          <Typography sx={{ fontWeight: 700, fontSize: 24, color: "rgba(0,0,0,0.4)", textDecoration: "line-through" }}>
-                            ${p.originalPrice}
-                          </Typography>
-                          <Chip
-                            label={`-${p.discount}%`}
-                            sx={{
-                              bgcolor: "rgba(255,51,51,0.1)",
-                              color: "#ff3333",
-                              fontWeight: 500,
-                              fontSize: 12,
-                              height: 28,
-                              borderRadius: "62px",
-                            }}
-                          />
-                        </>
-                      )}
-                    </Stack>
-                  </Stack>
-                </CardContent>
+                  </CardContent>
                 </Card>
               </Link>
             </Grid>
