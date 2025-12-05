@@ -5,6 +5,8 @@ import SearchIcon from "@mui/icons-material/Search"
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
 import AccountCircleIcon from "@mui/icons-material/AccountCircle"
 import Link from "next/link"
+import { useState } from "react"
+import { collectionsProduct } from "../constants/ConstData"
 import {
   topBarSx,
   topBarTextSx,
@@ -22,6 +24,10 @@ import {
 const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
 
 export const NavHead = () => {
+  const [searchInput, setSearchInput] = useState("")
+
+  const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
+
   return (
     <>
       <Box sx={topBarSx}>
@@ -53,7 +59,10 @@ export const NavHead = () => {
         </Stack>
 
         <Autocomplete
-          options={[]}
+          options={filteredProducts}
+          getOptionLabel={(option) => option.name}
+          inputValue={searchInput}
+          onInputChange={(_, newValue) => setSearchInput(newValue)}
           sx={autocompleteSx}
           renderInput={(params) => (
             <TextField
