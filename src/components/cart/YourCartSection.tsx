@@ -11,17 +11,20 @@ export const YourCartSection = () => {
   const [cartItems, setCartItems] = useState<Cart[]>(initialCartItems)
   const filterProduct: Product[] = collectionsProduct.filter((product) => cartItems.some((cart) => cart.id === product.id))
 
-  const handleQuantityChange = (id: number, change: number) => {
+  const handleQuantityChange = (id: number, qty: number, price: number) => {
     setCartItems((prev) =>
       prev
         .filter((item) => {
           if (item.id === id) {
-            const newQuantity = item.quantity + change
+            const newQuantity = item.quantity + qty
+            // Check if quantity is still more than 0 else delete the item in the array
             return newQuantity > 0
           }
+          // When id does not match or the other item that has no matching id is not processed then return true
+          // So that it will not return undefined -> continue to next value in array
           return true
         })
-        .map((item) => (item.id === id ? { ...item, quantity: item.quantity + change } : item))
+        .map((item) => (item.id === id ? { ...item, quantity: item.quantity + qty, totalPrice: item.totalPrice + price } : item))
     )
   }
 
@@ -169,7 +172,9 @@ export const YourCartSection = () => {
                                 bgcolor: "#efefef",
                                 borderRadius: "62px",
                               }}>
-                              <IconButton sx={{ width: 20, height: 20, p: 0 }} onClick={() => handleQuantityChange(item.id, -1)}>
+                              <IconButton
+                                sx={{ width: 20, height: 20, p: 0 }}
+                                onClick={() => handleQuantityChange(item.id, -1, filterProduct[index].price * -1)}>
                                 <RemoveIcon sx={{ fontSize: 16 }} />
                               </IconButton>
 
@@ -183,7 +188,9 @@ export const YourCartSection = () => {
                                 {item.quantity}
                               </Typography>
 
-                              <IconButton sx={{ width: 20, height: 20, p: 0 }} onClick={() => handleQuantityChange(item.id, 1)}>
+                              <IconButton
+                                sx={{ width: 20, height: 20, p: 0 }}
+                                onClick={() => handleQuantityChange(item.id, 1, filterProduct[index].price)}>
                                 <AddIcon sx={{ fontSize: 16 }} />
                               </IconButton>
                             </Stack>
