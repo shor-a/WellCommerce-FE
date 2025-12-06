@@ -1,4 +1,4 @@
-import { Autocomplete, Box, IconButton, Stack, TextField, Typography, Popover } from "@mui/material"
+import { Autocomplete, Box, IconButton, Stack, TextField, Typography, Popover, Button } from "@mui/material"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
 import CloseIcon from "@mui/icons-material/Close"
 import SearchIcon from "@mui/icons-material/Search"
@@ -89,36 +89,50 @@ export const NavHead = () => {
         />
 
         <Stack direction="row" spacing={1.75} alignItems="center">
-          <Box onMouseEnter={(e) => setCartAnchor(e.currentTarget)} onMouseLeave={() => setCartAnchor(null)}>
-            <Link href="/cart" style={{ textDecoration: "none", color: "inherit" }}>
-              <IconButton sx={iconButtonSx}>
-                <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
-              </IconButton>
-            </Link>
+          <Box>
+            <IconButton sx={iconButtonSx} onClick={(e) => setCartAnchor(e.currentTarget)}>
+              <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
+            </IconButton>
             <Popover
+              disableScrollLock
               open={Boolean(cartAnchor)}
               anchorEl={cartAnchor}
               onClose={() => setCartAnchor(null)}
               anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
               transformOrigin={{ vertical: "top", horizontal: "right" }}
-              slotProps={{ paper: { onMouseEnter: () => setCartAnchor(cartAnchor), onMouseLeave: () => setCartAnchor(null), sx: { mt: 1, p: 2, minWidth: 300 } } }}
-              disableRestoreFocus
-            >
+              slotProps={{
+                paper: {
+                  sx: { mt: 1, p: 2, minWidth: 300 },
+                },
+              }}
+              disableRestoreFocus>
               <Typography sx={{ fontWeight: 600, mb: 2 }}>Cart Items</Typography>
               {cart.map((item) => {
                 const product = collectionsProduct.find((p) => p.id === item.id)
                 return (
                   <Stack key={item.id} direction="row" spacing={2} sx={{ mb: 2, alignItems: "center" }}>
-                    <img src={product?.image} alt={product?.name} style={{ width: 60, height: 60, objectFit: "cover", borderRadius: 4 }} />
+                    <img
+                      src={product?.image}
+                      alt={product?.name}
+                      style={{ width: 60, height: 60, objectFit: "cover", borderRadius: 4 }}
+                    />
                     <Box sx={{ flex: 1 }}>
                       <Typography sx={{ fontSize: 14, fontWeight: 500 }}>{product?.name}</Typography>
-                      <Typography sx={{ fontSize: 12, color: "#666" }}>Size: {item.size} | Color: {item.color}</Typography>
+                      <Typography sx={{ fontSize: 12, color: "#666" }}>
+                        Size: {item.size} | Color: {item.color}
+                      </Typography>
                       <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
-                        <IconButton size="small" onClick={() => updateQuantity(item.id, -1, product?.price ? -product.price : 0)} sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
+                        <IconButton
+                          size="small"
+                          onClick={() => updateQuantity(item.id, -1, product?.price ? -product.price : 0)}
+                          sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
                           <Typography sx={{ fontSize: 14 }}>-</Typography>
                         </IconButton>
                         <Typography sx={{ fontSize: 14, fontWeight: 600 }}>{item.quantity}</Typography>
-                        <IconButton size="small" onClick={() => updateQuantity(item.id, 1, product?.price || 0)} sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
+                        <IconButton
+                          size="small"
+                          onClick={() => updateQuantity(item.id, 1, product?.price || 0)}
+                          sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
                           <Typography sx={{ fontSize: 14 }}>+</Typography>
                         </IconButton>
                         <Typography sx={{ fontSize: 14, fontWeight: 600, ml: 1 }}>${item.totalPrice}</Typography>
@@ -127,6 +141,17 @@ export const NavHead = () => {
                   </Stack>
                 )
               })}
+              <Box sx={{ borderTop: "1px solid #ddd", pt: 2, mt: 2 }}>
+                <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Typography sx={{ fontWeight: 600 }}>Total:</Typography>
+                  <Typography sx={{ fontWeight: 600 }}>${cart.reduce((sum, item) => sum + item.totalPrice, 0)}</Typography>
+                </Stack>
+                <Link href="/cart" style={{ textDecoration: "none" }}>
+                  <Button fullWidth variant="contained" sx={{ bgcolor: "#000", "&:hover": { bgcolor: "#333" } }}>
+                    Checkout
+                  </Button>
+                </Link>
+              </Box>
             </Popover>
           </Box>
           <IconButton sx={iconButtonSx}>
