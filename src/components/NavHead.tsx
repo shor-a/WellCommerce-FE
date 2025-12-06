@@ -1,4 +1,4 @@
-import { Autocomplete, Box, IconButton, Stack, TextField, Typography } from "@mui/material"
+import { Autocomplete, Box, IconButton, Stack, TextField, Typography, Popover } from "@mui/material"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
 import CloseIcon from "@mui/icons-material/Close"
 import SearchIcon from "@mui/icons-material/Search"
@@ -6,7 +6,7 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
 import AccountCircleIcon from "@mui/icons-material/AccountCircle"
 import Link from "next/link"
 import { useState } from "react"
-import { collectionsProduct } from "../constants/ConstData"
+import { collectionsProduct, cartItems } from "../constants/ConstData"
 import {
   topBarSx,
   topBarTextSx,
@@ -25,6 +25,7 @@ const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
 
 export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
+  const [cartAnchor, setCartAnchor] = useState<HTMLElement | null>(null)
 
   const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
 
@@ -86,11 +87,37 @@ export const NavHead = () => {
         />
 
         <Stack direction="row" spacing={1.75} alignItems="center">
-          <Link href="/cart" style={{ textDecoration: "none", color: "inherit" }}>
-            <IconButton sx={iconButtonSx}>
-              <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
-            </IconButton>
-          </Link>
+          <Box onMouseEnter={(e) => setCartAnchor(e.currentTarget)} onMouseLeave={() => setCartAnchor(null)}>
+            <Link href="/cart" style={{ textDecoration: "none", color: "inherit" }}>
+              <IconButton sx={iconButtonSx}>
+                <ShoppingCartIcon sx={{ width: "24px", height: "24px" }} />
+              </IconButton>
+            </Link>
+            <Popover
+              open={Boolean(cartAnchor)}
+              anchorEl={cartAnchor}
+              onClose={() => setCartAnchor(null)}
+              anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+              transformOrigin={{ vertical: "top", horizontal: "right" }}
+              slotProps={{ paper: { onMouseEnter: () => setCartAnchor(cartAnchor), onMouseLeave: () => setCartAnchor(null), sx: { mt: 1, p: 2, minWidth: 300 } } }}
+              disableRestoreFocus
+            >
+              <Typography sx={{ fontWeight: 600, mb: 2 }}>Cart Items</Typography>
+              {cartItems.map((item) => {
+                const product = collectionsProduct.find((p) => p.id === item.id)
+                return (
+                  <Stack key={item.id} direction="row" spacing={2} sx={{ mb: 2, alignItems: "center" }}>
+                    <img src={product?.image} alt={product?.name} style={{ width: 60, height: 60, objectFit: "cover", borderRadius: 4 }} />
+                    <Box>
+                      <Typography sx={{ fontSize: 14, fontWeight: 500 }}>{product?.name}</Typography>
+                      <Typography sx={{ fontSize: 12, color: "#666" }}>Size: {item.size} | Color: {item.color}</Typography>
+                      <Typography sx={{ fontSize: 14, fontWeight: 600 }}>${item.totalPrice} x {item.quantity}</Typography>
+                    </Box>
+                  </Stack>
+                )
+              })}
+            </Popover>
+          </Box>
           <IconButton sx={iconButtonSx}>
             <AccountCircleIcon sx={{ width: "24px", height: "24px" }} />
           </IconButton>
