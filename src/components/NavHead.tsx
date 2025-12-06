@@ -6,7 +6,8 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
 import AccountCircleIcon from "@mui/icons-material/AccountCircle"
 import Link from "next/link"
 import { useState } from "react"
-import { collectionsProduct, cartItems } from "../constants/ConstData"
+import { collectionsProduct } from "../constants/ConstData"
+import { useCart } from "../hooks/useCart"
 import {
   topBarSx,
   topBarTextSx,
@@ -26,21 +27,9 @@ const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
 export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
   const [cartAnchor, setCartAnchor] = useState<HTMLElement | null>(null)
-  const [cart, setCart] = useState(cartItems)
+  const { cart, updateQuantity } = useCart()
 
   const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
-
-  const updateQuantity = (id: number, delta: number) => {
-    setCart(cart.filter(item => {
-      if (item.id === id) {
-        const newQty = item.quantity + delta
-        if (newQty <= 0) return false
-        item.quantity = newQty
-        item.totalPrice = (item.totalPrice / (newQty - delta)) * newQty
-      }
-      return true
-    }))
-  }
 
   return (
     <>
@@ -125,11 +114,11 @@ export const NavHead = () => {
                       <Typography sx={{ fontSize: 14, fontWeight: 500 }}>{product?.name}</Typography>
                       <Typography sx={{ fontSize: 12, color: "#666" }}>Size: {item.size} | Color: {item.color}</Typography>
                       <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
-                        <IconButton size="small" onClick={() => updateQuantity(item.id, -1)} sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
+                        <IconButton size="small" onClick={() => updateQuantity(item.id, -1, product?.price ? -product.price : 0)} sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
                           <Typography sx={{ fontSize: 14 }}>-</Typography>
                         </IconButton>
                         <Typography sx={{ fontSize: 14, fontWeight: 600 }}>{item.quantity}</Typography>
-                        <IconButton size="small" onClick={() => updateQuantity(item.id, 1)} sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
+                        <IconButton size="small" onClick={() => updateQuantity(item.id, 1, product?.price || 0)} sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
                           <Typography sx={{ fontSize: 14 }}>+</Typography>
                         </IconButton>
                         <Typography sx={{ fontSize: 14, fontWeight: 600, ml: 1 }}>${item.totalPrice}</Typography>

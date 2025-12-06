@@ -2,35 +2,15 @@ import AddIcon from "@mui/icons-material/Add"
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline"
 import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Grid, IconButton, Stack, Typography } from "@mui/material"
-import React, { useState } from "react"
+import React from "react"
 import OrderSummarySection from "./OrderSummarySection"
-import { cartItems as initialCartItems, collectionsProduct, Product, Cart } from "@/constants/ConstData"
+import { collectionsProduct, Product } from "@/constants/ConstData"
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart"
+import { useCart } from "@/hooks/useCart"
 
 export const YourCartSection = () => {
-  const [cartItems, setCartItems] = useState<Cart[]>(initialCartItems)
+  const { cart: cartItems, updateQuantity, removeItem } = useCart()
   const filterProduct: Product[] = collectionsProduct.filter((product) => cartItems.some((cart) => cart.id === product.id))
-
-  const handleQuantityChange = (id: number, qty: number, price: number) => {
-    setCartItems((prev) =>
-      prev
-        .filter((item) => {
-          if (item.id === id) {
-            const newQuantity = item.quantity + qty
-            // Check if quantity is still more than 0 else delete the item in the array
-            return newQuantity > 0
-          }
-          // When id does not match or the other item that has no matching id is not processed then return true
-          // So that it will not return undefined -> continue to next value in array
-          return true
-        })
-        .map((item) => (item.id === id ? { ...item, quantity: item.quantity + qty, totalPrice: item.totalPrice + price } : item))
-    )
-  }
-
-  const handleRemoveItem = (id: number) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id))
-  }
 
   return (
     <>
@@ -158,7 +138,7 @@ export const YourCartSection = () => {
                           </Stack>
 
                           <Stack justifyContent="space-between" alignItems="flex-end" sx={{ width: 225, height: 124 }}>
-                            <IconButton sx={{ width: 24, height: 24, p: 0 }} onClick={() => handleRemoveItem(item.id)}>
+                            <IconButton sx={{ width: 24, height: 24, p: 0 }} onClick={() => removeItem(item.id)}>
                               <DeleteOutlineIcon sx={{ color: "#FF3333", fontSize: 20 }} />
                             </IconButton>
 
@@ -174,7 +154,7 @@ export const YourCartSection = () => {
                               }}>
                               <IconButton
                                 sx={{ width: 20, height: 20, p: 0 }}
-                                onClick={() => handleQuantityChange(item.id, -1, filterProduct[index].price * -1)}>
+                                onClick={() => updateQuantity(item.id, -1, filterProduct[index].price * -1)}>
                                 <RemoveIcon sx={{ fontSize: 16 }} />
                               </IconButton>
 
@@ -190,7 +170,7 @@ export const YourCartSection = () => {
 
                               <IconButton
                                 sx={{ width: 20, height: 20, p: 0 }}
-                                onClick={() => handleQuantityChange(item.id, 1, filterProduct[index].price)}>
+                                onClick={() => updateQuantity(item.id, 1, filterProduct[index].price)}>
                                 <AddIcon sx={{ fontSize: 16 }} />
                               </IconButton>
                             </Stack>
