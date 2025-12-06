@@ -31,12 +31,14 @@ export const NavHead = () => {
   const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
 
   const updateQuantity = (id: number, delta: number) => {
-    setCart(cart.map(item => {
+    setCart(cart.filter(item => {
       if (item.id === id) {
-        const newQty = Math.max(1, item.quantity + delta)
-        return { ...item, quantity: newQty, totalPrice: (item.totalPrice / item.quantity) * newQty }
+        const newQty = item.quantity + delta
+        if (newQty <= 0) return false
+        item.quantity = newQty
+        item.totalPrice = (item.totalPrice / (newQty - delta)) * newQty
       }
-      return item
+      return true
     }))
   }
 
