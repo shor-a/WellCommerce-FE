@@ -1,8 +1,9 @@
-import ArrowBackIos from "@mui/icons-material/ArrowBackIos";
-import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
-import CheckCircle from "@mui/icons-material/CheckCircle";
-import Star from "@mui/icons-material/Star";
-import { Box, Paper, Stack, Typography, SxProps, Theme } from "@mui/material";
+import ArrowBackIos from "@mui/icons-material/ArrowBackIos"
+import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos"
+import CheckCircle from "@mui/icons-material/CheckCircle"
+import Star from "@mui/icons-material/Star"
+import { Box, Paper, Stack, Typography, SxProps, Theme } from "@mui/material"
+import { homeReviews } from "@/constants/ConstData"
 import {
   rootSx,
   titleSx,
@@ -17,45 +18,7 @@ import {
   starSx,
   checkIconSx,
   navButtonsSx,
-} from "../../styles/OurHappyCustomersSection.styles";
-
-const customerReviews = [
-  {
-    name: "Sarah M.",
-    rating: 5,
-    review:
-      "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.",
-    blurred: true,
-  },
-  {
-    name: "Sarah M.",
-    rating: 5,
-    review:
-      "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.",
-    blurred: false,
-  },
-  {
-    name: "Alex K.",
-    rating: 5,
-    review:
-      "Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions.",
-    blurred: false,
-  },
-  {
-    name: "James L.",
-    rating: 5,
-    review:
-      "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection of clothes is not only diverse but also on-point with the latest trends.",
-    blurred: false,
-  },
-  {
-    name: "Moeen",
-    rating: 5,
-    review:
-      "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection of clothes is not only diverse but also on-point with the latest trends.",
-    blurred: true,
-  },
-];
+} from "../../styles/OurHappyCustomersSection.styles"
 
 export const OurHappyCustomersSection = () => {
   return (
@@ -67,8 +30,8 @@ export const OurHappyCustomersSection = () => {
 
         <Box sx={reviewsContainerSx}>
           <Stack direction="row" spacing={3} sx={reviewsRowSx}>
-            {customerReviews.map((review, index) => {
-              const paperSx = { ...reviewPaperSx, ...(review.blurred ? blurredSx : {}) } as SxProps<Theme>;
+            {homeReviews.map((review, index) => {
+              const paperSx = { ...reviewPaperSx, ...(review.blurred ? blurredSx : {}) } as SxProps<Theme>
               return (
                 <Paper key={index} elevation={0} sx={paperSx}>
                   <Stack spacing={2}>
@@ -88,7 +51,7 @@ export const OurHappyCustomersSection = () => {
                     </Stack>
                   </Stack>
                 </Paper>
-              );
+              )
             })}
           </Stack>
 
@@ -103,7 +66,7 @@ export const OurHappyCustomersSection = () => {
         </Box>
       </Stack>
     </Box>
-  );
-};
+  )
+}
 
-export default OurHappyCustomersSection;
+export default OurHappyCustomersSection

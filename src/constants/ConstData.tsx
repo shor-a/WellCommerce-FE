@@ -72,6 +72,14 @@ export type size = {
   label: string
 }
 
+type reviewData = {
+  id: number
+  name: string
+  rating: number
+  review: string
+  date: string
+}
+
 export type FiltersSectionProps = {
   priceRange: number[]
   onPriceChange: (range: number[]) => void
@@ -83,6 +91,71 @@ export type FiltersSectionProps = {
 
 export const categories = ["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"]
 export const dressStyles = ["Casual", "Formal", "Party", "Gym"]
+
+export const homeReviews = [
+  {
+    name: "Sarah M.",
+    rating: 5,
+    review:
+      "I'm blown away by the quality and style of the clothes I received from Well.Commerce. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.",
+    blurred: true,
+  },
+  {
+    name: "Sarah M.",
+    rating: 5,
+    review:
+      "I'm blown away by the quality and style of the clothes I received from Well.Commerce. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.",
+    blurred: false,
+  },
+  {
+    name: "Alex K.",
+    rating: 5,
+    review:
+      "Finding clothes that align with my personal style used to be a challenge until I discovered Well.Commerce. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions.",
+    blurred: false,
+  },
+  {
+    name: "James L.",
+    rating: 5,
+    review:
+      "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Well.Commerce. The selection of clothes is not only diverse but also on-point with the latest trends.",
+    blurred: false,
+  },
+  {
+    name: "Moeen",
+    rating: 5,
+    review:
+      "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Well.Commerce. The selection of clothes is not only diverse but also on-point with the latest trends.",
+    blurred: true,
+  },
+]
+
+export const reviewsData: reviewData[] = [
+  {
+    id: 1,
+    name: "Samantha D.",
+    rating: 4.5,
+    review:
+      '"I absolutely love this t-shirt! The design is unique and the fabric feels so comfortable. As a fellow designer, I appreciate the attention to detail. It\'s become my favorite go-to shirt."',
+    date: "Posted on August 14, 2023",
+  },
+  {
+    id: 2,
+    name: "Alex M.",
+    rating: 5,
+    review:
+      '"The t-shirt exceeded my expectations! The colors are vibrant and the print quality is top-notch. Being a UI/UX designer myself, I\'m quite picky about aesthetics, and this t-shirt definitely gets a thumbs up from me."',
+    date: "Posted on August 15, 2023",
+  },
+  {
+    id: 3,
+    name: "Ethan R.",
+    rating: 4,
+    review:
+      '"This t-shirt is a must-have for anyone who appreciates good design. The minimalistic yet stylish pattern caught my eye, and the fit is perfect. I can see the designer\'s touch in every aspect of this shirt."',
+    date: "Posted on August 16, 2023",
+  },
+]
 
 export const colors: color[] = [
   { id: 1, name: "Green", value: "#00C12B" },

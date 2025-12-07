@@ -2,35 +2,8 @@ import CheckCircle from "@mui/icons-material/CheckCircle"
 import MoreHoriz from "@mui/icons-material/MoreHoriz"
 import Star from "@mui/icons-material/Star"
 import StarHalf from "@mui/icons-material/StarHalf"
+import { reviewsData } from "@/constants/ConstData"
 import { Box, Button, Grid, IconButton, Stack, Typography } from "@mui/material"
-import React from "react"
-
-const reviewsData = [
-  {
-    id: 1,
-    name: "Samantha D.",
-    rating: 4.5,
-    review:
-      '"I absolutely love this t-shirt! The design is unique and the fabric feels so comfortable. As a fellow designer, I appreciate the attention to detail. It\'s become my favorite go-to shirt."',
-    date: "Posted on August 14, 2023",
-  },
-  {
-    id: 2,
-    name: "Alex M.",
-    rating: 4,
-    review:
-      '"The t-shirt exceeded my expectations! The colors are vibrant and the print quality is top-notch. Being a UI/UX designer myself, I\'m quite picky about aesthetics, and this t-shirt definitely gets a thumbs up from me."',
-    date: "Posted on August 15, 2023",
-  },
-  {
-    id: 3,
-    name: "Ethan R.",
-    rating: 3.5,
-    review:
-      '"This t-shirt is a must-have for anyone who appreciates good design. The minimalistic yet stylish pattern caught my eye, and the fit is perfect. I can see the designer\'s touch in every aspect of this shirt."',
-    date: "Posted on August 16, 2023",
-  },
-]
 
 const renderStars = (rating: number) => {
   const stars = []
@@ -54,7 +27,7 @@ export const UserReviewsSection = () => {
       <Box sx={{ mt: 3 }}>
         <Grid container spacing={3}>
           {reviewsData.map((review) => (
-            <Grid item xs={12} md={6} key={review.id}>
+            <Grid size={12} key={review.id}>
               <Box
                 sx={{
                   border: "1px solid rgba(0, 0, 0, 0.1)",
