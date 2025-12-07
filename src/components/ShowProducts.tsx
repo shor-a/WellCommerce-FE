@@ -35,7 +35,7 @@ export const ShowProducts = ({ title, productList }: PropsProductsTitle) => {
 
 const ProductCard = ({ product }: { product: Product }) => {
   return (
-    <Link href="/product" style={{ textDecoration: "none", color: "inherit" }}>
+    <Link href={"/product/" + product.id} style={{ textDecoration: "none", color: "inherit" }}>
       <Stack spacing={1} sx={{ width: productCardWidth, cursor: "pointer" }}>
         <Box sx={imageBoxSx}>
           <Image src={product.image} alt={product.name} fill style={{ objectFit: "cover" }} />

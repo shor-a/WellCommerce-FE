@@ -3,7 +3,7 @@
 import { Box } from "@mui/material"
 import { NavHead } from "@/components/NavHead"
 import { FooterSection } from "@/components/FooterSection"
-import { rootContainerSx } from "../../styles/HomePage.styles"
+import { rootContainerSx } from "../../../styles/HomePage.styles"
 import NavText from "@/components/NavText"
 import ShowProducts from "@/components/ShowProducts"
 import { collectionsProduct } from "@/constants/ConstData"

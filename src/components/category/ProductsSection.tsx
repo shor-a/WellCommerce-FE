@@ -87,7 +87,7 @@ export const ProductsSection = () => {
         <Grid container spacing={2.5}>
           {collectionsProduct.slice(0, 9).map((p) => (
             <Grid size={4} key={p.id}>
-              <Link href="/product" style={{ textDecoration: "none", color: "inherit" }}>
+              <Link href={"/product/" + p.id} style={{ textDecoration: "none", color: "inherit" }}>
                 <Card sx={{ boxShadow: "none", bgcolor: "transparent", cursor: "pointer" }}>
                   <CardMedia
                     component="img"
