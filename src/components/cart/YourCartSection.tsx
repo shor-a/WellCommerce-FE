@@ -100,18 +100,27 @@ export const YourCartSection = () => {
                                 </Typography>
 
                                 <Stack spacing={1}>
-                                  {item.variants.map((variant, idx) => (
-                                    <Typography
-                                      key={idx}
-                                      sx={{
-                                        fontFamily: "Satoshi-Regular, Helvetica",
-                                        fontSize: "14px",
-                                      }}>
-                                      <Box component="span" sx={{ color: "#000" }}>
-                                        Size: {variant.size} | Color: {variant.color}
-                                      </Box>
-                                    </Typography>
-                                  ))}
+                                  {Object.entries(
+                                    item.variants.reduce((acc, v) => {
+                                      const key = `${v.size}-${v.color}`
+                                      acc[key] = acc[key] ? acc[key] + 1 : 1
+                                      return acc
+                                    }, {} as Record<string, number>)
+                                  ).map(([key, count]) => {
+                                    const [size, color] = key.split('-')
+                                    return (
+                                      <Typography
+                                        key={key}
+                                        sx={{
+                                          fontFamily: "Satoshi-Regular, Helvetica",
+                                          fontSize: "14px",
+                                        }}>
+                                        <Box component="span" sx={{ color: "#000" }}>
+                                          Size: {size} | Color: {color} {count > 1 ? `(x${count})` : ''}
+                                        </Box>
+                                      </Typography>
+                                    )
+                                  })}
                                 </Stack>
                               </Stack>
 

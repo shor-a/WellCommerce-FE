@@ -120,11 +120,20 @@ export const NavHead = () => {
                     />
                     <Box sx={{ flex: 1 }}>
                       <Typography sx={{ fontSize: 14, fontWeight: 500 }}>{product?.name}</Typography>
-                      {item.variants.map((variant, idx) => (
-                        <Typography key={idx} sx={{ fontSize: 12, color: "#666" }}>
-                          Size: {variant.size} | Color: {variant.color}
-                        </Typography>
-                      ))}
+                      {Object.entries(
+                        item.variants.reduce((acc, v) => {
+                          const key = `${v.size}-${v.color}`
+                          acc[key] = acc[key] ? acc[key] + 1 : 1
+                          return acc
+                        }, {} as Record<string, number>)
+                      ).map(([key, count]) => {
+                        const [size, color] = key.split('-')
+                        return (
+                          <Typography key={key} sx={{ fontSize: 12, color: "#666" }}>
+                            Size: {size} | Color: {color} {count > 1 ? `(x${count})` : ''}
+                          </Typography>
+                        )
+                      })}
                       <Typography sx={{ fontSize: 14, fontWeight: 600, mt: 0.5 }}>Qty: {item.quantity} | ${item.totalPrice}</Typography>
                     </Box>
                   </Stack>

@@ -43,7 +43,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           if (item.id === id) {
             const newQty = item.quantity + delta
             if (newQty <= 0) return null
-            const newVariants = delta < 0 ? item.variants.slice(0, -1) : item.variants
+            let newVariants = item.variants
+            if (delta < 0) {
+              newVariants = item.variants.slice(0, -1)
+            } else if (delta > 0 && item.variants.length > 0) {
+              const lastVariant = item.variants[item.variants.length - 1]
+              newVariants = [...item.variants, lastVariant]
+            }
             return { ...item, variants: newVariants, quantity: newQty, totalPrice: item.totalPrice + price }
           }
           return item
