@@ -4,14 +4,13 @@ import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Grid, IconButton, Stack, Typography } from "@mui/material"
 import React from "react"
 import OrderSummarySection from "./OrderSummarySection"
-import { collectionsProduct, Product } from "@/constants/ConstData"
+import { collectionsProduct } from "@/constants/ConstData"
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart"
 import { useCart } from "@/hooks/useCart"
 
 export const YourCartSection = () => {
   const { cart: cartItems, updateQuantity, removeLastVariant } = useCart()
-  const filterProduct: Product[] = collectionsProduct.filter((product) => cartItems.some((cart) => cart.id === product.id))
-  // alert(JSON.stsringify(cartItems))
+
   return (
     <>
       <Box sx={{ width: "85%", margin: "0 auto", maxWidth: 1240, mx: "auto", py: 1 }}>
@@ -107,7 +106,7 @@ export const YourCartSection = () => {
                                       return acc
                                     }, {} as Record<string, number>)
                                   ).map(([key, count]) => {
-                                    const [size, color] = key.split('-')
+                                    const [size, color] = key.split("-")
                                     return (
                                       <Typography
                                         key={key}
@@ -116,7 +115,7 @@ export const YourCartSection = () => {
                                           fontSize: "14px",
                                         }}>
                                         <Box component="span" sx={{ color: "#000" }}>
-                                          Size: {size} | Color: {color} {count > 1 ? `(x${count})` : ''}
+                                          Size: {size} | Color: {color} {count > 1 ? `(x${count})` : ""}
                                         </Box>
                                       </Typography>
                                     )

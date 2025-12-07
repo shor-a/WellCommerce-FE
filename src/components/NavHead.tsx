@@ -6,6 +6,8 @@ import CloseIcon from "@mui/icons-material/Close"
 import SearchIcon from "@mui/icons-material/Search"
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
 import AccountCircleIcon from "@mui/icons-material/AccountCircle"
+import AddIcon from "@mui/icons-material/Add"
+import RemoveIcon from "@mui/icons-material/Remove"
 import Link from "next/link"
 import { useState } from "react"
 import { collectionsProduct } from "../constants/ConstData"
@@ -29,7 +31,7 @@ const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
 export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
   const [cartAnchor, setCartAnchor] = useState<HTMLElement | null>(null)
-  const { cart } = useCart()
+  const { cart, updateQuantity } = useCart()
 
   const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
 
@@ -134,7 +136,22 @@ export const NavHead = () => {
                           </Typography>
                         )
                       })}
-                      <Typography sx={{ fontSize: 14, fontWeight: 600, mt: 0.5 }}>Qty: {item.quantity} | ${item.totalPrice}</Typography>
+                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
+                        <IconButton
+                          size="small"
+                          onClick={() => updateQuantity(item.id, -1, (product?.price || 0) * -1)}
+                          sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
+                          <RemoveIcon sx={{ fontSize: 14 }} />
+                        </IconButton>
+                        <Typography sx={{ fontSize: 14, fontWeight: 600 }}>{item.quantity}</Typography>
+                        <IconButton
+                          size="small"
+                          onClick={() => updateQuantity(item.id, 1, product?.price || 0)}
+                          sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
+                          <AddIcon sx={{ fontSize: 14 }} />
+                        </IconButton>
+                        <Typography sx={{ fontSize: 14, fontWeight: 600, ml: 1 }}>${item.totalPrice}</Typography>
+                      </Stack>
                     </Box>
                   </Stack>
                 )
