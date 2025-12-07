@@ -30,6 +30,75 @@ export type Cart = {
   quantity: number
 }
 
+export type thumbImg = {
+  id: number
+  smImages: string[]
+  mainImage: string
+}
+
+export const thumbnailImg: thumbImg[] = [
+  {
+    id: 1,
+    smImages: ["/assets/clothes/image1.png", "/assets/clothes/image1.png", "/assets/clothes/image1.png"],
+    mainImage: "/assets/clothes/image1.png",
+  },
+  {
+    id: 2,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 3,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 4,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 5,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 6,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 7,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 8,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 9,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 10,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 11,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+  {
+    id: 12,
+    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
+    mainImage: "/assets/product/mainImage.png",
+  },
+]
+
 export const cartItems: Cart[] = [
   {
     id: 1,

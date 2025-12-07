@@ -1,3 +1,4 @@
+"use client"
 import TuneIcon from "@mui/icons-material/Tune"
 import { Box, Button, Divider, IconButton, MenuItem, Select, Stack, Typography } from "@mui/material"
 import React, { useState } from "react"

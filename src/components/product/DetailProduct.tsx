@@ -4,12 +4,15 @@ import AddIcon from "@mui/icons-material/Add"
 import CheckIcon from "@mui/icons-material/Check"
 import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Button, Chip, Divider, IconButton, Rating, Stack, Typography } from "@mui/material"
-import React, { useState } from "react"
+import React, { useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
+import { collectionsProduct } from "@/constants/ConstData"
 
-const thumbnailImages = ["/assets/productdetail/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
+// const thumbnailImages = ["/assets/productdetail/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
+// const mainImage = "/assets/productdetail/image6.png"
 
-const mainImage = "/assets/productdetail/image6.png"
+const thumbnailImages = ["/assets/clothes/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
+const mainImage = "/assets/clothes/image6.png"
 
 const colors = [
   { id: 1, color: "#4F4631", selected: true },
@@ -24,11 +27,13 @@ const sizes = [
   { id: 4, label: "X-Large", selected: false },
 ]
 
-export default function ProductSection() {
+export default function ProductSection({ productId }: { productId: string }) {
   const router = useRouter()
   const [selectedColor, setSelectedColor] = useState(1)
   const [selectedSize, setSelectedSize] = useState(3)
   const [quantity, setQuantity] = useState(1)
+
+  const product = useMemo(() => collectionsProduct.find((p) => p.id === Number(productId)), [productId])
 
   const handleColorClick = (colorId: number) => {
     setSelectedColor(colorId)
@@ -91,18 +96,19 @@ export default function ProductSection() {
             lineHeight: "48px",
             color: "#000",
           }}>
-          One Life Graphic T-shirt
+          {product?.name || "Product Not Found"}
         </Typography>
 
         <Stack direction="row" spacing={2} alignItems="center">
-          <Rating value={4.5} precision={0.5} readOnly size="medium" />
+          <Rating value={product?.rating || 0} precision={0.5} readOnly size="medium" />
           <Typography
             sx={{
               fontFamily: "Satoshi, sans-serif",
               fontSize: "16px",
               color: "#000",
             }}>
-            4.5<span style={{ color: "#00000099" }}>/5</span>
+            {product?.rating || 0}
+            <span style={{ color: "#00000099" }}>/5</span>
           </Typography>
         </Stack>
 
@@ -114,30 +120,34 @@ export default function ProductSection() {
               fontSize: "32px",
               color: "#000",
             }}>
-            $260
+            ${product?.price || 0}
           </Typography>
-          <Typography
-            sx={{
-              fontFamily: "Satoshi, sans-serif",
-              fontWeight: 700,
-              fontSize: "32px",
-              color: "#0000004c",
-              textDecoration: "line-through",
-            }}>
-            $300
-          </Typography>
-          <Chip
-            label="-40%"
-            sx={{
-              bgcolor: "#ff33331a",
-              color: "#ff3333",
-              fontFamily: "Satoshi, sans-serif",
-              fontWeight: 500,
-              fontSize: "16px",
-              borderRadius: "62px",
-              height: "34px",
-            }}
-          />
+          {product?.originalPrice && (
+            <>
+              <Typography
+                sx={{
+                  fontFamily: "Satoshi, sans-serif",
+                  fontWeight: 700,
+                  fontSize: "32px",
+                  color: "#0000004c",
+                  textDecoration: "line-through",
+                }}>
+                ${product.originalPrice}
+              </Typography>
+              <Chip
+                label={`-${product.discount}%`}
+                sx={{
+                  bgcolor: "#ff33331a",
+                  color: "#ff3333",
+                  fontFamily: "Satoshi, sans-serif",
+                  fontWeight: 500,
+                  fontSize: "16px",
+                  borderRadius: "62px",
+                  height: "34px",
+                }}
+              />
+            </>
+          )}
         </Stack>
 
         <Typography

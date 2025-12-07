@@ -1,3 +1,5 @@
+"use client"
+
 import { Autocomplete, Box, IconButton, Stack, TextField, Typography, Popover, Button } from "@mui/material"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
 import CloseIcon from "@mui/icons-material/Close"

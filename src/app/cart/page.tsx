@@ -8,7 +8,7 @@ import NavText from "@/components/NavText"
 import OrderSummarySection from "@/components/cart/OrderSummarySection"
 import YourCartSection from "@/components/cart/YourCartSection"
 
-export default function Home() {
+export default function Cart() {
   return (
     <>
       <Box sx={rootContainerSx}>
