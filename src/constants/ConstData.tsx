@@ -23,26 +23,25 @@ export type PropsProductsTitle = {
   productList: Product[]
 }
 
-// export type CartVariant = {
-//   size: string
-//   color: string
-// }
-
-// export type Cart = {
-//   cartId: number
-//   productId: number
-//   variants: CartVariant[]
-//   quantity: number
-//   totalPrice: number
-// }
+export type CartVariant = {
+  size: string
+  color: string
+}
 
 export type Cart = {
   id: number
-  size: string
-  color: string
-  totalPrice: number
+  variants: CartVariant[]
   quantity: number
+  totalPrice: number
 }
+
+// export type Cart = {
+//   id: number
+//   size: string
+//   color: string
+//   totalPrice: number
+//   quantity: number
+// }
 
 // export type Cart = {
 //   id: number
@@ -96,38 +95,39 @@ export const sizes: size[] = [
 export const cartItems: Cart[] = [
   {
     id: 1,
-    // cartId: 1,
-    // productId: 1,
-    size: "Large",
-    color: "White",
-    quantity: 1,
+    variants: [
+      {
+        size: "Large",
+        color: "White",
+      },
+      {
+        size: "Medium",
+        color: "Red",
+      },
+    ],
+    quantity: 2,
     totalPrice: 145,
   },
   {
     id: 2,
-    // cartId: 2,
-    // productId: 2,
-    size: "Medium",
-    color: "Red",
+    variants: [
+      {
+        size: "X-Large",
+        color: "Blue",
+      },
+    ],
     totalPrice: 180,
     quantity: 1,
   },
   {
     id: 3,
-    // cartId: 3,
-    // productId: 2,
-    size: "Large",
-    color: "Blue",
+    variants: [
+      {
+        size: "X-Large",
+        color: "Blue",
+      },
+    ],
     totalPrice: 180,
-    quantity: 1,
-  },
-  {
-    id: 4,
-    // cartId: 4,
-    // productId: 3,
-    size: "Large",
-    color: "Blue",
-    totalPrice: 240,
     quantity: 1,
   },
 ]

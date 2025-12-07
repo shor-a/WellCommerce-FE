@@ -9,7 +9,7 @@ import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart"
 import { useCart } from "@/hooks/useCart"
 
 export const YourCartSection = () => {
-  const { cart: cartItems, updateQuantity, removeItem } = useCart()
+  const { cart: cartItems, updateQuantity, removeVariant } = useCart()
   const filterProduct: Product[] = collectionsProduct.filter((product) => cartItems.some((cart) => cart.id === product.id))
 
   return (
@@ -61,8 +61,10 @@ export const YourCartSection = () => {
                   overflow: "hidden",
                 }}>
                 <Stack spacing={3}>
-                  {cartItems.map((item, index) => (
-                    <React.Fragment key={item.id}>
+                  {cartItems.flatMap((item) => {
+                    const product = collectionsProduct.find((p) => p.id === item.id)
+                    return item.variants.map((variant, variantIdx) => (
+                    <React.Fragment key={`${item.id}-${variantIdx}`}>
                       <Stack direction="row" spacing={2}>
                         <Box
                           sx={{
@@ -74,8 +76,8 @@ export const YourCartSection = () => {
                             flexShrink: 0,
                           }}>
                           <img
-                            src={filterProduct[index].image}
-                            alt={filterProduct[index].name}
+                            src={product?.image}
+                            alt={product?.name}
                             style={{
                               width: "100%",
                               height: "100%",
@@ -94,7 +96,7 @@ export const YourCartSection = () => {
                                   fontSize: "20px",
                                   color: "#000",
                                 }}>
-                                {filterProduct[index].name}
+                                {product?.name}
                               </Typography>
 
                               <Stack spacing={1}>
@@ -107,7 +109,7 @@ export const YourCartSection = () => {
                                     Size:{" "}
                                   </Box>
                                   <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
-                                    {item.size}
+                                    {variant.size}
                                   </Box>
                                 </Typography>
 
@@ -120,7 +122,7 @@ export const YourCartSection = () => {
                                     Color:{" "}
                                   </Box>
                                   <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
-                                    {item.color}
+                                    {variant.color}
                                   </Box>
                                 </Typography>
                               </Stack>
@@ -138,7 +140,7 @@ export const YourCartSection = () => {
                           </Stack>
 
                           <Stack justifyContent="space-between" alignItems="flex-end" sx={{ width: 225, height: 124 }}>
-                            <IconButton sx={{ width: 24, height: 24, p: 0 }} onClick={() => removeItem(item.id)}>
+                            <IconButton sx={{ width: 24, height: 24, p: 0 }} onClick={() => removeVariant(item.id, variantIdx)}>
                               <DeleteOutlineIcon sx={{ color: "#FF3333", fontSize: 20 }} />
                             </IconButton>
 
@@ -154,7 +156,7 @@ export const YourCartSection = () => {
                               }}>
                               <IconButton
                                 sx={{ width: 20, height: 20, p: 0 }}
-                                onClick={() => updateQuantity(item.id, -1, filterProduct[index].price * -1)}>
+                                onClick={() => updateQuantity(item.id, variantIdx, -1, (product?.price || 0) * -1)}>
                                 <RemoveIcon sx={{ fontSize: 16 }} />
                               </IconButton>
 
@@ -170,7 +172,7 @@ export const YourCartSection = () => {
 
                               <IconButton
                                 sx={{ width: 20, height: 20, p: 0 }}
-                                onClick={() => updateQuantity(item.id, 1, filterProduct[index].price)}>
+                                onClick={() => updateQuantity(item.id, variantIdx, 1, product?.price || 0)}>
                                 <AddIcon sx={{ fontSize: 16 }} />
                               </IconButton>
                             </Stack>
@@ -178,17 +180,16 @@ export const YourCartSection = () => {
                         </Stack>
                       </Stack>
 
-                      {index < cartItems.length - 1 && (
-                        <Box
-                          sx={{
-                            width: "100%",
-                            height: "1px",
-                            bgcolor: "rgba(0, 0, 0, 0.1)",
-                          }}
-                        />
-                      )}
+                      <Box
+                        sx={{
+                          width: "100%",
+                          height: "1px",
+                          bgcolor: "rgba(0, 0, 0, 0.1)",
+                        }}
+                      />
                     </React.Fragment>
-                  ))}
+                    ))
+                  })}
                 </Stack>
               </Box>
             </Grid>

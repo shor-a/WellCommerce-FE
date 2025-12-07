@@ -7,9 +7,11 @@ import { Box, Button, Chip, Divider, IconButton, Rating, Stack, Typography } fro
 import { useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { thumbnailImg, collectionsProduct, colors, sizes } from "@/constants/ConstData"
+import { useCart } from "@/hooks/useCart"
 
 export default function ProductSection({ productId }: { productId: string }) {
   const router = useRouter()
+  const { addToCart } = useCart()
   const [selectedColor, setSelectedColor] = useState(colors[0]?.id)
   const [selectedSize, setSelectedSize] = useState(sizes[2]?.id)
   const [quantity, setQuantity] = useState(1)
@@ -255,7 +257,14 @@ export default function ProductSection({ productId }: { productId: string }) {
 
           <Button
             variant="contained"
-            onClick={() => router.push("/cart")}
+            onClick={() => {
+              const size = sizes.find((s) => s.id === selectedSize)?.label || ""
+              const color = colors.find((c) => c.id === selectedColor)?.name || ""
+              for (let i = 0; i < quantity; i++) {
+                addToCart(Number(productId), size, color, product?.price || 0)
+              }
+              router.push("/cart")
+            }}
             sx={{
               bgcolor: "#000",
               color: "#fff",

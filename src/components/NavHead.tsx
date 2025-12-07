@@ -29,7 +29,7 @@ const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
 export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
   const [cartAnchor, setCartAnchor] = useState<HTMLElement | null>(null)
-  const { cart, updateQuantity } = useCart()
+  const { cart, updateQuantity, removeVariant } = useCart()
 
   const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
 
@@ -109,10 +109,10 @@ export const NavHead = () => {
               }}
               disableRestoreFocus>
               <Typography sx={{ fontWeight: 600, mb: 2 }}>Cart Items</Typography>
-              {cart.map((item) => {
+              {cart.flatMap((item) => {
                 const product = collectionsProduct.find((p) => p.id === item.id)
-                return (
-                  <Stack key={item.id} direction="row" spacing={2} sx={{ mb: 2, alignItems: "center" }}>
+                return item.variants.map((variant, idx) => (
+                  <Stack key={`${item.id}-${idx}`} direction="row" spacing={2} sx={{ mb: 2, alignItems: "center" }}>
                     <img
                       src={product?.image}
                       alt={product?.name}
@@ -121,19 +121,19 @@ export const NavHead = () => {
                     <Box sx={{ flex: 1 }}>
                       <Typography sx={{ fontSize: 14, fontWeight: 500 }}>{product?.name}</Typography>
                       <Typography sx={{ fontSize: 12, color: "#666" }}>
-                        Size: {item.size} | Color: {item.color}
+                        Size: {variant.size} | Color: {variant.color}
                       </Typography>
                       <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
                         <IconButton
                           size="small"
-                          onClick={() => updateQuantity(item.id, -1, product?.price ? -product.price : 0)}
+                          onClick={() => updateQuantity(item.id, idx, -1, product?.price ? -product.price : 0)}
                           sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
                           <Typography sx={{ fontSize: 14 }}>-</Typography>
                         </IconButton>
                         <Typography sx={{ fontSize: 14, fontWeight: 600 }}>{item.quantity}</Typography>
                         <IconButton
                           size="small"
-                          onClick={() => updateQuantity(item.id, 1, product?.price || 0)}
+                          onClick={() => updateQuantity(item.id, idx, 1, product?.price || 0)}
                           sx={{ width: 20, height: 20, border: "1px solid #ddd" }}>
                           <Typography sx={{ fontSize: 14 }}>+</Typography>
                         </IconButton>
@@ -141,7 +141,7 @@ export const NavHead = () => {
                       </Stack>
                     </Box>
                   </Stack>
-                )
+                ))
               })}
               <Box sx={{ borderTop: "1px solid #ddd", pt: 2, mt: 2 }}>
                 <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
