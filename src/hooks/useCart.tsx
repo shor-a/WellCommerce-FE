@@ -6,8 +6,9 @@ import { Cart, cartItems as initialCartItems } from "@/constants/ConstData"
 type CartContextType = {
   cart: Cart[]
   addToCart: (id: number, size: string, color: string, price: number) => void
-  updateQuantity: (id: number, variantIndex: number, delta: number, price: number) => void
+  updateQuantity: (id: number, delta: number, price: number) => void
   removeVariant: (id: number, variantIndex: number) => void
+  removeLastVariant: (id: number, price: number) => void
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
@@ -35,14 +36,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     })
   }
 
-  const updateQuantity = (id: number, variantIndex: number, delta: number, price: number) => {
+  const updateQuantity = (id: number, delta: number, price: number) => {
     setCart((prev) =>
       prev
         .map((item) => {
           if (item.id === id) {
             const newQty = item.quantity + delta
             if (newQty <= 0) return null
-            return { ...item, quantity: newQty, totalPrice: item.totalPrice + price }
+            const newVariants = delta < 0 ? item.variants.slice(0, -1) : item.variants
+            return { ...item, variants: newVariants, quantity: newQty, totalPrice: item.totalPrice + price }
           }
           return item
         })
@@ -65,7 +67,22 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     )
   }
 
-  return <CartContext.Provider value={{ cart, addToCart, updateQuantity, removeVariant }}>{children}</CartContext.Provider>
+  const removeLastVariant = (id: number, price: number) => {
+    setCart((prev) =>
+      prev
+        .map((item) => {
+          if (item.id === id) {
+            const newVariants = item.variants.slice(0, -1)
+            if (newVariants.length === 0) return null
+            return { ...item, variants: newVariants, quantity: item.quantity - 1, totalPrice: item.totalPrice - price }
+          }
+          return item
+        })
+        .filter(Boolean) as Cart[]
+    )
+  }
+
+  return <CartContext.Provider value={{ cart, addToCart, updateQuantity, removeVariant, removeLastVariant }}>{children}</CartContext.Provider>
 }
 
 export const useCart = () => {

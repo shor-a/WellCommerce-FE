@@ -9,9 +9,9 @@ import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart"
 import { useCart } from "@/hooks/useCart"
 
 export const YourCartSection = () => {
-  const { cart: cartItems, updateQuantity, removeVariant } = useCart()
+  const { cart: cartItems, updateQuantity, removeLastVariant } = useCart()
   const filterProduct: Product[] = collectionsProduct.filter((product) => cartItems.some((cart) => cart.id === product.id))
-
+  // alert(JSON.stsringify(cartItems))
   return (
     <>
       <Box sx={{ width: "85%", margin: "0 auto", maxWidth: 1240, mx: "auto", py: 1 }}>
@@ -61,134 +61,123 @@ export const YourCartSection = () => {
                   overflow: "hidden",
                 }}>
                 <Stack spacing={3}>
-                  {cartItems.flatMap((item) => {
+                  {cartItems.map((item) => {
                     const product = collectionsProduct.find((p) => p.id === item.id)
-                    return item.variants.map((variant, variantIdx) => (
-                    <React.Fragment key={`${item.id}-${variantIdx}`}>
-                      <Stack direction="row" spacing={2}>
-                        <Box
-                          sx={{
-                            width: 124,
-                            height: 124,
-                            bgcolor: "#f0eeed",
-                            borderRadius: "8.66px",
-                            overflow: "hidden",
-                            flexShrink: 0,
-                          }}>
-                          <img
-                            src={product?.image}
-                            alt={product?.name}
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "cover",
-                            }}
-                          />
-                        </Box>
+                    return (
+                      <React.Fragment key={item.id}>
+                        <Stack direction="row" spacing={2}>
+                          <Box
+                            sx={{
+                              width: 124,
+                              height: 124,
+                              bgcolor: "#f0eeed",
+                              borderRadius: "8.66px",
+                              overflow: "hidden",
+                              flexShrink: 0,
+                            }}>
+                            <img
+                              src={product?.image}
+                              alt={product?.name}
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                              }}
+                            />
+                          </Box>
 
-                        <Stack direction="row" justifyContent="space-between" sx={{ flex: 1 }}>
-                          <Stack justifyContent="space-between" sx={{ height: 118 }}>
-                            <Stack spacing={0.5}>
+                          <Stack direction="row" justifyContent="space-between" sx={{ flex: 1 }}>
+                            <Stack justifyContent="space-between" sx={{ height: 118 }}>
+                              <Stack spacing={0.5}>
+                                <Typography
+                                  sx={{
+                                    fontFamily: "Satoshi-Bold, Helvetica",
+                                    fontWeight: 700,
+                                    fontSize: "20px",
+                                    color: "#000",
+                                  }}>
+                                  {product?.name}
+                                </Typography>
+
+                                <Stack spacing={1}>
+                                  {item.variants.map((variant, idx) => (
+                                    <Typography
+                                      key={idx}
+                                      sx={{
+                                        fontFamily: "Satoshi-Regular, Helvetica",
+                                        fontSize: "14px",
+                                      }}>
+                                      <Box component="span" sx={{ color: "#000" }}>
+                                        Size: {variant.size} | Color: {variant.color}
+                                      </Box>
+                                    </Typography>
+                                  ))}
+                                </Stack>
+                              </Stack>
+
                               <Typography
                                 sx={{
                                   fontFamily: "Satoshi-Bold, Helvetica",
                                   fontWeight: 700,
-                                  fontSize: "20px",
+                                  fontSize: "24px",
                                   color: "#000",
                                 }}>
-                                {product?.name}
+                                ${item.totalPrice}
                               </Typography>
-
-                              <Stack spacing={1}>
-                                <Typography
-                                  sx={{
-                                    fontFamily: "Satoshi-Regular, Helvetica",
-                                    fontSize: "14px",
-                                  }}>
-                                  <Box component="span" sx={{ color: "#000" }}>
-                                    Size:{" "}
-                                  </Box>
-                                  <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
-                                    {variant.size}
-                                  </Box>
-                                </Typography>
-
-                                <Typography
-                                  sx={{
-                                    fontFamily: "Satoshi-Regular, Helvetica",
-                                    fontSize: "14px",
-                                  }}>
-                                  <Box component="span" sx={{ color: "#000" }}>
-                                    Color:{" "}
-                                  </Box>
-                                  <Box component="span" sx={{ color: "rgba(0,0,0,0.6)" }}>
-                                    {variant.color}
-                                  </Box>
-                                </Typography>
-                              </Stack>
                             </Stack>
 
-                            <Typography
-                              sx={{
-                                fontFamily: "Satoshi-Bold, Helvetica",
-                                fontWeight: 700,
-                                fontSize: "24px",
-                                color: "#000",
-                              }}>
-                              ${item.totalPrice}
-                            </Typography>
-                          </Stack>
-
-                          <Stack justifyContent="space-between" alignItems="flex-end" sx={{ width: 225, height: 124 }}>
-                            <IconButton sx={{ width: 24, height: 24, p: 0 }} onClick={() => removeVariant(item.id, variantIdx)}>
-                              <DeleteOutlineIcon sx={{ color: "#FF3333", fontSize: 20 }} />
-                            </IconButton>
-
-                            <Stack
-                              direction="row"
-                              spacing={2.5}
-                              alignItems="center"
-                              sx={{
-                                px: 2.5,
-                                py: 1.5,
-                                bgcolor: "#efefef",
-                                borderRadius: "62px",
-                              }}>
+                            <Stack justifyContent="space-between" alignItems="flex-end" sx={{ width: 225, height: 124 }}>
                               <IconButton
-                                sx={{ width: 20, height: 20, p: 0 }}
-                                onClick={() => updateQuantity(item.id, variantIdx, -1, (product?.price || 0) * -1)}>
-                                <RemoveIcon sx={{ fontSize: 16 }} />
+                                sx={{ width: 24, height: 24, p: 0 }}
+                                onClick={() => removeLastVariant(item.id, product?.price || 0)}>
+                                <DeleteOutlineIcon sx={{ color: "#FF3333", fontSize: 20 }} />
                               </IconButton>
 
-                              <Typography
+                              <Stack
+                                direction="row"
+                                spacing={2.5}
+                                alignItems="center"
                                 sx={{
-                                  fontFamily: "Satoshi-Medium, Helvetica",
-                                  fontWeight: 500,
-                                  fontSize: "14px",
-                                  color: "#000",
+                                  px: 2.5,
+                                  py: 1.5,
+                                  bgcolor: "#efefef",
+                                  borderRadius: "62px",
                                 }}>
-                                {item.quantity}
-                              </Typography>
+                                <IconButton
+                                  sx={{ width: 20, height: 20, p: 0 }}
+                                  onClick={() => updateQuantity(item.id, -1, (product?.price || 0) * -1)}>
+                                  <RemoveIcon sx={{ fontSize: 16 }} />
+                                </IconButton>
 
-                              <IconButton
-                                sx={{ width: 20, height: 20, p: 0 }}
-                                onClick={() => updateQuantity(item.id, variantIdx, 1, product?.price || 0)}>
-                                <AddIcon sx={{ fontSize: 16 }} />
-                              </IconButton>
+                                <Typography
+                                  sx={{
+                                    fontFamily: "Satoshi-Medium, Helvetica",
+                                    fontWeight: 500,
+                                    fontSize: "14px",
+                                    color: "#000",
+                                  }}>
+                                  {item.quantity}
+                                </Typography>
+
+                                <IconButton
+                                  sx={{ width: 20, height: 20, p: 0 }}
+                                  onClick={() => updateQuantity(item.id, 1, product?.price || 0)}>
+                                  <AddIcon sx={{ fontSize: 16 }} />
+                                </IconButton>
+                              </Stack>
                             </Stack>
                           </Stack>
                         </Stack>
-                      </Stack>
 
-                      <Box
-                        sx={{
-                          width: "100%",
-                          height: "1px",
-                          bgcolor: "rgba(0, 0, 0, 0.1)",
-                        }}
-                      />
-                    </React.Fragment>
-                    ))
+                        <Box
+                          sx={{
+                            width: "100%",
+                            height: "1px",
+                            bgcolor: "rgba(0, 0, 0, 0.1)",
+                          }}
+                        />
+                      </React.Fragment>
+                    )
                   })}
                 </Stack>
               </Box>

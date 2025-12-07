@@ -106,7 +106,7 @@ export const cartItems: Cart[] = [
       },
     ],
     quantity: 2,
-    totalPrice: 145,
+    totalPrice: 424,
   },
   {
     id: 2,
