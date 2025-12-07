@@ -66,6 +66,9 @@ export const ProductsSection = () => {
             <Stack direction="row" spacing={1} alignItems="center">
               <Typography sx={{ fontSize: 16, color: "rgba(0,0,0,0.6)" }}>Sort by:</Typography>
               <Select
+                MenuProps={{
+                  disableScrollLock: true,
+                }}
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 sx={{

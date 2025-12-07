@@ -100,6 +100,9 @@ export const ReviewSummarySection = () => {
               </IconButton>
 
               <Select
+                MenuProps={{
+                  disableScrollLock: true,
+                }}
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
                 sx={{
