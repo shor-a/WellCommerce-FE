@@ -4,13 +4,26 @@ import { useState } from "react"
 import { colors, sizes, categories, dressStyles } from "@/constants/ConstData"
 import { FiltersSectionProps } from "@/constants/ConstData"
 
-export const FiltersSection = ({ priceRange, onPriceChange, selectedCategories, onCategoryChange, selectedDressStyles, onDressStyleChange }: FiltersSectionProps) => {
+export const FiltersSection = ({
+  priceRange,
+  onPriceChange,
+  selectedCategories,
+  onCategoryChange,
+  selectedDressStyles,
+  onDressStyleChange,
+}: FiltersSectionProps) => {
   const [selectedColors, setSelectedColors] = useState([6])
   const [selectedSize, setSelectedSize] = useState(3)
+  const [categoryExpanded, setCategoryExpanded] = useState(true)
+  const [dressStyleExpanded, setDressStyleExpanded] = useState(false)
 
   const toggleColor = (id: number) => setSelectedColors((p) => (p.includes(id) ? p.filter((c) => c !== id) : [...p, id]))
-  const toggleCategory = (cat: string) => onCategoryChange(selectedCategories.includes(cat) ? selectedCategories.filter(c => c !== cat) : [...selectedCategories, cat])
-  const toggleDressStyle = (style: string) => onDressStyleChange(selectedDressStyles.includes(style) ? selectedDressStyles.filter(s => s !== style) : [...selectedDressStyles, style])
+  const toggleCategory = (cat: string) =>
+    onCategoryChange(selectedCategories.includes(cat) ? selectedCategories.filter((c) => c !== cat) : [...selectedCategories, cat])
+  const toggleDressStyle = (style: string) =>
+    onDressStyleChange(
+      selectedDressStyles.includes(style) ? selectedDressStyles.filter((s) => s !== style) : [...selectedDressStyles, style]
+    )
 
   return (
     <Box sx={{ border: "1px solid rgba(0,0,0,0.1)", borderRadius: "20px", overflow: "hidden" }}>
@@ -22,21 +35,48 @@ export const FiltersSection = ({ priceRange, onPriceChange, selectedCategories, 
           <TuneOutlined sx={{ color: "rgba(0,0,0,0.6)" }} />
         </Stack>
         <Divider />
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          onClick={() => setCategoryExpanded(!categoryExpanded)}
+          sx={{ cursor: "pointer" }}>
           <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
             Category
           </Typography>
-          <KeyboardArrowUp sx={{ fontSize: 16 }} />
+          <KeyboardArrowUp
+            sx={{ fontSize: 16, transform: categoryExpanded ? "rotate(0deg)" : "rotate(180deg)", transition: "transform 0.3s" }}
+          />
         </Stack>
-        <List disablePadding>
-          {categories.map((cat, i) => (
-            <ListItem key={i} onClick={() => toggleCategory(cat)} sx={{ px: 0, py: 1.25, cursor: "pointer", bgcolor: selectedCategories.includes(cat) ? "rgba(0,0,0,0.06)" : "transparent", "&:hover": { bgcolor: "rgba(0,0,0,0.04)" } }}>
-              <ListItemText primary={cat} primaryTypographyProps={{ sx: { fontSize: 16, color: selectedCategories.includes(cat) ? "#000" : "rgba(0,0,0,0.6)", fontWeight: selectedCategories.includes(cat) ? 600 : 400 } }} />
-              {selectedCategories.includes(cat) && <CheckCircle sx={{ color: "#000", fontSize: 16, mr: 1 }} />}
-              <KeyboardArrowRight sx={{ color: "rgba(0,0,0,0.6)", fontSize: 16 }} />
-            </ListItem>
-          ))}
-        </List>
+        {categoryExpanded && (
+          <List disablePadding>
+            {categories.map((cat, i) => (
+              <ListItem
+                key={i}
+                onClick={() => toggleCategory(cat)}
+                sx={{
+                  px: 0,
+                  py: 1.25,
+                  cursor: "pointer",
+                  bgcolor: selectedCategories.includes(cat) ? "rgba(0,0,0,0.06)" : "transparent",
+                  "&:hover": { bgcolor: "rgba(0,0,0,0.04)" },
+                }}>
+                <ListItemText
+                  primary={cat}
+                  primaryTypographyProps={{
+                    sx: {
+                      pl: 2,
+                      fontSize: 16,
+                      color: selectedCategories.includes(cat) ? "#000" : "rgba(0,0,0,0.6)",
+                      fontWeight: selectedCategories.includes(cat) ? 600 : 400,
+                    },
+                  }}
+                />
+                {selectedCategories.includes(cat) && <CheckCircle sx={{ color: "#000", fontSize: 16, mr: 1 }} />}
+              </ListItem>
+            ))}
+          </List>
+        )}
         <Divider />
         <Stack spacing={2.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -127,21 +167,48 @@ export const FiltersSection = ({ priceRange, onPriceChange, selectedCategories, 
         </Stack>
         <Divider />
         <Stack spacing={2.5}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
+            onClick={() => setDressStyleExpanded(!dressStyleExpanded)}
+            sx={{ cursor: "pointer" }}>
             <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
               Dress Style
             </Typography>
-            <KeyboardArrowUp sx={{ fontSize: 16 }} />
+            <KeyboardArrowUp
+              sx={{ fontSize: 16, transform: dressStyleExpanded ? "rotate(0deg)" : "rotate(180deg)", transition: "transform 0.3s" }}
+            />
           </Stack>
-          <List disablePadding>
-            {dressStyles.map((style, i) => (
-              <ListItem key={i} onClick={() => toggleDressStyle(style)} sx={{ px: 0, py: 1.25, cursor: "pointer", bgcolor: selectedDressStyles.includes(style) ? "rgba(0,0,0,0.06)" : "transparent", "&:hover": { bgcolor: "rgba(0,0,0,0.04)" } }}>
-                <ListItemText primary={style} primaryTypographyProps={{ sx: { fontSize: 16, color: selectedDressStyles.includes(style) ? "#000" : "rgba(0,0,0,0.6)", fontWeight: selectedDressStyles.includes(style) ? 600 : 400 } }} />
-                {selectedDressStyles.includes(style) && <CheckCircle sx={{ color: "#000", fontSize: 16, mr: 1 }} />}
-                <KeyboardArrowRight sx={{ color: "rgba(0,0,0,0.6)", fontSize: 16 }} />
-              </ListItem>
-            ))}
-          </List>
+          {dressStyleExpanded && (
+            <List disablePadding>
+              {dressStyles.map((style, i) => (
+                <ListItem
+                  key={i}
+                  onClick={() => toggleDressStyle(style)}
+                  sx={{
+                    px: 0,
+                    py: 1.25,
+                    cursor: "pointer",
+                    bgcolor: selectedDressStyles.includes(style) ? "rgba(0,0,0,0.06)" : "transparent",
+                    "&:hover": { bgcolor: "rgba(0,0,0,0.04)" },
+                  }}>
+                  <ListItemText
+                    primary={style}
+                    primaryTypographyProps={{
+                      sx: {
+                        pl: 2,
+                        fontSize: 16,
+                        color: selectedDressStyles.includes(style) ? "#000" : "rgba(0,0,0,0.6)",
+                        fontWeight: selectedDressStyles.includes(style) ? 600 : 400,
+                      },
+                    }}
+                  />
+                  {selectedDressStyles.includes(style) && <CheckCircle sx={{ color: "#000", fontSize: 16, mr: 1 }} />}
+                </ListItem>
+              ))}
+            </List>
+          )}
         </Stack>
         <Button
           variant="contained"
