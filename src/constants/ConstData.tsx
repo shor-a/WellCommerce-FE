@@ -23,21 +23,75 @@ export type PropsProductsTitle = {
   productList: Product[]
 }
 
+// export type CartVariant = {
+//   size: string
+//   color: string
+// }
+
+// export type Cart = {
+//   cartId: number
+//   productId: number
+//   variants: CartVariant[]
+//   quantity: number
+//   totalPrice: number
+// }
+
 export type Cart = {
   id: number
-  // cartId: number
-  // productId: number
   size: string
   color: string
   totalPrice: number
   quantity: number
 }
 
+// export type Cart = {
+//   id: number
+// cartId: number
+// productId: number
+//   size: string
+//   color: string
+//   totalPrice: number
+//   quantity: number
+// }
+
 export type thumbImg = {
   id: number
   smImages: string[]
   mainImage: string
 }
+
+export type color = {
+  id: number
+  name: string
+  value: string
+}
+
+export type size = {
+  id: number
+  label: string
+}
+
+export const colors: color[] = [
+  { id: 1, name: "Green", value: "#00C12B" },
+  { id: 2, name: "Red", value: "#F50606" },
+  { id: 3, name: "Yellow", value: "#F5DD06" },
+  { id: 4, name: "Orange", value: "#F57906" },
+  { id: 5, name: "Cyan", value: "#06CAF5" },
+  { id: 6, name: "Blue", value: "#063AF5" },
+  { id: 7, name: "Purple", value: "#7D06F5" },
+  { id: 8, name: "Pink", value: "#F506A4" },
+  { id: 9, name: "White", value: "#FFFFFF" },
+  { id: 10, name: "Black", value: "#000000" },
+]
+
+export const sizes: size[] = [
+  { id: 1, label: "Small" },
+  { id: 2, label: "Medium" },
+  { id: 3, label: "Large" },
+  { id: 4, label: "X-Large" },
+  { id: 5, label: "XX-Large" },
+  { id: 6, label: "3X-Large" },
+]
 
 export const cartItems: Cart[] = [
   {
