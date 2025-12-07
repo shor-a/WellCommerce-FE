@@ -11,7 +11,7 @@ import RemoveIcon from "@mui/icons-material/Remove"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { collectionsProduct } from "../constants/ConstData"
+import { collectionsProduct, categories } from "../constants/ConstData"
 import { useCart } from "../hooks/useCart"
 import {
   topBarSx,
@@ -32,6 +32,7 @@ const navigationItems = ["Shop", "New Arrivals", "On Sale", "Brands"]
 export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
   const [cartAnchor, setCartAnchor] = useState<HTMLElement | null>(null)
+  const [shopAnchor, setShopAnchor] = useState<HTMLElement | null>(null)
   const { cart, updateQuantity } = useCart()
   const router = useRouter()
 
@@ -54,12 +55,27 @@ export const NavHead = () => {
         </Link>
 
         <Stack direction="row" spacing={3} alignItems="center">
-          <Link href="/category" style={{ textDecoration: "none", color: "inherit" }}>
-            <Stack direction="row" spacing={0.5} alignItems="center" sx={shopMenuSx}>
-              <Typography sx={navItemSx}>Shop</Typography>
-              <KeyboardArrowDownIcon sx={{ width: "16px", height: "16px" }} />
-            </Stack>
-          </Link>
+          <Stack direction="row" spacing={0.5} alignItems="center" sx={{ ...shopMenuSx, cursor: "pointer" }} onClick={(e) => setShopAnchor(e.currentTarget)}>
+            <Typography sx={navItemSx}>Shop</Typography>
+            <KeyboardArrowDownIcon sx={{ width: "16px", height: "16px" }} />
+          </Stack>
+          <Popover
+            disableScrollLock
+            open={Boolean(shopAnchor)}
+            anchorEl={shopAnchor}
+            onClose={() => setShopAnchor(null)}
+            anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+            transformOrigin={{ vertical: "top", horizontal: "left" }}
+            slotProps={{ paper: { sx: { mt: 1, p: 1, minWidth: 150 } } }}>
+            {categories.map((category) => (
+              <Typography
+                key={category}
+                sx={{ p: 1, cursor: "pointer", "&:hover": { bgcolor: "#f5f5f5" } }}
+                onClick={() => { setShopAnchor(null); router.push("/category"); }}>
+                {category}
+              </Typography>
+            ))}
+          </Popover>
           {navigationItems.slice(1).map((item) => {
             const sectionId = item.toLowerCase().replace(/ /g, "-")
             return (
