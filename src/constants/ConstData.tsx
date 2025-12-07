@@ -7,6 +7,8 @@ export type Product = {
   id: number
   image: string
   name: string
+  category: string
+  dressStyle: string
   rating: number
   ratingCount: number
   price: number
@@ -75,6 +77,9 @@ export type FiltersSectionProps = {
   onPriceChange: (range: number[]) => void
 }
 
+export const categories = ["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"]
+export const dressStyles = ["Casual", "Formal", "Party", "Gym"]
+
 export const colors: color[] = [
   { id: 1, name: "Green", value: "#00C12B" },
   { id: 2, name: "Red", value: "#F50606" },
@@ -142,6 +147,8 @@ export const collectionsProduct: Product[] = [
     id: 1,
     image: "/assets/clothes/image1.png",
     name: "Gradient Graphic T-Shirt",
+    category: "T-shirts",
+    dressStyle: "Casual",
     rating: 5.0,
     ratingCount: 5,
     price: 212,
@@ -153,6 +160,8 @@ export const collectionsProduct: Product[] = [
     id: 2,
     image: "/assets/clothes/image2.png",
     name: "Polo with Contrast Trims",
+    category: "Shirts",
+    dressStyle: "Casual",
     rating: 4.0,
     ratingCount: 5,
     price: 145,
@@ -162,6 +171,8 @@ export const collectionsProduct: Product[] = [
     id: 3,
     image: "/assets/clothes/image3.png",
     name: "Polo with Tipping Details",
+    category: "Shirts",
+    dressStyle: "Casual",
     rating: 3.0,
     ratingCount: 5,
     price: 80,
@@ -171,6 +182,8 @@ export const collectionsProduct: Product[] = [
     id: 4,
     image: "/assets/clothes/image4.png",
     name: "Sleeve Striped T-shirt",
+    category: "T-shirts",
+    dressStyle: "Gym",
     rating: 4.5,
     ratingCount: 5,
     price: 210,
@@ -180,6 +193,8 @@ export const collectionsProduct: Product[] = [
     id: 5,
     image: "/assets/clothes/image5.png",
     name: "Faded Skinny Jeans",
+    category: "Jeans",
+    dressStyle: "Casual",
     rating: 4.5,
     ratingCount: 5,
     price: 120,
@@ -189,6 +204,8 @@ export const collectionsProduct: Product[] = [
     id: 6,
     image: "/assets/clothes/image6.png",
     name: "Checkered Shirt",
+    category: "Shirts",
+    dressStyle: "Formal",
     rating: 3.5,
     ratingCount: 5,
     price: 240,
@@ -200,6 +217,8 @@ export const collectionsProduct: Product[] = [
     id: 7,
     image: "/assets/clothes/image7.png",
     name: "Vertical Striped Shirt",
+    category: "Shirts",
+    dressStyle: "Formal",
     rating: 4.5,
     ratingCount: 5,
     price: 180,
@@ -209,6 +228,8 @@ export const collectionsProduct: Product[] = [
     id: 8,
     image: "/assets/clothes/image8.png",
     name: "T-shirt with Tape Details",
+    category: "T-shirts",
+    dressStyle: "Party",
     rating: 4.5,
     ratingCount: 5,
     price: 130,
@@ -220,6 +241,8 @@ export const collectionsProduct: Product[] = [
     id: 9,
     image: "/assets/clothes/image9.png",
     name: "Courage Graphic T-shirt",
+    category: "T-shirts",
+    dressStyle: "Party",
     rating: 4.5,
     ratingCount: 5,
     price: 120,
@@ -229,6 +252,8 @@ export const collectionsProduct: Product[] = [
     id: 10,
     image: "/assets/clothes/image10.png",
     name: "Loose Fit Bermuda Shorts",
+    category: "Shorts",
+    dressStyle: "Casual",
     rating: 3.5,
     ratingCount: 5,
     price: 240,
@@ -240,6 +265,8 @@ export const collectionsProduct: Product[] = [
     id: 11,
     image: "/assets/clothes/image11.png",
     name: "Skinny Fit Jeans",
+    category: "Jeans",
+    dressStyle: "Casual",
     rating: 4.5,
     ratingCount: 5,
     price: 180,
@@ -249,6 +276,8 @@ export const collectionsProduct: Product[] = [
     id: 12,
     image: "/assets/clothes/image12.png",
     name: "Black Striped T-Shirt",
+    category: "T-shirts",
+    dressStyle: "Casual",
     rating: 4.5,
     ratingCount: 5,
     price: 130,

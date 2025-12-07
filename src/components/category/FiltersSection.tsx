@@ -1,11 +1,8 @@
 import { CheckCircle, KeyboardArrowRight, KeyboardArrowUp, TuneOutlined } from "@mui/icons-material"
 import { Box, Button, Chip, Divider, List, ListItem, ListItemText, Slider, Stack, Typography } from "@mui/material"
 import { useState } from "react"
-import { colors, sizes } from "@/constants/ConstData"
+import { colors, sizes, categories, dressStyles } from "@/constants/ConstData"
 import { FiltersSectionProps } from "@/constants/ConstData"
-
-const categories = ["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"]
-const dressStyles = ["Casual", "Formal", "Party", "Gym"]
 
 export const FiltersSection = ({ priceRange, onPriceChange }: FiltersSectionProps) => {
   const [selectedColors, setSelectedColors] = useState([6])
