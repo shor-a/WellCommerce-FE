@@ -48,7 +48,7 @@ export const NavHead = () => {
 
       <Stack direction="row" spacing={5} alignItems="center" sx={mainNavContainerSx}>
         <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
-          <Typography sx={brandSx}>SHOP.CO</Typography>
+          <Typography sx={brandSx}>WELL.COMMERCE</Typography>
         </Link>
 
         <Stack direction="row" spacing={3} alignItems="center">
@@ -129,10 +129,10 @@ export const NavHead = () => {
                           return acc
                         }, {} as Record<string, number>)
                       ).map(([key, count]) => {
-                        const [size, color] = key.split('-')
+                        const [size, color] = key.split("-")
                         return (
                           <Typography key={key} sx={{ fontSize: 12, color: "#666" }}>
-                            Size: {size} | Color: {color} {count > 1 ? `(x${count})` : ''}
+                            Size: {size} | Color: {color} {count > 1 ? `(x${count})` : ""}
                           </Typography>
                         )
                       })}

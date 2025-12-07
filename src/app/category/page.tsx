@@ -10,7 +10,7 @@ import FiltersSection from "@/components/category/FiltersSection"
 import ProductsSection from "@/components/category/ProductsSection"
 
 export default function Category() {
-  const [priceRange, setPriceRange] = useState([50, 200])
+  const [priceRange, setPriceRange] = useState([50, 250])
 
   return (
     <>

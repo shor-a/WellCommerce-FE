@@ -51,7 +51,7 @@ export const YourCartSection = () => {
           </Box>
         ) : (
           <Grid container spacing={3}>
-            <Grid size={6}>
+            <Grid size={7}>
               <Box
                 sx={{
                   p: 2.5,
@@ -68,7 +68,7 @@ export const YourCartSection = () => {
                           <Box
                             sx={{
                               width: 124,
-                              height: 124,
+                              height: 154,
                               bgcolor: "#f0eeed",
                               borderRadius: "8.66px",
                               overflow: "hidden",
@@ -129,6 +129,7 @@ export const YourCartSection = () => {
                                   fontWeight: 700,
                                   fontSize: "24px",
                                   color: "#000",
+                                  mt: 1,
                                 }}>
                                 ${item.totalPrice}
                               </Typography>
@@ -190,7 +191,7 @@ export const YourCartSection = () => {
                 </Stack>
               </Box>
             </Grid>
-            <Grid size={6}>
+            <Grid size={5}>
               <OrderSummarySection cartItems={cartItems} />
             </Grid>
           </Grid>

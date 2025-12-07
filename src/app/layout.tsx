@@ -1,24 +1,24 @@
-import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "../utils/ThemeProvider";
-import { CartProvider } from "../hooks/useCart";
+import type { Metadata } from "next"
+import { Roboto } from "next/font/google"
+import "./globals.css"
+import { ThemeProvider } from "../utils/ThemeProvider"
+import { CartProvider } from "../hooks/useCart"
 
 const roboto = Roboto({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
-});
+})
 
 export const metadata: Metadata = {
-  title: "WellCommerce",
-  description: "Wellcome to WellCommerce",
-};
+  title: "Well.Commerce",
+  description: "Wellcome to Well.Commerce",
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en">
@@ -28,5 +28,5 @@ export default function RootLayout({
         </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }

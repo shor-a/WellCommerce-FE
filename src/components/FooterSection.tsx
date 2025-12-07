@@ -97,7 +97,7 @@ export const FooterSection = () => {
           <Stack direction="row" spacing={8} sx={topStackSx}>
             <Stack spacing={4.375}>
               <Stack spacing={3.125}>
-                <Typography sx={brandTitleSx}>SHOP.CO</Typography>
+                <Typography sx={brandTitleSx}>WELL.COMMERCE</Typography>
 
                 <Typography sx={descSx}>
                   We have clothes that suits your style and which you're proud to wear. From women to men.
@@ -168,7 +168,7 @@ export const FooterSection = () => {
             ))}
           </Stack>
 
-          <Typography sx={footerNoteSx}>Shop.co © 2000-2023, All Rights Reserved</Typography>
+          <Typography sx={footerNoteSx}>WELL.COMMERCE © 2000-2023, All Rights Reserved</Typography>
         </Box>
 
         <Stack direction="row" spacing={8} sx={promoStackSx}>
