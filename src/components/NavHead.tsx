@@ -9,6 +9,7 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle"
 import AddIcon from "@mui/icons-material/Add"
 import RemoveIcon from "@mui/icons-material/Remove"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { collectionsProduct } from "../constants/ConstData"
 import { useCart } from "../hooks/useCart"
@@ -32,6 +33,7 @@ export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
   const [cartAnchor, setCartAnchor] = useState<HTMLElement | null>(null)
   const { cart, updateQuantity } = useCart()
+  const router = useRouter()
 
   const filteredProducts = collectionsProduct.filter((product) => product.name.toLowerCase().includes(searchInput.toLowerCase()))
 
@@ -70,6 +72,7 @@ export const NavHead = () => {
           getOptionLabel={(option) => option.name}
           inputValue={searchInput}
           onInputChange={(_, newValue) => setSearchInput(newValue)}
+          onChange={(_, value) => value && router.push(`/product/${value.id}`)}
           sx={autocompleteSx}
           renderOption={(props, option) => {
             const { key, ...rest } = props
