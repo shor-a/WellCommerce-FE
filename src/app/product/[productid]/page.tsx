@@ -22,7 +22,7 @@ export default async function Product({ params }: { params: Promise<{ productId:
 
       <ReviewSummarySection />
 
-      <ShowProducts title="YOU MIGHT ALSO LIKE" productList={collectionsProduct.slice(9, 12)} />
+      <ShowProducts title="YOU MIGHT ALSO LIKE" productList={collectionsProduct.slice(3, 7)} />
 
       <FooterSection />
     </>

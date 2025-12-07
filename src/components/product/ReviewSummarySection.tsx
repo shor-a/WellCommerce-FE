@@ -3,12 +3,14 @@ import TuneIcon from "@mui/icons-material/Tune"
 import { Box, Button, Divider, IconButton, MenuItem, Select, Stack, Typography } from "@mui/material"
 import React, { useState } from "react"
 import UserReviewsSection from "./UserReviewSection"
+import ShowProducts from "../ShowProducts"
+import { collectionsProduct } from "@/constants/ConstData"
 
 export const ReviewSummarySection = () => {
   const [selectedTab, setSelectedTab] = useState("Rating & Reviews")
   const [sortOption, setSortOption] = useState("Latest")
 
-  const tabs = ["Product Details", "Rating & Reviews", "FAQs"]
+  const tabs = ["Related Products", "Rating & Reviews", "FAQs"]
 
   return (
     <Stack spacing={0} sx={{ width: "100%", maxWidth: "1240px", margin: "0 auto" }}>
@@ -148,7 +150,8 @@ export const ReviewSummarySection = () => {
           </Stack>
         </Stack>
       </Box>
-      <UserReviewsSection />
+      {selectedTab === "Related Products" && <ShowProducts title="Related Products" productList={collectionsProduct.slice(7, 11)} />}
+      {selectedTab === "Rating & Reviews" && <UserReviewsSection />}
     </Stack>
   )
 }
