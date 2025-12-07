@@ -75,6 +75,10 @@ export type size = {
 export type FiltersSectionProps = {
   priceRange: number[]
   onPriceChange: (range: number[]) => void
+  selectedCategories: string[]
+  onCategoryChange: (categories: string[]) => void
+  selectedDressStyles: string[]
+  onDressStyleChange: (styles: string[]) => void
 }
 
 export const categories = ["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"]

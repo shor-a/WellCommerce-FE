@@ -21,6 +21,8 @@ import { collectionsProduct } from "@/constants/ConstData"
 
 type ProductsSectionProps = {
   priceRange: number[]
+  selectedCategories: string[]
+  selectedDressStyles: string[]
 }
 
 const renderStars = (rating: number) => {
@@ -54,12 +56,17 @@ const btnSx = {
   "&:hover": { borderColor: "rgba(0,0,0,0.2)", bgcolor: "rgba(0,0,0,0.02)" },
 }
 
-export const ProductsSection = ({ priceRange }: ProductsSectionProps) => {
+export const ProductsSection = ({ priceRange, selectedCategories, selectedDressStyles }: ProductsSectionProps) => {
   const [sortBy, setSortBy] = useState("Most Popular")
   const [page, setPage] = useState(1)
   
   const productsPerPage = 9
-  const filteredProducts = collectionsProduct.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1])
+  const filteredProducts = collectionsProduct.filter(p => 
+    p.price >= priceRange[0] && 
+    p.price <= priceRange[1] &&
+    (selectedCategories.length === 0 || selectedCategories.includes(p.category)) &&
+    (selectedDressStyles.length === 0 || selectedDressStyles.includes(p.dressStyle))
+  )
   const totalProducts = filteredProducts.length
   const totalPages = Math.ceil(totalProducts / productsPerPage)
   const startIndex = (page - 1) * productsPerPage
