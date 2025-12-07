@@ -10,6 +10,7 @@ export type Product = {
   rating: number
   ratingCount: number
   price: number
+  description: string
   originalPrice?: number
   discount?: number
 }
@@ -35,69 +36,6 @@ export type thumbImg = {
   smImages: string[]
   mainImage: string
 }
-
-export const thumbnailImg: thumbImg[] = [
-  {
-    id: 1,
-    smImages: ["/assets/clothes/image1.png", "/assets/clothes/image1.png", "/assets/clothes/image1.png"],
-    mainImage: "/assets/clothes/image1.png",
-  },
-  {
-    id: 2,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 3,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 4,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 5,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 6,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 7,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 8,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 9,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 10,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 11,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-  {
-    id: 12,
-    smImages: ["/assets/product/smImage1.png", "/assets/product/smImage2.png", "/assets/product/smImage3.png"],
-    mainImage: "/assets/product/mainImage.png",
-  },
-]
 
 export const cartItems: Cart[] = [
   {
@@ -131,6 +69,7 @@ export const collectionsProduct: Product[] = [
     rating: 5.0,
     ratingCount: 5,
     price: 212,
+    description: "A stylish gradient graphic tee made from soft cotton, perfect for everyday casual wear.",
     originalPrice: 232,
     discount: 20,
   },
@@ -141,6 +80,7 @@ export const collectionsProduct: Product[] = [
     rating: 4.0,
     ratingCount: 5,
     price: 145,
+    description: "A classic polo shirt enhanced with modern contrast trims for a clean and refined look.",
   },
   {
     id: 3,
@@ -149,6 +89,7 @@ export const collectionsProduct: Product[] = [
     rating: 3.0,
     ratingCount: 5,
     price: 80,
+    description: "A lightweight polo featuring subtle tipping details on the collar and sleeves.",
   },
   {
     id: 4,
@@ -157,6 +98,7 @@ export const collectionsProduct: Product[] = [
     rating: 4.5,
     ratingCount: 5,
     price: 210,
+    description: "A comfortable tee designed with sporty sleeve stripes for a casual yet active look.",
   },
   {
     id: 5,
@@ -165,6 +107,7 @@ export const collectionsProduct: Product[] = [
     rating: 4.5,
     ratingCount: 5,
     price: 120,
+    description: "Slim, stylish faded skinny jeans with a modern washed finish for everyday wear.",
   },
   {
     id: 6,
@@ -175,6 +118,7 @@ export const collectionsProduct: Product[] = [
     price: 240,
     originalPrice: 260,
     discount: 20,
+    description: "A timeless checkered shirt made with breathable fabric, ideal for relaxed or smart casual outfits.",
   },
   {
     id: 7,
@@ -183,6 +127,7 @@ export const collectionsProduct: Product[] = [
     rating: 4.5,
     ratingCount: 5,
     price: 180,
+    description: "A relaxed-fit shirt with vertical stripes that create a clean and flattering silhouette.",
   },
   {
     id: 8,
@@ -193,6 +138,7 @@ export const collectionsProduct: Product[] = [
     price: 130,
     originalPrice: 160,
     discount: 30,
+    description: "A modern tee accented with stylish tape details for an urban streetwear look.",
   },
   {
     id: 9,
@@ -201,6 +147,7 @@ export const collectionsProduct: Product[] = [
     rating: 4.5,
     ratingCount: 5,
     price: 120,
+    description: "A bold graphic tee featuring inspiring artwork, crafted from soft and breathable cotton.",
   },
   {
     id: 10,
@@ -211,6 +158,7 @@ export const collectionsProduct: Product[] = [
     price: 240,
     originalPrice: 260,
     discount: 20,
+    description: "Comfortable loose-fit Bermuda shorts designed for relaxed summer days and casual outings.",
   },
   {
     id: 11,
@@ -219,6 +167,7 @@ export const collectionsProduct: Product[] = [
     rating: 4.5,
     ratingCount: 5,
     price: 180,
+    description: "Versatile skinny-fit jeans with a sleek silhouette and comfortable stretch fabric.",
   },
   {
     id: 12,
@@ -229,5 +178,69 @@ export const collectionsProduct: Product[] = [
     price: 130,
     originalPrice: 160,
     discount: 30,
+    description: "A modern black tee enhanced with subtle stripe details for a clean everyday look.",
+  },
+]
+
+export const thumbnailImg: thumbImg[] = [
+  {
+    id: 1,
+    smImages: ["/assets/clothes/image1.png", "/assets/clothes/image1.png", "/assets/clothes/image1.png"],
+    mainImage: "/assets/clothes/image1.png",
+  },
+  {
+    id: 2,
+    smImages: ["/assets/clothes/image2.png", "/assets/clothes/image2.png", "/assets/clothes/image2.png"],
+    mainImage: "/assets/clothes/image2.png",
+  },
+  {
+    id: 3,
+    smImages: ["/assets/clothes/image3.png", "/assets/clothes/image3.png", "/assets/clothes/image3.png"],
+    mainImage: "/assets/clothes/image3.png",
+  },
+  {
+    id: 4,
+    smImages: ["/assets/clothes/image4.png", "/assets/clothes/image4.png", "/assets/clothes/image4.png"],
+    mainImage: "/assets/clothes/image4.png",
+  },
+  {
+    id: 5,
+    smImages: ["/assets/clothes/image5.png", "/assets/clothes/image5.png", "/assets/clothes/image5.png"],
+    mainImage: "/assets/clothes/image5.png",
+  },
+  {
+    id: 6,
+    smImages: ["/assets/clothes/image6.png", "/assets/clothes/image6.png", "/assets/clothes/image6.png"],
+    mainImage: "/assets/clothes/image6.png",
+  },
+  {
+    id: 7,
+    smImages: ["/assets/clothes/image7.png", "/assets/clothes/image7.png", "/assets/clothes/image7.png"],
+    mainImage: "/assets/clothes/image7.png",
+  },
+  {
+    id: 8,
+    smImages: ["/assets/clothes/image8.png", "/assets/clothes/image8.png", "/assets/clothes/image8.png"],
+    mainImage: "/assets/clothes/image8.png",
+  },
+  {
+    id: 9,
+    smImages: ["/assets/clothes/image9.png", "/assets/clothes/image9.png", "/assets/clothes/image9.png"],
+    mainImage: "/assets/clothes/image9.png",
+  },
+  {
+    id: 10,
+    smImages: ["/assets/clothes/image10.png", "/assets/clothes/image10.png", "/assets/clothes/image10.png"],
+    mainImage: "/assets/clothes/image10.png",
+  },
+  {
+    id: 11,
+    smImages: ["/assets/clothes/image11.png", "/assets/clothes/image11.png", "/assets/clothes/image11.png"],
+    mainImage: "/assets/clothes/image11.png",
+  },
+  {
+    id: 12,
+    smImages: ["/assets/clothes/image12.png", "/assets/clothes/image12.png", "/assets/clothes/image12.png"],
+    mainImage: "/assets/clothes/image12.png",
   },
 ]

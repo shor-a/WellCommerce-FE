@@ -6,13 +6,10 @@ import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Button, Chip, Divider, IconButton, Rating, Stack, Typography } from "@mui/material"
 import React, { useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { collectionsProduct } from "@/constants/ConstData"
+import { thumbnailImg, thumbImg, collectionsProduct } from "@/constants/ConstData"
 
 // const thumbnailImages = ["/assets/productdetail/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
 // const mainImage = "/assets/productdetail/image6.png"
-
-const thumbnailImages = ["/assets/clothes/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
-const mainImage = "/assets/clothes/image6.png"
 
 const colors = [
   { id: 1, color: "#4F4631", selected: true },
@@ -34,6 +31,10 @@ export default function ProductSection({ productId }: { productId: string }) {
   const [quantity, setQuantity] = useState(1)
 
   const product = useMemo(() => collectionsProduct.find((p) => p.id === Number(productId)), [productId])
+  const selectedThumb = useMemo(() => thumbnailImg.find((item) => item.id === Number(productId)), [productId])
+
+  const thumbnailImages = selectedThumb?.smImages ?? []
+  const mainImage = selectedThumb?.mainImage ?? ""
 
   const handleColorClick = (colorId: number) => {
     setSelectedColor(colorId)
@@ -158,8 +159,7 @@ export default function ProductSection({ productId }: { productId: string }) {
             color: "#00000099",
             maxWidth: "590px",
           }}>
-          This graphic t-shirt which is perfect for any occasion. Crafted from a soft and breathable fabric, it offers superior comfort
-          and style.
+          {product?.description}
         </Typography>
 
         <Divider sx={{ width: "590px" }} />
