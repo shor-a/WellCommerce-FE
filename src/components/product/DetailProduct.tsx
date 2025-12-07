@@ -174,10 +174,17 @@ export default function ProductSection({ productId }: { productId: string }) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  border: selectedColor === colorItem.id ? "1px solid #000" : colorItem.value === "#FFFFFF" ? "1px solid rgba(0,0,0,0.1)" : "none",
+                  border:
+                    selectedColor === colorItem.id
+                      ? "1px solid #000"
+                      : colorItem.value === "#FFFFFF"
+                      ? "1px solid rgba(0,0,0,0.1)"
+                      : "none",
                   position: "relative",
                 }}>
-                {selectedColor === colorItem.id && <CheckIcon sx={{ color: colorItem.value === "#FFFFFF" ? "#000" : "#fff", fontSize: "20px" }} />}
+                {selectedColor === colorItem.id && (
+                  <CheckIcon sx={{ color: colorItem.value === "#FFFFFF" ? "#000" : "#fff", fontSize: "20px" }} />
+                )}
               </Box>
             ))}
           </Stack>
@@ -263,15 +270,14 @@ export default function ProductSection({ productId }: { productId: string }) {
               for (let i = 0; i < quantity; i++) {
                 addToCart(Number(productId), size, color, product?.price || 0)
               }
-              router.push("/cart")
             }}
             sx={{
               bgcolor: "#000",
               color: "#fff",
               borderRadius: "62px",
-              px: 6.75,
+              px: 4,
               py: 2,
-              width: "400px",
+              width: "200px",
               fontFamily: "Satoshi, sans-serif",
               fontWeight: 500,
               fontSize: "16px",
@@ -281,6 +287,28 @@ export default function ProductSection({ productId }: { productId: string }) {
               },
             }}>
             Add to Cart
+          </Button>
+
+          <Button
+            variant="outlined"
+            onClick={() => router.push("/cart")}
+            sx={{
+              borderColor: "#000",
+              color: "#000",
+              borderRadius: "62px",
+              px: 4,
+              py: 2,
+              width: "200px",
+              fontFamily: "Satoshi, sans-serif",
+              fontWeight: 500,
+              fontSize: "16px",
+              textTransform: "none",
+              "&:hover": {
+                borderColor: "#000",
+                bgcolor: "#f5f5f5",
+              },
+            }}>
+            Checkout
           </Button>
         </Stack>
       </Stack>
