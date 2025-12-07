@@ -25,6 +25,8 @@ export type PropsProductsTitle = {
 
 export type Cart = {
   id: number
+  // cartId: number
+  // productId: number
   size: string
   color: string
   totalPrice: number
@@ -40,6 +42,8 @@ export type thumbImg = {
 export const cartItems: Cart[] = [
   {
     id: 1,
+    // cartId: 1,
+    // productId: 1,
     size: "Large",
     color: "White",
     quantity: 1,
@@ -47,6 +51,8 @@ export const cartItems: Cart[] = [
   },
   {
     id: 2,
+    // cartId: 2,
+    // productId: 2,
     size: "Medium",
     color: "Red",
     totalPrice: 180,
@@ -54,6 +60,17 @@ export const cartItems: Cart[] = [
   },
   {
     id: 3,
+    // cartId: 3,
+    // productId: 2,
+    size: "Large",
+    color: "Blue",
+    totalPrice: 180,
+    quantity: 1,
+  },
+  {
+    id: 4,
+    // cartId: 4,
+    // productId: 3,
     size: "Large",
     color: "Blue",
     totalPrice: 240,

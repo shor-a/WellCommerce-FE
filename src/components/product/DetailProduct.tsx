@@ -4,9 +4,9 @@ import AddIcon from "@mui/icons-material/Add"
 import CheckIcon from "@mui/icons-material/Check"
 import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Button, Chip, Divider, IconButton, Rating, Stack, Typography } from "@mui/material"
-import React, { useState, useMemo } from "react"
+import { useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { thumbnailImg, thumbImg, collectionsProduct } from "@/constants/ConstData"
+import { thumbnailImg, collectionsProduct } from "@/constants/ConstData"
 
 // const thumbnailImages = ["/assets/productdetail/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
 // const mainImage = "/assets/productdetail/image6.png"
