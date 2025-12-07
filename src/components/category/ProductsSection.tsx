@@ -53,6 +53,13 @@ const btnSx = {
 export const ProductsSection = () => {
   const [sortBy, setSortBy] = useState("Most Popular")
   const [page, setPage] = useState(1)
+  
+  const productsPerPage = 9
+  const totalProducts = collectionsProduct.length
+  const totalPages = Math.ceil(totalProducts / productsPerPage)
+  const startIndex = (page - 1) * productsPerPage
+  const endIndex = startIndex + productsPerPage
+  const currentProducts = collectionsProduct.slice(startIndex, endIndex)
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -62,7 +69,9 @@ export const ProductsSection = () => {
             Casual
           </Typography>
           <Stack direction="row" spacing={3} alignItems="center">
-            <Typography sx={{ fontSize: 16, color: "rgba(0,0,0,0.6)" }}>Showing 1-10 of 100 Products</Typography>
+            <Typography sx={{ fontSize: 16, color: "rgba(0,0,0,0.6)" }}>
+              Showing {startIndex + 1}-{Math.min(endIndex, totalProducts)} of {totalProducts} Products
+            </Typography>
             <Stack direction="row" spacing={1} alignItems="center">
               <Typography sx={{ fontSize: 16, color: "rgba(0,0,0,0.6)" }}>Sort by:</Typography>
               <Select
@@ -88,7 +97,7 @@ export const ProductsSection = () => {
         </Stack>
 
         <Grid container spacing={2.5}>
-          {collectionsProduct.slice(0, 9).map((p) => (
+          {currentProducts.map((p) => (
             <Grid size={4} key={p.id}>
               <Link href={"/product/" + p.id} style={{ textDecoration: "none", color: "inherit" }}>
                 <Card sx={{ boxShadow: "none", bgcolor: "transparent", cursor: "pointer" }}>
@@ -147,11 +156,17 @@ export const ProductsSection = () => {
         <Divider sx={{ borderColor: "rgba(0,0,0,0.1)", my: 3 }} />
 
         <Stack direction="row" justifyContent="space-between" alignItems="center">
-          <Button variant="outlined" startIcon={<ArrowBack />} sx={btnSx}>
+          <Button 
+            variant="outlined" 
+            startIcon={<ArrowBack />} 
+            sx={btnSx}
+            disabled={page === 1}
+            onClick={() => setPage(page - 1)}
+          >
             Previous
           </Button>
           <Pagination
-            count={10}
+            count={totalPages}
             page={page}
             onChange={(_, v) => setPage(v)}
             siblingCount={0}
@@ -171,7 +186,13 @@ export const ProductsSection = () => {
               />
             )}
           />
-          <Button variant="outlined" endIcon={<ArrowForward />} sx={btnSx}>
+          <Button 
+            variant="outlined" 
+            endIcon={<ArrowForward />} 
+            sx={btnSx}
+            disabled={page === totalPages}
+            onClick={() => setPage(page + 1)}
+          >
             Next
           </Button>
         </Stack>
