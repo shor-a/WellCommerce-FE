@@ -245,6 +245,11 @@ export const FiltersSection = ({
         <Button
           variant="contained"
           fullWidth
+          onClick={() => {
+            onPriceChange([...priceRange])
+            onCategoryChange([...selectedCategories])
+            onDressStyleChange([...selectedDressStyles])
+          }}
           sx={{
             bgcolor: "#000",
             color: "#FFF",
