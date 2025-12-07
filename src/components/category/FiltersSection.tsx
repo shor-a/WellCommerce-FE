@@ -1,35 +1,25 @@
 import { CheckCircle, KeyboardArrowRight, KeyboardArrowUp, TuneOutlined } from "@mui/icons-material"
 import { Box, Button, Chip, Divider, List, ListItem, ListItemText, Slider, Stack, Typography } from "@mui/material"
 import { useState } from "react"
+import { colors, sizes } from "@/constants/ConstData"
 
 const categories = ["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"]
-const colors = [
-  { name: "green", value: "#00C12B" },
-  { name: "red", value: "#F50606" },
-  { name: "yellow", value: "#F5DD06" },
-  { name: "orange", value: "#F57906" },
-  { name: "cyan", value: "#06CAF5" },
-  { name: "blue", value: "#063AF5" },
-  { name: "purple", value: "#7D06F5" },
-  { name: "pink", value: "#F506A4" },
-  { name: "white", value: "#FFFFFF" },
-  { name: "black", value: "#000000" },
-]
-const sizes = ["XX-Small", "X-Small", "Small", "Medium", "Large", "X-Large", "XX-Large", "3X-Large", "4X-Large"]
 const dressStyles = ["Casual", "Formal", "Party", "Gym"]
 
 export const FiltersSection = () => {
   const [priceRange, setPriceRange] = useState([50, 200])
-  const [selectedColors, setSelectedColors] = useState(["blue"])
-  const [selectedSize, setSelectedSize] = useState("Large")
+  const [selectedColors, setSelectedColors] = useState([6])
+  const [selectedSize, setSelectedSize] = useState(3)
 
-  const toggleColor = (name: string) => setSelectedColors((p) => (p.includes(name) ? p.filter((c) => c !== name) : [...p, name]))
+  const toggleColor = (id: number) => setSelectedColors((p) => (p.includes(id) ? p.filter((c) => c !== id) : [...p, id]))
 
   return (
     <Box sx={{ border: "1px solid rgba(0,0,0,0.1)", borderRadius: "20px", overflow: "hidden" }}>
       <Stack spacing={3} sx={{ p: 3 }}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
-          <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>Filters</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
+            Filters
+          </Typography>
           <TuneOutlined sx={{ color: "rgba(0,0,0,0.6)" }} />
         </Stack>
         <Divider />
@@ -44,11 +34,24 @@ export const FiltersSection = () => {
         <Divider />
         <Stack spacing={2.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>Price</Typography>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
+              Price
+            </Typography>
             <KeyboardArrowUp sx={{ fontSize: 16 }} />
           </Stack>
           <Box sx={{ px: 0.5 }}>
-            <Slider value={priceRange} onChange={(_, v) => setPriceRange(v as number[])} min={0} max={300} sx={{ color: "#000", "& .MuiSlider-track": { bgcolor: "#000", border: "none" }, "& .MuiSlider-rail": { bgcolor: "#EFEFEF" }, "& .MuiSlider-thumb": { bgcolor: "#000", width: 20, height: 20 } }} />
+            <Slider
+              value={priceRange}
+              onChange={(_, v) => setPriceRange(v as number[])}
+              min={0}
+              max={300}
+              sx={{
+                color: "#000",
+                "& .MuiSlider-track": { bgcolor: "#000", border: "none" },
+                "& .MuiSlider-rail": { bgcolor: "#EFEFEF" },
+                "& .MuiSlider-thumb": { bgcolor: "#000", width: 20, height: 20 },
+              }}
+            />
             <Stack direction="row" justifyContent="space-between" sx={{ mt: 1 }}>
               <Typography sx={{ fontSize: 14, fontWeight: 500 }}>${priceRange[0]}</Typography>
               <Typography sx={{ fontSize: 14, fontWeight: 500 }}>${priceRange[1]}</Typography>
@@ -58,13 +61,30 @@ export const FiltersSection = () => {
         <Divider />
         <Stack spacing={2.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>Colors</Typography>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
+              Colors
+            </Typography>
             <KeyboardArrowUp sx={{ fontSize: 16 }} />
           </Stack>
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            {colors.map((c, i) => (
-              <Box key={i} onClick={() => toggleColor(c.name)} sx={{ width: 37, height: 37, borderRadius: "50%", bgcolor: c.value, border: c.value === "#FFFFFF" ? "1px solid rgba(0,0,0,0.1)" : "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {selectedColors.includes(c.name) && <CheckCircle sx={{ color: c.value === "#FFFFFF" ? "#000" : "#FFF", fontSize: 20 }} />}
+            {colors.map((c) => (
+              <Box
+                key={c.id}
+                onClick={() => toggleColor(c.id)}
+                sx={{
+                  width: 37,
+                  height: 37,
+                  borderRadius: "50%",
+                  bgcolor: c.value,
+                  border: c.value === "#FFFFFF" ? "1px solid rgba(0,0,0,0.1)" : "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}>
+                {selectedColors.includes(c.id) && (
+                  <CheckCircle sx={{ color: c.value === "#FFFFFF" ? "#000" : "#FFF", fontSize: 20 }} />
+                )}
               </Box>
             ))}
           </Stack>
@@ -72,19 +92,39 @@ export const FiltersSection = () => {
         <Divider />
         <Stack spacing={2.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>Size</Typography>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
+              Size
+            </Typography>
             <KeyboardArrowUp sx={{ fontSize: 16 }} />
           </Stack>
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            {sizes.map((s, i) => (
-              <Chip key={i} label={s} onClick={() => setSelectedSize(s)} sx={{ bgcolor: selectedSize === s ? "#000" : "#EFEFEF", color: selectedSize === s ? "#FFF" : "rgba(0,0,0,0.6)", fontSize: 14, fontWeight: selectedSize === s ? 500 : 400, borderRadius: "62px", px: 2.5, py: 1.25, height: "auto", "& .MuiChip-label": { px: 0 }, cursor: "pointer" }} />
+            {sizes.map((s) => (
+              <Chip
+                key={s.id}
+                label={s.label}
+                onClick={() => setSelectedSize(s.id)}
+                sx={{
+                  bgcolor: selectedSize === s.id ? "#000" : "#EFEFEF",
+                  color: selectedSize === s.id ? "#FFF" : "rgba(0,0,0,0.6)",
+                  fontSize: 14,
+                  fontWeight: selectedSize === s.id ? 500 : 400,
+                  borderRadius: "62px",
+                  px: 2.5,
+                  py: 1.25,
+                  height: "auto",
+                  "& .MuiChip-label": { px: 0 },
+                  cursor: "pointer",
+                }}
+              />
             ))}
           </Stack>
         </Stack>
         <Divider />
         <Stack spacing={2.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>Dress Style</Typography>
+            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
+              Dress Style
+            </Typography>
             <KeyboardArrowUp sx={{ fontSize: 16 }} />
           </Stack>
           <List disablePadding>
@@ -96,7 +136,21 @@ export const FiltersSection = () => {
             ))}
           </List>
         </Stack>
-        <Button variant="contained" fullWidth sx={{ bgcolor: "#000", color: "#FFF", borderRadius: "62px", textTransform: "none", fontSize: 14, fontWeight: 500, py: 2, "&:hover": { bgcolor: "#333" } }}>Apply Filter</Button>
+        <Button
+          variant="contained"
+          fullWidth
+          sx={{
+            bgcolor: "#000",
+            color: "#FFF",
+            borderRadius: "62px",
+            textTransform: "none",
+            fontSize: 14,
+            fontWeight: 500,
+            py: 2,
+            "&:hover": { bgcolor: "#333" },
+          }}>
+          Apply Filter
+        </Button>
       </Stack>
     </Box>
   )

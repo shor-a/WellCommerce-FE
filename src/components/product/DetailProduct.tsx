@@ -6,28 +6,12 @@ import RemoveIcon from "@mui/icons-material/Remove"
 import { Box, Button, Chip, Divider, IconButton, Rating, Stack, Typography } from "@mui/material"
 import { useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { thumbnailImg, collectionsProduct } from "@/constants/ConstData"
-
-// const thumbnailImages = ["/assets/productdetail/image1.png", "/assets/productdetail/image2.png", "/assets/productdetail/image2.png"]
-// const mainImage = "/assets/productdetail/image6.png"
-
-const colors = [
-  { id: 1, color: "#4F4631", selected: true },
-  { id: 2, color: "#314F4A", selected: false },
-  { id: 3, color: "#31344F", selected: false },
-]
-
-const sizes = [
-  { id: 1, label: "Small", selected: false },
-  { id: 2, label: "Medium", selected: false },
-  { id: 3, label: "Large", selected: true },
-  { id: 4, label: "X-Large", selected: false },
-]
+import { thumbnailImg, collectionsProduct, colors, sizes } from "@/constants/ConstData"
 
 export default function ProductSection({ productId }: { productId: string }) {
   const router = useRouter()
-  const [selectedColor, setSelectedColor] = useState(1)
-  const [selectedSize, setSelectedSize] = useState(3)
+  const [selectedColor, setSelectedColor] = useState(colors[0]?.id)
+  const [selectedSize, setSelectedSize] = useState(sizes[2]?.id)
   const [quantity, setQuantity] = useState(1)
 
   const product = useMemo(() => collectionsProduct.find((p) => p.id === Number(productId)), [productId])
@@ -183,15 +167,15 @@ export default function ProductSection({ productId }: { productId: string }) {
                   width: "37px",
                   height: "37px",
                   borderRadius: "50%",
-                  bgcolor: colorItem.color,
+                  bgcolor: colorItem.value,
                   cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  border: selectedColor === colorItem.id ? "1px solid #000" : "none",
+                  border: selectedColor === colorItem.id ? "1px solid #000" : colorItem.value === "#FFFFFF" ? "1px solid rgba(0,0,0,0.1)" : "none",
                   position: "relative",
                 }}>
-                {selectedColor === colorItem.id && <CheckIcon sx={{ color: "#fff", fontSize: "20px" }} />}
+                {selectedColor === colorItem.id && <CheckIcon sx={{ color: colorItem.value === "#FFFFFF" ? "#000" : "#fff", fontSize: "20px" }} />}
               </Box>
             ))}
           </Stack>
