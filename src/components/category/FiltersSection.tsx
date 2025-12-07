@@ -2,12 +2,12 @@ import { CheckCircle, KeyboardArrowRight, KeyboardArrowUp, TuneOutlined } from "
 import { Box, Button, Chip, Divider, List, ListItem, ListItemText, Slider, Stack, Typography } from "@mui/material"
 import { useState } from "react"
 import { colors, sizes } from "@/constants/ConstData"
+import { FiltersSectionProps } from "@/constants/ConstData"
 
 const categories = ["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"]
 const dressStyles = ["Casual", "Formal", "Party", "Gym"]
 
-export const FiltersSection = () => {
-  const [priceRange, setPriceRange] = useState([50, 200])
+export const FiltersSection = ({ priceRange, onPriceChange }: FiltersSectionProps) => {
   const [selectedColors, setSelectedColors] = useState([6])
   const [selectedSize, setSelectedSize] = useState(3)
 
@@ -42,7 +42,7 @@ export const FiltersSection = () => {
           <Box sx={{ px: 0.5 }}>
             <Slider
               value={priceRange}
-              onChange={(_, v) => setPriceRange(v as number[])}
+              onChange={(_, v) => onPriceChange(v as number[])}
               min={0}
               max={300}
               sx={{

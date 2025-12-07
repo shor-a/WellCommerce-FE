@@ -70,6 +70,11 @@ export type size = {
   label: string
 }
 
+export type FiltersSectionProps = {
+  priceRange: number[]
+  onPriceChange: (range: number[]) => void
+}
+
 export const colors: color[] = [
   { id: 1, name: "Green", value: "#00C12B" },
   { id: 2, name: "Red", value: "#F50606" },

@@ -19,6 +19,10 @@ import { useState } from "react"
 import Link from "next/link"
 import { collectionsProduct } from "@/constants/ConstData"
 
+type ProductsSectionProps = {
+  priceRange: number[]
+}
+
 const renderStars = (rating: number) => {
   const full = Math.floor(rating)
   const hasHalf = rating % 1 !== 0
@@ -50,16 +54,17 @@ const btnSx = {
   "&:hover": { borderColor: "rgba(0,0,0,0.2)", bgcolor: "rgba(0,0,0,0.02)" },
 }
 
-export const ProductsSection = () => {
+export const ProductsSection = ({ priceRange }: ProductsSectionProps) => {
   const [sortBy, setSortBy] = useState("Most Popular")
   const [page, setPage] = useState(1)
   
   const productsPerPage = 9
-  const totalProducts = collectionsProduct.length
+  const filteredProducts = collectionsProduct.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1])
+  const totalProducts = filteredProducts.length
   const totalPages = Math.ceil(totalProducts / productsPerPage)
   const startIndex = (page - 1) * productsPerPage
   const endIndex = startIndex + productsPerPage
-  const currentProducts = collectionsProduct.slice(startIndex, endIndex)
+  const currentProducts = filteredProducts.slice(startIndex, endIndex)
 
   return (
     <Box sx={{ width: "100%" }}>
