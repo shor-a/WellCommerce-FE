@@ -16,10 +16,16 @@ export default function Home() {
       <Box sx={rootContainerSx}>
         <NavHead />
         <Hero />
-        <ShowProducts title={"NEW ARRIVALS"} productList={collectionsProduct.slice(0, 4)} />
-        <ShowProducts title={"TOP SELLING"} productList={collectionsProduct.slice(4, 8)} />
+        <Box id="new-arrivals">
+          <ShowProducts title={"NEW ARRIVALS"} productList={collectionsProduct.slice(0, 4)} />
+        </Box>
+        <Box id="on-sale">
+          <ShowProducts title={"ON SALE"} productList={collectionsProduct.slice(4, 8)} />
+        </Box>
       </Box>
-      <BrowseByDressStyleSection />
+      <Box id="brands">
+        <BrowseByDressStyleSection />
+      </Box>
       <OurHappyCustomersSection />
       <FooterSection />
     </>

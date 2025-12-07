@@ -27,7 +27,7 @@ import {
   signUpTextStyle,
 } from "../styles/NavHead.styles"
 
-const navigationItems = ["Shop", "On Sale", "New Arrivals", "Brands"]
+const navigationItems = ["Shop", "New Arrivals", "On Sale", "Brands"]
 
 export const NavHead = () => {
   const [searchInput, setSearchInput] = useState("")
@@ -60,11 +60,17 @@ export const NavHead = () => {
               <KeyboardArrowDownIcon sx={{ width: "16px", height: "16px" }} />
             </Stack>
           </Link>
-          {navigationItems.slice(1).map((item) => (
-            <Typography key={item} sx={navItemSx}>
-              {item}
-            </Typography>
-          ))}
+          {navigationItems.slice(1).map((item) => {
+            const sectionId = item.toLowerCase().replace(/ /g, "-")
+            return (
+              <Typography
+                key={item}
+                sx={{ ...navItemSx, cursor: "pointer" }}
+                onClick={() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" })}>
+                {item}
+              </Typography>
+            )
+          })}
         </Stack>
 
         <Autocomplete
