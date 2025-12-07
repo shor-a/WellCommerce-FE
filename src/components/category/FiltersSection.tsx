@@ -20,6 +20,12 @@ export const FiltersSection = ({ priceRange, onPriceChange }: FiltersSectionProp
           <TuneOutlined sx={{ color: "rgba(0,0,0,0.6)" }} />
         </Stack>
         <Divider />
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 20 }}>
+            Category
+          </Typography>
+          <KeyboardArrowUp sx={{ fontSize: 16 }} />
+        </Stack>
         <List disablePadding>
           {categories.map((cat, i) => (
             <ListItem key={i} sx={{ px: 0, py: 1.25, cursor: "pointer", "&:hover": { bgcolor: "rgba(0,0,0,0.04)" } }}>
